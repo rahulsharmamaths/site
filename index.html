@@ -1,518 +1,952 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Sharma — Mathematics | ISI Bangalore</title>
-    <meta name="description" content="Academic personal website of Rahul Sharma, M.Math student at the Indian Statistical Institute (ISI), Bangalore.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: EB Garamond (Classic Academic Serif) & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Sharma — Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Rahul Sharma, Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore." />
 
-    <!-- MathJax for subtle, crisp inline mathematical notation ($\sigma$, $L^p$, $\zeta(s)$) -->
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']]
-            },
-            svg: {
-                fontCache: 'global'
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <!-- MathJax 3 Configuration for Inline ($...$) and Display ($$...$$) LaTeX -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-                    },
-                    colors: {
-                        ivory: '#fdfdfb',
-                        charcoal: '#1a1a1a',
-                        muted: '#525252',
-                        navy: '#1b365d',
-                        crimson: '#7a1c1c',
-                        rule: '#e2e0d8',
-                    }
-                }
-            }
-        }
-    </script>
+  <style>
+    /* THEME: LaTeX / Computer Modern Classic Pure-Math Aesthetic */
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Latin+Modern+Roman&family=JetBrains+Mono:wght@400;500&display=swap');
 
-    <style>
-        /* Base typography and academic refinement */
-        body {
-            background-color: #fdfdfb;
-            color: #1a1a1a;
-            font-family: 'EB Garamond', Georgia, serif;
-            font-size: 1.15rem;
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+    :root {
+      --bg-page: #ffffff;
+      --bg-card: #fcfcfc;
+      --text-main: #111111;
+      --text-muted: #4a4a4a;
+      --accent: #800000;
+      --link-color: #000080;
+      --border-rule: #222222;
+      --border-subtle: #d4d4d4;
+      --badge-bg: #f3f3f3;
+    }
 
-        /* Subtle classic academic link underline */
-        a.acad-link {
-            color: #1b365d;
-            text-decoration: underline;
-            text-decoration-color: rgba(27, 54, 93, 0.35);
-            text-underline-offset: 3px;
-            transition: color 0.15s ease, text-decoration-color 0.15s ease;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        a.acad-link:hover {
-            color: #7a1c1c;
-            text-decoration-color: #7a1c1c;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Monospace bracketed action links e.g. [PDF] */
-        .bracket-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            color: #1b365d;
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.5rem 4rem;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Computer Modern Serif', 'Latin Modern Roman', 'EB Garamond', Georgia, Cambria, serif;
+      font-size: 17.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .bracket-link:hover {
-            color: #7a1c1c;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
+    .page-container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
 
-        /* Smooth abstract drawer transition */
-        .abstract-drawer {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.25s ease-out;
-        }
-        .abstract-drawer.open {
-            grid-template-rows: 1fr;
-        }
-        .abstract-inner {
-            overflow: hidden;
-        }
+    /* Two-Column Desktop Layout */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
 
-        /* Print Stylesheet: Crisp academic curriculum vitae / webpage print */
-        @media print {
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                font-size: 11pt !important;
-                line-height: 1.45 !important;
-            }
-            nav, .no-print {
-                display: none !important;
-            }
-            .abstract-drawer {
-                grid-template-rows: 1fr !important;
-            }
-            main {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            a.acad-link, .bracket-link {
-                color: #000000 !important;
-                text-decoration: none !important;
-            }
-        }
-    </style>
+    /* Sticky Left Academic Sidebar */
+    aside.academic-sidebar {
+      position: sticky;
+      top: 2rem;
+      border-right: 1px solid var(--border-subtle);
+      padding-right: 1.75rem;
+    }
+
+    .sidebar-header {
+      border-bottom: 1.8px solid var(--border-rule);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1.author-name {
+      font-size: 2.05rem;
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0 0 0.4rem 0;
+      letter-spacing: 0.01em;
+    }
+
+    .author-affiliation {
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-address {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.93rem;
+    }
+
+    .sidebar-links a,
+    a.math-link {
+      color: var(--link-color);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(0, 0, 128, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+      width: fit-content;
+    }
+
+    .sidebar-links a:hover,
+    a.math-link:hover {
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    /* Sidebar Section Jump Navigation */
+    .sidebar-nav {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+      margin-bottom: 1.35rem;
+    }
+
+    .sidebar-nav-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    .sidebar-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      display: inline-block;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sidebar Erdős Number Metadata Badge */
+    .erdos-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      border: 1px solid #d8d8d8;
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .erdos-label {
+      font-weight: 600;
+      color: #222;
+    }
+
+    .erdos-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Main Content Column */
+    main.main-content {
+      min-width: 0;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2.4rem;
+    }
+
+    h2.section-title {
+      font-size: 1.34rem;
+      font-weight: 700;
+      margin: 0 0 0.95rem 0;
+      padding-bottom: 0.28rem;
+      border-bottom: 1.2px solid var(--border-rule);
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    h2.section-title .sec-num {
+      font-weight: 700;
+    }
+
+    h3.subsection-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 1.65rem 0 0.85rem 0;
+      color: #1a1a1a;
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .bio-text {
+      text-align: justify;
+      hyphens: auto;
+      margin: 0;
+    }
+
+    /* Two-Column Research Interests Grid */
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-card {
+      background: var(--bg-card);
+      border: 1px solid #dcdcdc;
+      padding: 0.9rem 1.05rem;
+    }
+
+    .interest-card-header {
+      font-weight: 700;
+      font-size: 1.01rem;
+      margin-bottom: 0.3rem;
+      color: #111;
+    }
+
+    .interest-card-header .sec-mark {
+      color: var(--accent);
+      margin-right: 0.3rem;
+    }
+
+    .interest-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #262626;
+    }
+
+    /* Reports & Notes */
+    .report-item {
+      margin-bottom: 1.3rem;
+      padding-bottom: 1.05rem;
+      border-bottom: 1px dashed #dcdcdc;
+    }
+
+    .report-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .report-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #000;
+    }
+
+    .report-meta {
+      font-size: 0.91rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .report-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-style: normal;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid #aaa;
+      background: var(--badge-bg);
+      color: #222;
+    }
+
+    .report-desc {
+      margin: 0.35rem 0 0.5rem 0;
+      font-size: 0.96rem;
+    }
+
+    .doc-actions {
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Subtle Academic PDF Button-Links */
+    a.pdf-btn {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.52rem;
+      border: 1px solid #b5b5b5;
+      background: #fafafa;
+      color: var(--link-color);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    a.pdf-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff7f7;
+    }
+
+    a.pdf-btn.qr-btn {
+      background: #f3f5f8;
+      border-color: #9fb0c7;
+    }
+
+    a.pdf-btn.qr-btn:hover {
+      border-color: var(--accent);
+      background: #fff7f7;
+    }
+
+    .abstract-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 1px dotted #888;
+    }
+
+    .abstract-toggle:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .abstract-box {
+      display: none;
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.95rem;
+      background: #fafafa;
+      border-left: 2px solid var(--accent);
+      font-size: 0.94rem;
+      color: #222;
+    }
+
+    .abstract-box.open {
+      display: block;
+    }
+
+    /* Multi-Column Code & Computational Experiments Grid */
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .code-card {
+      background: var(--bg-card);
+      border: 1px solid #dcdcdc;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .code-card-title {
+      font-weight: 700;
+      font-size: 0.97rem;
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .code-card-desc {
+      font-size: 0.89rem;
+      line-height: 1.5;
+      color: #2d2d2d;
+      margin: 0 0 0.65rem 0;
+    }
+
+    .code-card-links {
+      font-size: 0.83rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Two-Column Lecture Notes & Quick-Reference Subject Cards */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .note-card {
+      background: var(--bg-card);
+      border: 1px solid #dcdcdc;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .note-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .note-sub {
+      font-size: 0.91rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Two-Column Reading List */
+    .reading-grid {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.5rem;
+    }
+
+    .reading-grid li {
+      padding-left: 1.05rem;
+      position: relative;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .reading-grid li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Education Timeline */
+    .education-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed #e2e2e2;
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .edu-sub {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .edu-period {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      white-space: nowrap;
+    }
+
+    /* Coursework Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem 1.25rem;
+      list-style: square;
+      padding-left: 1.25rem;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Honors & All India Ranks (AIR) Grid */
+    .air-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .air-card {
+      background: var(--bg-card);
+      border: 1px solid #dcdcdc;
+      padding: 0.85rem 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .air-exam {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #111;
+    }
+
+    .air-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.12rem;
+    }
+
+    .air-rank-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid #222;
+      background: #fafafa;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Collapse for Tablet & Mobile */
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      aside.academic-sidebar {
+        position: static;
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-subtle);
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+      }
+
+      .sidebar-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .sidebar-nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.1rem;
+      }
+
+      .code-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.5rem 1rem 3rem;
+        font-size: 16.5px;
+      }
+
+      .page-container {
+        width: 100%;
+      }
+
+      h1.author-name {
+        font-size: 1.85rem;
+      }
+
+      .interest-grid,
+      .code-grid,
+      .notes-grid,
+      .reading-grid,
+      .course-grid,
+      .air-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-item {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        font-size: 10.5pt;
+      }
+      .page-container {
+        width: 100%;
+        max-width: 100%;
+      }
+      .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      aside.academic-sidebar {
+        position: static;
+        border-right: none;
+        padding-right: 0;
+      }
+      .sidebar-nav,
+      .abstract-toggle {
+        display: none !important;
+      }
+      .abstract-box {
+        display: block !important;
+      }
+      a {
+        color: #000000 !important;
+        border-bottom: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="selection:bg-[#1b365d]/15 selection:text-[#1b365d]">
+<body>
+  <div class="page-container">
+    <div class="layout-grid">
 
-    <!-- Main Centered Single-Column Container (~760px) -->
-    <main class="max-w-[760px] mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-16">
-
-        <!-- Minimalist Top Navigation -->
-        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center justify-between gap-y-2 pb-6 mb-8 border-b border-rule text-base">
-            <span class="font-mono text-xs uppercase tracking-widest text-muted">ISI Bangalore</span>
-            <div class="flex flex-wrap gap-x-5 gap-y-1">
-                <a href="#about" class="acad-link">About</a>
-                <a href="#research" class="acad-link">Research &amp; Writing</a>
-                <a href="#notes" class="acad-link">Notes</a>
-                <a href="#education" class="acad-link">Education</a>
-                <a href="#contact" class="acad-link">Contact</a>
-            </div>
-        </nav>
-
-        <!-- 1. Header & Bio -->
-        <header id="about" class="mb-11">
-            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2">
-                <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal">
-                    Rahul Sharma
-                </h1>
-                <!-- Subtle Mathematical Motif: Euler Product / Zeta Critical Line SVG -->
-                <div class="flex items-center gap-2 text-muted select-none" title="Riemann Zeta Critical Strip & Oscillatory Motif">
-                    <svg width="110" height="22" viewBox="0 0 110 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <!-- Axis / Critical line -->
-                        <line x1="2" y1="11" x2="108" y2="11" stroke="#c8c4b8" stroke-width="0.8" stroke-dasharray="2 2"/>
-                        <!-- Stylized Zeta / Hardy Z-function oscillation -->
-                        <path d="M4 11 C 14 2, 22 2, 30 11 C 38 20, 44 20, 52 11 C 59 3, 65 3, 72 11 C 78 18, 84 18, 90 11 C 95 5, 100 6, 106 11" 
-                              stroke="#1b365d" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.75"/>
-                        <!-- Non-trivial zeros along the critical line -->
-                        <circle cx="30" cy="11" r="1.6" fill="#7a1c1c"/>
-                        <circle cx="52" cy="11" r="1.6" fill="#7a1c1c"/>
-                        <circle cx="72" cy="11" r="1.6" fill="#7a1c1c"/>
-                        <circle cx="90" cy="11" r="1.6" fill="#7a1c1c"/>
-                    </svg>
-                </div>
-            </div>
-
-            <p class="text-lg text-muted mb-5">
-                Master of Mathematics (M.Math), <a href="https://www.isibang.ac.in/" target="_blank" rel="noopener noreferrer" class="acad-link">Indian Statistical Institute, Bangalore Centre</a> <span class="font-mono text-sm text-muted">(2025–2027)</span>
-            </p>
-
-            <!-- Concise Academic Bio -->
-            <p class="mb-5 text-charcoal">
-                I am a second-year M.Math student at the Indian Statistical Institute (ISI), Bangalore, focusing on analytic and probabilistic number theory, representation theory, and dynamical systems. I am currently preparing for Ph.D. admissions in pure mathematics for Fall 2027.
-            </p>
-
-            <!-- Direct Links & One-Click Copy Email -->
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-7 py-2.5 px-3.5 bg-[#f7f6f0] border border-rule rounded">
-                <a href="https://www.dropbox.com/scl/fi/qveutok5e940wwhqlkdf2/CV.pdf?rlkey=le1rblzf9fwol8buxl5hz6kre&st=a8sgxada&dl=0" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="bracket-link font-medium">
-                    [Curriculum Vitae (PDF)]
-                </a>
-                <span class="text-rule select-none">|</span>
-                <div class="inline-flex items-center gap-2">
-                    <a href="mailto:mmat2518@isibang.ac.in" class="font-mono text-sm text-navy hover:text-crimson transition-colors">
-                        mmat2518@isibang.ac.in
-                    </a>
-                    <button type="button" 
-                            onclick="copyEmail()" 
-                            id="copy-email-btn"
-                            aria-label="Copy email address"
-                            class="no-print font-mono text-xs px-2 py-0.5 rounded border border-rule bg-ivory text-muted hover:text-charcoal hover:border-muted transition-colors cursor-pointer">
-                        Copy
-                    </button>
-                </div>
-                <span class="text-rule select-none">|</span>
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="bracket-link">
-                    [GitHub]
-                </a>
-            </div>
-
-            <!-- Research Interests -->
-            <div>
-                <h2 class="text-sm font-mono uppercase tracking-wider text-muted mb-2.5">Research Interests</h2>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-base">
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Analytic Number Theory:</strong> Prime distribution, Riemann zeta function, Dirichlet series</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Probabilistic Number Theory:</strong> Random multiplicative functions, Poisson–Dirichlet processes</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Algebraic Number Theory</strong></span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Representation Theory:</strong> Lie algebras and root systems</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Dynamical Systems</strong></span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>Functional Analysis &amp; Topology</strong></span>
-                    </li>
-                </ul>
-            </div>
+      <!-- Left Academic Sidebar -->
+      <aside class="academic-sidebar">
+        <header class="sidebar-header">
+          <h1 class="author-name">Rahul Sharma</h1>
+          <div class="author-affiliation">
+            M.Math Student, Stat-Math Unit<br />
+            Indian Statistical Institute, Bangalore
+          </div>
+          <div class="sidebar-address">
+            8th Mile Mysore Road<br />
+            Bengaluru 560059, India
+          </div>
         </header>
 
-        <hr class="border-rule mb-10">
+        <div class="sidebar-links" aria-label="Academic Links">
+          <a href="mailto:mmat2518@isibang.ac.in">mmat2518@isibang.ac.in</a>
+          <a href="CV.pdf" target="_blank" rel="noopener</a>
+        </div>
 
-        <!-- 2. Research & Expository Writing -->
-        <section id="research" class="mb-11">
-            <h2 class="text-2xl font-semibold text-charcoal mb-5">Research &amp; Expository Writing</h2>
+        <nav class="sidebar-nav" aria-label="Section Navigation">
+          <div class="sidebar-nav-title">Contents</div>
+          <ul>
+            <li><a href="#about">§1 About</a></li>
+            <li><a href="#research-interests">§2 Research Interests</a></li>
+            <li><a href="#reports-notes">§3 Reports &amp; Code</a></li>
+            <li><a href="#talks">§4 Talks &amp; Seminars</a></li>
+            <li><a href="#lecture-notes">§5 Lecture Notes &amp; QR</a></li>
+            <li><a href="#reading-list">§6 Reading List</a></li>
+            <li><a href="#education">§7 Education &amp; Coursework</a></li>
+            <li><a href="#honors-ranks">§8 Achievements</a></li>
+          </ul>
+        </nav>
 
-            <div class="space-y-6">
-                <!-- Item 1: M.Math Thesis -->
-                <article>
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                        <h3 class="text-xl font-medium text-charcoal">
-                            Random Multiplicative Functions, the Poisson–Dirichlet Process, and Selberg's Central Limit Theorem
-                        </h3>
-                        <span class="font-mono text-xs text-muted">2026–2027 (In Progress)</span>
-                    </div>
-                    <p class="text-base text-muted italic mb-2">
-                        M.Math Thesis / Fourth-Semester Research Project &mdash; Indian Statistical Institute, Bangalore
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <button type="button" 
-                                onclick="toggleAbstract('abs-thesis', this)" 
-                                aria-expanded="false"
-                                aria-controls="abs-thesis"
-                                class="no-print bracket-link cursor-pointer">
-                            [+ Abstract]
-                        </button>
-                    </div>
-                    <div id="abs-thesis" class="abstract-drawer">
-                        <div class="abstract-inner">
-                            <p class="text-base text-charcoal/90 pl-3.5 border-l-2 border-navy/40 py-1 mt-1">
-                                This project investigates the asymptotic behavior and distributional properties of partial sums of Rademacher and Steinhaus random multiplicative functions. We examine the interplay between large prime factor decompositions, the limiting Poisson–Dirichlet distribution, and martingale approximations. Furthermore, we study connections to the value distribution of the Riemann zeta function near the critical line via Selberg's Central Limit Theorem.
-                            </p>
-                        </div>
-                    </div>
-                </article>
+        <div class="erdos-badge" title="Currently no published joint paper chain to Paul Erdős">
+          <span class="erdos-label">Erdős Number</span>
+          <span class="erdos-value">$\infty$ (infinite)</span>
+        </div>
+      </aside>
 
-                <!-- Item 2: Summer Reading Project -->
-                <article>
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                        <h3 class="text-xl font-medium text-charcoal">
-                            Lie Algebras, Root Systems, and Representation Theory
-                        </h3>
-                        <span class="font-mono text-xs text-muted">May – July 2026</span>
-                    </div>
-                    <p class="text-base text-muted italic mb-2">
-                        Summer Reading Project &amp; Expository Report &mdash; Indian Institute of Technology (IIT) Delhi
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 mb-2">
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Expository Report PDF')" class="bracket-link">[PDF / Notes]</a>
-                        <button type="button" 
-                                onclick="toggleAbstract('abs-lie', this)" 
-                                aria-expanded="false"
-                                aria-controls="abs-lie"
-                                class="no-print bracket-link cursor-pointer">
-                            [+ Summary]
-                        </button>
-                    </div>
-                    <div id="abs-lie" class="abstract-drawer">
-                        <div class="abstract-inner">
-                            <p class="text-base text-charcoal/90 pl-3.5 border-l-2 border-navy/40 py-1 mt-1">
-                                An expository study of the structure and classification of finite-dimensional complex semisimple Lie algebras. The report develops Cartan subalgebras, root space decompositions, abstract root systems, and Dynkin diagrams, culminating in the theorem of the highest weight for finite-dimensional irreducible representations.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            </div>
+      <!-- Right Main Content Column -->
+      <main class="main-content">
+
+        <!-- 1. About -->
+        <section id="about">
+          <h2 class="section-title"><span class="sec-num">1.</span> About</h2>
+          <p class="bio-text">
+            I am a second year Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore. Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside representation theory, Lie algebras, and homogeneous dynamical systems.
+          </p>
         </section>
 
-        <hr class="border-rule mb-10">
-
-        <!-- 3. Lecture Notes & Quick-Reference Sheets -->
-        <section id="notes" class="mb-11">
-            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
-                <h2 class="text-2xl font-semibold text-charcoal">Lecture Notes &amp; Quick-Reference Sheets</h2>
-                <span class="font-mono text-xs text-muted">Typeset in $\LaTeX$</span>
+        <!-- 2. Research Interests -->
+        <section id="research-interests">
+          <h2 class="section-title"><span class="sec-num">2.</span> Research Interests</h2>
+          <div class="interest-grid">
+            <div class="interest-card">
+              <div class="interest-card-header"><span class="sec-mark">§</span>Analytic &amp; Probabilistic Number Theory</div>
+              <p>Random multiplicative functions, Poisson–Dirichlet processes, Selberg's central limit theorem, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.</p>
             </div>
-
-            <p class="text-base text-muted mb-5">
-                Condensed reference sheets and problem notes compiled during coursework and reading seminars.
-            </p>
-
-            <ul class="space-y-4">
-                <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-rule/60">
-                    <div class="pr-4">
-                        <span class="font-medium text-charcoal">Analytic &amp; Elementary Number Theory</span>
-                        <p class="text-base text-muted">
-                            Quick-reference sheets and problem sets covering Dirichlet series, arithmetic functions, and foundations of the Prime Number Theorem.
-                        </p>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2 mt-1 sm:mt-0">
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Analytic Number Theory (PDF)')" class="bracket-link">[PDF]</a>
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Analytic Number Theory (LaTeX)')" class="bracket-link">[LaTeX]</a>
-                    </div>
-                </li>
-
-                <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-rule/60">
-                    <div class="pr-4">
-                        <span class="font-medium text-charcoal">Measure Theory &amp; Integration</span>
-                        <p class="text-base text-muted">
-                            Compact reference sheets on $\sigma$-algebras, Lebesgue integration, convergence theorems, product measures, and $L^p$ spaces.
-                        </p>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2 mt-1 sm:mt-0">
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Measure Theory (PDF)')" class="bracket-link">[PDF]</a>
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Measure Theory (LaTeX)')" class="bracket-link">[LaTeX]</a>
-                    </div>
-                </li>
-
-                <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-rule/60">
-                    <div class="pr-4">
-                        <span class="font-medium text-charcoal">Complex Analysis</span>
-                        <p class="text-base text-muted">
-                            Quick-reference sheets on holomorphic functions, Cauchy's integral theorem, residue calculus, and analytic continuation.
-                        </p>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2 mt-1 sm:mt-0">
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Complex Analysis (PDF)')" class="bracket-link">[PDF]</a>
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Complex Analysis (LaTeX)')" class="bracket-link">[LaTeX]</a>
-                    </div>
-                </li>
-
-                <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <div class="pr-4">
-                        <span class="font-medium text-charcoal">Real Analysis</span>
-                        <p class="text-base text-muted">
-                            Condensed reference sheets on sequences and series, continuity, differentiability, Riemann integration, and Euler's Beta and Gamma functions.
-                        </p>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2 mt-1 sm:mt-0">
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Real Analysis (PDF)')" class="bracket-link">[PDF]</a>
-                        <a href="#" onclick="showPlaceholderNotice(event, 'Real Analysis (LaTeX)')" class="bracket-link">[LaTeX]</a>
-                    </div>
-                </li>
-            </ul>
+            <div class="interest-card">
+              <div class="interest-card-header"><span class="sec-mark">§</span>Algebraic Number Theory</div>
+              <p>Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.</p>
+            </div>
+            <div class="interest-card">
+              <div class="interest-card-header"><span class="sec-mark">§</span>Representation Theory</div>
+              <p>Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.</p>
+            </div>
+            <div class="interest-card">
+              <div class="interest-card-header"><span class="sec-mark">§</span>Homogeneous Dynamical Systems</div>
+              <p></p>
+            </div>
+          </div>
         </section>
 
-        <hr class="border-rule mb-10">
+        <!-- 3. Selected Reports, Expository Writing & Code -->
+        <section id="reports-notes">
+          <h2 class="section-title"><span class="sec-num">3.</span> Selected Reports, Expository Writing &amp; Code</h2>
+          <div class="reports-container">
 
-        <!-- 4. Education & Academic Milestones -->
-        <section id="education" class="mb-11">
-            <h2 class="text-2xl font-semibold text-charcoal mb-5">Education &amp; Academic Milestones</h2>
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Random Multiplicative Functions, the Poisson–Dirichlet Process, and Selberg's Central Limit Theorem</div>
+                <span class="report-badge">M.Math Project</span>
+              </div>
+              <div class="report-meta">Stat-Math Unit, Indian Statistical Institute, Bangalore (Ongoing, 2026–2027)</div>
+              <p class="report-desc">
+                Fourth-semester M.Math research project investigating partial sums of Rademacher and Steinhaus random multiplicative functions, large prime factor decompositions, and connections to Selberg's Central Limit Theorem for $\log|\zeta(\tfrac{1}{2}+it)|$.
+              </p>
+              <div class="doc-actions">
+                <a href="papers/mmath-project-rmf.pdf" target="_blank" rel="noopener noreferrer" class="math-link">[Project Outline PDF]</a>
+                <button type="button" class="abstract-toggle" onclick="toggleAbstract('abs-mmath', this)" aria-expanded="false">[+ Abstract]</button>
+              </div>
+              <div id="abs-mmath" class="abstract-box">
+                This project examines the asymptotic distribution of partial sums $\sum_{n \le x} f(n)$ for Rademacher and Steinhaus random multiplicative functions. Using martingale approximations and conditioning on the largest prime factors of $n$, we study the emergence of the Poisson–Dirichlet process and draw parallels with the logarithmic value distribution of the Riemann zeta function near the critical line $\operatorname{Re}(s) = \tfrac{1}{2}$.
+              </div>
+            </article>
 
-            <div class="space-y-4 mb-6">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                    <div>
-                        <h3 class="font-medium text-charcoal">Indian Statistical Institute (ISI), Bangalore</h3>
-                        <p class="text-base text-muted">Master of Mathematics (M.Math)</p>
-                    </div>
-                    <span class="font-mono text-xs text-muted">2025 – 2027 (Expected)</span>
-                </div>
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Lie Algebras, Root Systems, and Representation Theory</div>
+                <span class="report-badge">Research Report</span>
+              </div>
+              <div class="report-meta">Summer Research Reading Project, Indian Institute of Technology (IIT) Delhi (May–July 2026)</div>
+              <p class="report-desc">
+                Formal report exploring semisimple Lie algebras, root systems, Maschke's theorem, Schur's lemma, character orthogonality relations, and induced representations.
+              </p>
+              <div class="doc-actions">
+                <a href="papers/rep-theory-iitd.pdf" target="_blank" rel="noopener noreferrer" class="math-link">[PDF]</a>
+              </div>
+            </article>
 
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                    <div>
-                        <h3 class="font-medium text-charcoal">Shaheed Bhagat Singh College, University of Delhi</h3>
-                        <p class="text-base text-muted">B.Sc. (Hons.) Mathematics</p>
-                    </div>
-                    <span class="font-mono text-xs text-muted">2021 – 2024</span>
-                </div>
-            </div>
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Prime Ideal Factorization, the Inverse Different, and the Dedekind–Kummer Theorem</div>
+                <span class="report-badge">Expository Notes</span>
+              </div>
+              <div class="report-meta">Expository Notes in Algebraic Number Theory (2026)</div>
+              <p class="report-desc">
+                Detailed exposition on the fractional ideal $\mathfrak{D}_{B/A}^{-1} = \{x \in L : \operatorname{Tr}_{L/K}(xB) \subseteq A\}$, discriminant bounds, and explicit splitting of primes $\mathfrak{p}\mathcal{O}_L = \prod \mathfrak{P}_i^{e_i}$ in Dedekind domains.
+              </p>
+              <div class="doc-actions">
+                <a href="papers/dedekind-kummer-notes.pdf" target="_blank" rel="noopener noreferrer" class="math-link">[PDF]</a>
+              </div>
+            </article>
 
-            <div>
-                <h3 class="text-sm font-mono uppercase tracking-wider text-muted mb-2">Honors &amp; National Examinations</h3>
-                <ul class="space-y-1 text-base">
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>All India Rank (AIR) 21</strong> &mdash; ISI M.Math Admission Test (2025)</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-crimson mt-0.5 select-none">&bull;</span>
-                        <span><strong>All India Rank (AIR) 99</strong> &mdash; IIT JAM Mathematics (2025)</span>
-                    </li>
-                </ul>
-            </div>
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Spectral Properties of Bilateral Shift Operators and Operator Topologies</div>
+                <span class="report-badge">Technical Notes</span>
+              </div>
+              <div class="report-meta">Operator Theory Reading Notes (2026)</div>
+              <p class="report-desc">
+                Notes on Strong Operator Topology (SOT) and Weak Operator Topology (WOT) metrizability on bounded spheres, and spectral analysis of bilateral shifts on $\mathcal{B}(\mathcal{H})$.
+              </p>
+              <div class="doc-actions">
+                <a href="papers/bilateral-shift-sot-wot.pdf" target="_blank" rel="noopener noreferrer" class="math-link">[PDF]</a>
+              </div>
+            </article>
+          </div>
+
+        <!-- 4. Talks & Seminars -->
+        <section id="talks">
+          <h2 class="section-title"><span class="sec-num">4.</span> Talks &amp; Seminars</h2>
+          <div class="reports-container">
+
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Majorization and Doubly Stochastic Matrices</div>
+                <span class="report-badge">Presentation</span>
+              </div>
+              <div class="report-meta">Linear Algebra, ISI Bangalore(Winter 2025)</div>
+              <div class="doc-actions">
+                <a href="talks/selberg-clt-slides.pdf" target="_blank" rel="noopener noreferrer" class="math-link">[Slides PDF]</a>
+              </div>
+            </article>
+
+            <article class="report-item">
+              <div class="report-header">
+                <div class="report-title">Bull Trap and Market Dynamics </div>
+                <span class="report-badge">Presentation</span>
+              </div>
+              <div class="report-meta">Financial Mathematics, University of Delhi(Fall 2024)</div>
+            </article>
+          </div>
         </section>
 
-        <hr class="border-rule mb-8">
+        <!-- 5. Lecture Notes & Quick-Reference Sheets -->
+        <section id="lecture-notes">
+          <h2 class="section-title"><span class="sec-num">5.</span> Lecture Notes &amp; Quick-Reference Sheets</h2>
+          <div class="notes-grid">
 
-        <!-- 5. Footer / Contact -->
-        <footer id="contact" class="text-base text-muted">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
-                <div>
-                    <h2 class="text-sm font-mono uppercase tracking-wider text-muted mb-1.5">Mailing Address</h2>
-                    <address class="not-italic leading-relaxed text-charcoal/90">
-                        Indian Statistical Institute<br>
-                        8th Mile, Mysore Road, RVCE Post<br>
-                        Bengaluru 560059, Karnataka, India
-                    </address>
-                </div>
-                <div>
-                    <h2 class="text-sm font-mono uppercase tracking-wider text-muted mb-1.5">Contact</h2>
-                    <p class="mb-1">
-                        Email: <a href="mailto:mmat2518@isibang.ac.in" class="font-mono text-sm acad-link">mmat2518@isibang.ac.in</a>
-                    </p>
-                    <p class="text-sm text-muted">
-                        Prospective Ph.D. advisor inquiries and mathematical correspondence are warmly welcome.
-                    </p>
-                </div>
+            <div class="note-card">
+              <div>
+                <div class="note-title">Measure Theory &amp; Probability</div>
+                <div class="note-sub">$\sigma$-algebras, convergence theorems, martingales, product measures, and $L^p$ spaces.</div>
+              </div>
+              <div class="note-actions">
+                <a href="notes/measure-theory-notes.pdf" target="_blank" rel="noopener noreferrer" class="pdf-btn">[Lecture Notes PDF]</a>
+                <a href="notes/measure-theory-qr.pdf" target="_blank" rel="noopener noreferrer" class="pdf-btn qr-btn">[Quick-Reference PDF]</a>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-rule/70 font-mono text-xs text-muted">
-                <span>&copy; 2026 Rahul Sharma</span>
-                <span>Last updated: December 2026</span>
+        <!-- 6. Reading List / Current Study -->
+        <section id="reading-list">
+          <h2 class="section-title"><span class="sec-num">6.</span> Reading List / Current Study</h2>
+          <ul class="reading-grid">
+            <li>
+              <strong>Adam J. Harper</strong>, <em>Moments of random multiplicative functions, I: Low moments, better than squareroot cancellation, and critical multiplicative chaos</em> (Forum of Mathematics, Pi, 2020) &amp; <em>Large fluctuations of random multiplicative functions</em>.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 7. Education & Advanced Coursework -->
+        <section id="education">
+          <h2 class="section-title"><span class="sec-num">7.</span> Education &amp; Advanced Coursework</h2>
+          <div class="education-container">
+            <div class="edu-item">
+              <div>
+                <div class="edu-degree">M.Math (Master of Mathematics) — Indian Statistical Institute, Bangalore</div>
+              </div>
+              <div class="edu-period">2025 – 2027</div>
             </div>
-        </footer>
+            <div class="edu-item">
+              <div>
+                <div class="edu-degree">B.Sc. (Hons.) Mathematics — Shaheed Bhagat Singh College, University of Delhi</div>
+              </div>
+              <div class="edu-period">2021 – 2024</div>
+            </div>
+          </div>
 
-    </main>
+          <h3 class="subsection-title">Selected Advanced Coursework</h3>
+          <ul class="course-grid">
+            <li>Analytic &amp; Algebraic Number Theory</li>
+            <li>Representation Theory &amp; Lie Algebras</li>
+            <li>Functional &amp; Operator Theory</li>
+            <li>Measure-Theoretic Probability Theory</li>
+            <li>Complex Analysis</li>
+            <li>Fourier Analysis</li>
+          </ul>
+        </section>
 
-    <!-- Quiet status toast for placeholder links -->
-    <div id="status-toast" 
-         role="status" 
-         aria-live="polite"
-         class="fixed bottom-5 right-5 z-50 hidden bg-charcoal text-ivory font-mono text-xs px-3.5 py-2 rounded shadow-sm border border-muted/30">
+        <!-- 8. Honors & All India Ranks (AIR) -->
+        <section id="honors-ranks">
+          <h2 class="section-title"><span class="sec-num">8.</span> Honors &amp; All India Ranks (AIR)</h2>
+          <div class="air-grid">
+            <div class="air-card">
+              <div>
+                <div class="air-exam">ISI M.Math Entrance Examination</div>
+                <div class="air-meta">Indian Statistical Institute &bull; 2025</div>
+              </div>
+              <span class="air-rank-badge">AIR 21</span>
+            </div>
+            <div class="air-card">
+              <div>
+                <div class="air-exam">IIT JAM Mathematics</div>
+                <div class="air-meta">Joint Admission Test for Masters &bull; 2025</div>
+              </div>
+              <span class="air-rank-badge">AIR 99</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
     </div>
 
-    <script>
-        /**
-         * Copies Rahul's ISI email address to clipboard using a reliable fallback
-         * compatible with both standard browsers and sandboxed iframes.
-         */
-        function copyEmail() {
-            const email = 'mmat2518@isibang.ac.in';
-            const btn = document.getElementById('copy-email-btn');
+    <!-- Footer & Contact -->
+    <footer class="site-footer">
+      <div>Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bengaluru 560059</div>
+      <div>Last updated: December 2026 &bull; Rahul Sharma</div>
+    </footer>
 
-            const tempInput = document.createElement('textarea');
-            tempInput.value = email;
-            tempInput.setAttribute('readonly', '');
-            tempInput.style.position = 'absolute';
-            tempInput.style.left = '-9999px';
-            document.body.appendChild(tempInput);
-            tempInput.select();
+  </div>
 
-            try {
-                document.execCommand('copy');
-                btn.textContent = 'Copied';
-                btn.classList.add('text-crimson', 'border-crimson');
-                setTimeout(() => {
-                    btn.textContent = 'Copy';
-                    btn.classList.remove('text-crimson', 'border-crimson');
-                }, 2000);
-            } catch (err) {
-                showToast('Email: ' + email);
-            } finally {
-                document.body.removeChild(tempInput);
-            }
-        }
-
-        /**
-         * Toggles expandable abstract drawers while keeping the page clean and compact.
-         */
-        function toggleAbstract(id, buttonEl) {
-            const drawer = document.getElementById(id);
-            const isOpen = drawer.classList.toggle('open');
-            buttonEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-
-            const label = buttonEl.textContent.includes('Summary') ? 'Summary' : 'Abstract';
-            buttonEl.textContent = isOpen ? `[- ${label}]` : `[+ ${label}]`;
-        }
-
-        /**
-         * Displays a subtle notification when clicking placeholder PDF/LaTeX links
-         * before you drop in your actual GitHub repository file paths.
-         */
-        let toastTimeout;
-        function showPlaceholderNotice(event, docName) {
-            event.preventDefault();
-            showToast(`Link placeholder: attach ${docName} URL in index.html`);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('status-toast');
-            toast.textContent = message;
-            toast.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-    </script>
+  <script>
+    /**
+     * Expands or collapses the M.Math thesis abstract inline.
+     */
+    function toggleAbstract(id, btn) {
+      const box = document.getElementById(id);
+      const isOpen = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? '[- Abstract]' : '[+ Abstract]';
+    }
+  </script>
 </body>
 </html>
