@@ -132,7 +132,7 @@
       --dropdown-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -472,6 +472,27 @@
       text-align: left;
       margin: 0;
       color: var(--text-secondary);
+    }
+
+    .theorem-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-card);
+      border-left: 4px solid var(--border-rule);
+      padding: 0.85rem 1.1rem;
+      margin: 1.25rem 0 0 0;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .theorem-box .thm-title {
+      font-weight: 700;
+      font-style: normal;
+      color: var(--text-main);
+      margin-right: 0.35rem;
+    }
+
+    .theorem-box .thm-body {
+      font-style: italic;
     }
 
     /* Two-Column Research Interests Grid */
@@ -1099,6 +1120,15 @@
           <p class="bio-text">
             I am a second-year Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore. Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside representation theory, Lie algebras, and homogeneous dynamical systems.
           </p>
+         <div class="theorem-box">
+    <span class="thm-title">Poincaré Recurrence Theorem</span>
+    <span class="thm-body">
+        Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical
+        system with $\mu(X)<\infty$. Then, for every measurable set
+        $A\in\mathcal{B}$, almost every point $x\in A$ returns to
+        $A$ infinitely often under the iterations of $T$.
+    </span>
+</div>
         </section>
 
         <!-- 2. Research Interests -->
