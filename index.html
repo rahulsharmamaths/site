@@ -1,1557 +1,799 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rahul Sharma — Academic Homepage</title>
-  <meta name="description" content="Academic homepage of Rahul Sharma, Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore." />
-
-  <!-- Apply saved theme before first paint -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('academic-theme');
-        if (saved && ['light', 'warm', 'dark', 'scholar'].indexOf(saved) !== -1) {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- MathJax 3 Configuration -->
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-  <!-- Clean Academic Sans-Serif Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    /* =========================================
-       1. LIGHT MODE (Default — Pure & Forest)
-    ========================================= */
-    :root,
-    [data-theme="light"] {
-      --bg-primary: #ffffff;
-      --bg-alt: #f6f7f9;
-      --bg-card: #ffffff;
-      --bg-nav: rgba(255, 255, 255, 0.96);
-      --bg-callout: #f0f7f4;
-
-      --text-primary: #1f2328;
-      --text-secondary: #4a4f55;
-      --text-muted: #727982;
-
-      --accent: #1b5e4b;
-      --accent-hover: #134638;
-      --accent-soft: rgba(27, 94, 75, 0.1);
-
-      --border-light: #e6eaee;
-      --border-strong: #d0d7de;
-      --nav-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-
-      --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --nav-height: 68px;
-    }
-
-    /* =========================================
-       2. WARM MODE (Archival Sepia Paper)
-    ========================================= */
-    [data-theme="warm"] {
-      --bg-primary: #f6f1e7;
-      --bg-alt: #ece4d5;
-      --bg-card: #faf6ee;
-      --bg-nav: rgba(246, 241, 231, 0.96);
-      --bg-callout: #efe6d6;
-
-      --text-primary: #211a12;
-      --text-secondary: #3d3124;
-      --text-muted: #6b5b49;
-
-      --accent: #8b3626;
-      --accent-hover: #6d281b;
-      --accent-soft: rgba(139, 54, 38, 0.1);
-
-      --border-light: #ddd2be;
-      --border-strong: #c4b59c;
-      --nav-shadow: 0 2px 10px rgba(33, 26, 18, 0.08);
-      --card-shadow: 0 2px 8px rgba(33, 26, 18, 0.05);
-    }
-
-    /* =========================================
-       3. DARK MODE (Charcoal & Crisp White)
-    ========================================= */
-    [data-theme="dark"] {
-      --bg-primary: #14171c;
-      --bg-alt: #1b1f26;
-      --bg-card: #20252e;
-      --bg-nav: rgba(20, 23, 28, 0.96);
-      --bg-callout: #1c2825;
-
-      --text-primary: #eef1f5;
-      --text-secondary: #c5ccd6;
-      --text-muted: #8e97a4;
-
-      --accent: #52c4a0;
-      --accent-hover: #70d6b6;
-      --accent-soft: rgba(82, 196, 160, 0.14);
-
-      --border-light: #2b313c;
-      --border-strong: #3d4554;
-      --nav-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-    }
-
-    /* =========================================
-       4. SCHOLAR MODE (Chalkboard & Brass)
-    ========================================= */
-    [data-theme="scholar"] {
-      --bg-primary: #15221d;
-      --bg-alt: #1b2b25;
-      --bg-card: #1f322b;
-      --bg-nav: rgba(21, 34, 29, 0.96);
-      --bg-callout: #1c2e27;
-
-      --text-primary: #f2f5ef;
-      --text-secondary: #d5dfd7;
-      --text-muted: #9eb5aa;
-
-      --accent: #dfb96c;
-      --accent-hover: #ebd091;
-      --accent-soft: rgba(223, 185, 108, 0.14);
-
-      --border-light: #2b4239;
-      --border-strong: #3f5d51;
-      --nav-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      padding-top: var(--nav-height);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    a:hover {
-      color: var(--accent-hover);
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.75rem;
-    }
-
-    /* =========================================
-       TOP NAVIGATION BAR
-    ========================================= */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-height);
-      background-color: var(--bg-nav);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: var(--nav-shadow);
-      z-index: 1000;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .navbar-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.25rem 0;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .icon-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* 4-Mode Theme Dropdown */
-    .theme-dropdown {
-      position: relative;
-    }
-
-    .theme-mode-btn {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      padding: 0.34rem 0.75rem;
-      border-radius: 5px;
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .theme-mode-btn:hover,
-    .theme-mode-btn[aria-expanded="true"] {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .theme-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 0.45rem);
-      right: 0;
-      min-width: 132px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-      padding: 0.3rem;
-      z-index: 1200;
-    }
-
-    .theme-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .theme-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 0.42rem 0.65rem;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--text-primary);
-      border: none;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .theme-option:hover {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .theme-option.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .theme-option .check-mark {
-      visibility: hidden;
-      font-size: 0.72rem;
-    }
-
-    .theme-option.active .check-mark {
-      visibility: visible;
-    }
-
-    .mobile-brand {
-      display: none;
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
-
-    .mobile-toggle {
-      display: none;
-    }
-
-    /* =========================================
-       HERO / ABOUT SECTION
-    ========================================= */
-    .hero-section {
-      padding: 4.5rem 0 4.25rem;
-      background-color: var(--bg-primary);
-      scroll-margin-top: var(--nav-height);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 3.75rem;
-      align-items: start;
-    }
-
-    /* Left Profile Column */
-    .profile-card {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .avatar-wrap {
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      overflow: hidden;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, var(--accent-soft), var(--bg-alt));
-      border: 3px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-fallback {
-      font-family: var(--font-heading);
-      font-size: 3.25rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      user-select: none;
-    }
-
-    .profile-name {
-      font-family: var(--font-heading);
-      font-size: 1.95rem;
-      font-weight: 400;
-      color: var(--text-primary);
-      margin: 0 0 0.35rem 0;
-      line-height: 1.2;
-    }
-
-    .profile-role {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--text-muted);
-      margin: 0 0 0.7rem 0;
-    }
-
-    .profile-affiliations {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.96rem;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      line-height: 1.45;
-    }
-
-    .profile-socials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.15rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      transition: transform 0.18s ease, color 0.15s ease;
-    }
-
-    .social-link:hover {
-      transform: translateY(-2px);
-      color: var(--accent-hover);
-    }
-
-    .social-link svg {
-      width: 28px;
-      height: 28px;
-    }
-
-    .erdos-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background-color: var(--bg-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 999px;
-      padding: 0.28rem 0.85rem;
-    }
-
-    .erdos-pill strong {
-      font-family: var(--font-mono);
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    /* Right Bio Column */
-    .about-heading {
-      font-family: var(--font-heading);
-      font-size: 2.25rem;
-      font-weight: 300;
-      color: var(--text-primary);
-      margin: 0 0 1.15rem 0;
-      line-height: 1.2;
-    }
-
-    .bio-paragraph {
-      margin: 0 0 1.4rem 0;
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-    }
-
-    /* Theorem Callout */
-    .theorem-box {
-      margin: 0 0 2.25rem 0;
-      padding: 1rem 1.25rem;
-      background-color: var(--bg-callout);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 6px 6px 0;
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    .theorem-box .thm-title {
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-right: 0.35rem;
-    }
-
-    .theorem-box .thm-body {
-      font-style: italic;
-    }
-
-    /* Interests & Education Sub-Grid */
-    .bio-subgrid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 2.25rem;
-    }
-
-    .subgrid-title {
-      font-family: var(--font-heading);
-      font-size: 1.18rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 0 0 0.9rem 0;
-    }
-
-    .interests-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .interests-list li::marker {
-      color: var(--accent);
-    }
-
-    .education-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .edu-entry {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .edu-icon {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      margin-top: 0.2rem;
-      color: var(--text-primary);
-    }
-
-    .edu-degree {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.35;
-    }
-
-    .edu-inst {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-      line-height: 1.4;
-    }
-
-    /* =========================================
-       ALTERNATING ACADEMIC SECTIONS
-    ========================================= */
-    .content-section {
-      padding: 4rem 0;
-      scroll-margin-top: var(--nav-height);
-      border-top: 1px solid var(--border-light);
-    }
-
-    .content-section.alt-bg {
-      background-color: var(--bg-alt);
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .section-heading {
-      font-family: var(--font-heading);
-      font-size: 1.9rem;
-      font-weight: 300;
-      color: var(--text-primary);
-      margin: 0;
-      line-height: 1.25;
-    }
-
-    .section-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-    }
-
-    .cards-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .clean-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 1.35rem 1.45rem;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .card-title {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 0 0 0.35rem 0;
-    }
-
-    .card-text {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .item-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .item-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 1.5rem 1.65rem;
-      box-shadow: var(--card-shadow);
-    }
-
-    .item-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .item-title {
-      font-family: var(--font-heading);
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 0;
-    }
-
-    .tag-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .item-meta {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .item-desc {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1rem;
-    }
-
-    .outline-btn {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 0.32rem 0.78rem;
-      border-radius: 4px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background-color: transparent;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .outline-btn:hover {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .course-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .course-pills li {
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 0.55rem 1rem;
-      box-shadow: var(--card-shadow);
-    }
-
-    .reading-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .reading-list li {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      font-size: 0.97rem;
-      color: var(--text-secondary);
-      box-shadow: var(--card-shadow);
-    }
-
-    .reading-list strong {
-      color: var(--text-primary);
-    }
-
-    .air-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 1.25rem 1.4rem;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .air-rank {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 4px;
-      background-color: var(--accent);
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    .contact-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .contact-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-row svg {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      margin-top: 0.22rem;
-      color: var(--accent);
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--border-light);
-      padding: 2rem 0 2.5rem;
-      background-color: var(--bg-primary);
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-    }
-
-    /* =========================================
-       QUICK SEARCH MODAL
-    ========================================= */
-    .search-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(3px);
-      z-index: 2000;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 5.5rem 1rem 1rem;
-    }
-
-    .search-modal.open {
-      display: flex;
-    }
-
-    .search-dialog {
-      width: 100%;
-      max-width: 560px;
-      background-color: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
-    }
-
-    .search-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.9rem 1.15rem;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .search-input-wrap input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .search-results {
-      max-height: 320px;
-      overflow-y: auto;
-      padding: 0.5rem;
-    }
-
-    .search-result-item {
-      display: block;
-      padding: 0.7rem 0.9rem;
-      border-radius: 6px;
-      color: var(--text-primary);
-    }
-
-    .search-result-item:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .search-result-title {
-      font-weight: 600;
-      font-size: 0.93rem;
-      color: var(--accent);
-    }
-
-    .search-result-snippet {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
-
-    .search-empty {
-      padding: 1.25rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================================
-       RESPONSIVE BREAKPOINTS
-    ========================================= */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .section-grid {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
-      }
-
-      .hero-section,
-      .content-section {
-        padding: 3rem 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .mobile-brand {
-        display: block;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: var(--nav-height);
-        left: 0;
-        right: 0;
-        background-color: var(--bg-primary);
-        border-bottom: 1px solid var(--border-light);
-        box-shadow: var(--nav-shadow);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 1rem 1.75rem 1.25rem;
-        gap: 0.75rem;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .bio-subgrid,
-      .cards-two-col {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-    }
-
-    @media print {
-      .navbar, .search-modal {
-        display: none !important;
-      }
-      body {
-        padding-top: 0;
-      }
-      .content-section.alt-bg {
-        background-color: #ffffff;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rahul Sharma — Academic Homepage</title>
+<meta name="description" content="Academic homepage of Rahul Sharma, Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore." />
+
+<!-- Apply saved theme before first paint -->
+<script>
+(function () {
+try {
+var saved = localStorage.getItem('academic-theme');
+if (saved && ['light', 'warm', 'dark', 'scholar'].indexOf(saved) !== -1) {
+document.documentElement.setAttribute('data-theme', saved);
+}
+} catch (e) {}
+})();
+</script>
+
+<!-- MathJax 3 Configuration -->
+<script>
+window.MathJax = {
+tex: {
+inlineMath: [['$', '$'], ['\\(', '\\)']],
+displayMath: [['$$', '$$'], ['\\[', '\\]']],
+processEscapes: true
+},
+options: {
+skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- Clean Academic Sans-Serif Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* Editorial academic redesign */
+:root, [data-theme="light"] {
+  --bg-primary:#ffffff; --bg-alt:#f6f6f6; --bg-card:#ffffff; --bg-nav:rgba(255,255,255,.94);
+  --bg-callout:#f4f4f4; --text-primary:#111111; --text-secondary:#404040; --text-muted:#737373;
+  --accent:#111111; --accent-hover:#454545; --accent-soft:rgba(17,17,17,.065);
+  --border-light:#e6e6e6; --border-strong:#c4c4c4;
+  --nav-shadow:0 1px 0 rgba(0,0,0,.06); --card-shadow:none;
+  --font-heading:Georgia,'Times New Roman',serif; --font-body:Inter,Arial,sans-serif;
+  --font-mono:'JetBrains Mono',monospace; --nav-height:76px;
+}
+[data-theme="light"] .bio-paragraph a,
+[data-theme="light"] .profile-affiliations a,
+[data-theme="light"] .contact-row a {
+  text-decoration:underline;
+  text-decoration-color:rgba(17,17,17,.35);
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+[data-theme="light"] .bio-paragraph a:hover,
+[data-theme="light"] .profile-affiliations a:hover,
+[data-theme="light"] .contact-row a:hover {
+  text-decoration-color:#111111;
+}
+[data-theme="warm"] {
+  --bg-primary:#f1e6d5; --bg-alt:#e7d9c5; --bg-card:#f8f0e4; --bg-nav:rgba(241,230,213,.95);
+  --bg-callout:#e9d9c6; --text-primary:#2d2119; --text-secondary:#554337; --text-muted:#826f5d;
+  --accent:#9b422d; --accent-hover:#713020; --accent-soft:rgba(155,66,45,.12);
+  --border-light:#d6c5ad; --border-strong:#bda88e; --nav-shadow:0 1px 0 rgba(45,33,25,.1); --card-shadow:none;
+}
+[data-theme="dark"] {
+  --bg-primary:#111a18; --bg-alt:#17231f; --bg-card:#1b2924; --bg-nav:rgba(17,26,24,.95);
+  --bg-callout:#20312a; --text-primary:#edf0e8; --text-secondary:#c3ccc2; --text-muted:#91a096;
+  --accent:#e28a68; --accent-hover:#f0a184; --accent-soft:rgba(226,138,104,.13);
+  --border-light:#2b3b34; --border-strong:#40564a; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
+}
+[data-theme="scholar"] {
+  --bg-primary:#14251f; --bg-alt:#1b3028; --bg-card:#20382e; --bg-nav:rgba(20,37,31,.96);
+  --bg-callout:#263d32; --text-primary:#f2eddf; --text-secondary:#d7d5c7; --text-muted:#a6b2a4;
+  --accent:#d8b46b; --accent-hover:#edce8d; --accent-soft:rgba(216,180,107,.13);
+  --border-light:#334b3e; --border-strong:#526c5b; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 20px)}
+body{margin:0;padding-top:var(--nav-height);background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none;transition:color .15s}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.container{width:min(1180px,100%);margin:0 auto;padding:0 34px}
+
+/* Navigation: restrained journal masthead */
+.navbar{position:fixed;inset:0 0 auto;height:var(--nav-height);z-index:1000;background:var(--bg-nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-light)}
+.navbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.mobile-brand{display:none;font:600 19px var(--font-heading);color:var(--text-primary);white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,25px);list-style:none;margin:0;padding:0}
+.nav-links a{display:block;color:var(--text-muted);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:9px 0;position:relative}
+.nav-links a:after{content:"";position:absolute;bottom:2px;left:0;width:0;height:2px;background:var(--accent);transition:width .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text-primary)}
+.nav-links a:hover:after,.nav-links a.active:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-light);border-radius:50%;background:transparent;color:var(--text-secondary);cursor:pointer}
+.icon-btn:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-dropdown{position:relative}
+.theme-mode-btn{font:11px var(--font-mono);letter-spacing:.04em;padding:10px 12px;border:1px solid var(--border-light);background:transparent;color:var(--text-primary);cursor:pointer;text-transform:uppercase}
+.theme-mode-btn:hover,.theme-mode-btn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.theme-menu{display:none;position:absolute;right:0;top:calc(100% + 9px);min-width:145px;padding:6px;background:var(--bg-card);border:1px solid var(--border-strong);box-shadow:0 12px 30px #0002;z-index:1200}
+.theme-menu.open{display:flex;flex-direction:column;gap:2px}
+.theme-option{display:flex;justify-content:space-between;padding:9px 10px;border:0;background:transparent;color:var(--text-primary);font:11px var(--font-mono);cursor:pointer;text-align:left}
+.theme-option:hover,.theme-option.active{background:var(--accent-soft);color:var(--accent)}
+.theme-option .check-mark{visibility:hidden}.theme-option.active .check-mark{visibility:visible}
+.mobile-toggle{display:none}
+
+/* Hero: editorial two-column opening */
+.hero-section{padding:82px 0 76px;scroll-margin-top:var(--nav-height);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(48px,8vw,112px);align-items:start}
+.profile-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding-top:8px}
+.avatar-wrap{width:190px;height:220px;overflow:hidden;margin:0 0 27px;background:var(--bg-alt);border:1px solid var(--border-strong);border-radius:2px;display:flex;align-items:center;justify-content:center}
+.avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78)}
+.avatar-fallback{font:52px var(--font-heading);color:var(--accent)}
+.profile-name{font:400 clamp(28px,3vw,38px)/1.1 var(--font-heading);letter-spacing:-.04em;margin:0 0 7px}
+.profile-role{margin:0 0 8px;color:var(--text-muted);font-size:13px}
+.profile-affiliations{display:flex;flex-direction:column;gap:2px;color:var(--text-secondary);font-size:12px;line-height:1.5;margin-bottom:20px}
+.profile-affiliations span:first-child{color:var(--accent);font-weight:700}
+.profile-socials{display:flex;gap:15px;margin:0 0 20px}
+.social-link{display:inline-flex;color:var(--text-secondary)}
+.social-link:hover{color:var(--accent);transform:translateY(-2px)}
+.social-link svg{width:23px;height:23px}
+.erdos-pill{display:inline-flex;gap:7px;align-items:center;border-top:1px solid var(--border-strong);padding-top:10px;color:var(--text-muted);font-size:11px}
+.erdos-pill strong{font:11px var(--font-mono);color:var(--text-primary)}
+.about-heading{font:400 clamp(42px,6vw,72px)/.98 var(--font-heading);letter-spacing:-.055em;margin:0 0 28px;max-width:700px}
+.bio-paragraph{font-size:16px;line-height:1.9;color:var(--text-secondary);max-width:780px;margin:0 0 27px}
+.theorem-box{margin:30px 0 38px;padding:18px 22px;background:var(--bg-callout);border-left:2px solid var(--accent);color:var(--text-secondary);font:italic 14px/1.8 var(--font-heading)}
+.theorem-box .thm-title{font-style:normal;font-weight:bold;color:var(--text-primary);margin-right:5px}
+.theorem-box .thm-body{font-style:italic}
+.bio-subgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;border-top:1px solid var(--border-light);padding-top:25px}
+.subgrid-title{font:700 11px var(--font-body);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 15px}
+.interests-list{margin:0;padding-left:17px;color:var(--text-secondary);font-size:13px;display:flex;flex-direction:column;gap:6px}
+.interests-list li::marker{color:var(--accent)}
+.education-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}
+.edu-entry{display:flex;align-items:flex-start;gap:11px}
+.edu-icon{flex:none;width:17px;height:17px;margin-top:3px;color:var(--accent)}
+.edu-degree{font-size:13px;font-weight:600;line-height:1.45}
+.edu-inst{font-size:12px;color:var(--text-muted);margin-top:3px}
+
+/* Sections */
+.content-section{padding:72px 0;border-top:1px solid var(--border-light);scroll-margin-top:var(--nav-height)}
+.content-section.alt-bg{background:var(--bg-alt)}
+.section-grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(35px,7vw,95px);align-items:start}
+.section-heading{font:400 clamp(29px,3vw,39px)/1.1 var(--font-heading);letter-spacing:-.035em;margin:0}
+.section-subtitle{font:11px var(--font-mono);color:var(--text-muted);margin-top:12px;letter-spacing:.02em}
+.cards-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.clean-card{background:transparent;border:0;border-top:1px solid var(--border-strong);border-radius:0;padding:20px 0 23px;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card-title{font:600 17px/1.3 var(--font-heading);margin:0 0 8px;color:var(--text-primary)}
+.card-text{font-size:13px;line-height:1.75;color:var(--text-secondary);margin:0}
+.item-stack{display:flex;flex-direction:column;gap:0}
+.item-card{background:transparent;border:0;border-top:1px solid var(--border-strong);border-radius:0;padding:22px 0 27px;box-shadow:none}
+.item-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 18px;margin-bottom:7px}
+.item-title{font:600 19px/1.3 var(--font-heading);margin:0;color:var(--text-primary)}
+.tag-pill{font:10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 8px;white-space:nowrap}
+.item-meta{font:11px var(--font-mono);color:var(--text-muted);margin:9px 0 14px}
+.item-desc{font-size:13px;line-height:1.8;color:var(--text-secondary);margin:0;max-width:850px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.outline-btn{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--border-strong);color:var(--text-primary);font:10px var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.outline-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.course-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.course-pills li{font-size:12px;color:var(--text-secondary);background:transparent;border:1px solid var(--border-light);padding:7px 11px}
+.reading-list{list-style:none;margin:0;padding:0}
+.reading-list li{border-top:1px solid var(--border-strong);padding:18px 0;font:16px var(--font-heading);color:var(--text-secondary)}
+.reading-list strong{color:var(--text-primary)}
+.air-card{background:transparent;border:0;border-top:1px solid var(--border-strong);border-radius:0;padding:19px 0;box-shadow:none;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.air-rank{font:11px var(--font-mono);background:var(--accent);color:white;padding:8px 11px;white-space:nowrap}
+.contact-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.contact-row{display:flex;align-items:flex-start;gap:14px;font-size:13px;color:var(--text-secondary)}
+.contact-row svg{flex:none;width:19px;height:19px;margin-top:3px;color:var(--accent);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-footer{border-top:1px solid var(--border-light);padding:25px 0 30px;background:var(--bg-primary);font:10px var(--font-mono);letter-spacing:.02em;color:var(--text-muted)}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 25px}
+
+/* Search remains fully functional */
+.search-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);z-index:2000;align-items:flex-start;justify-content:center;padding:9vh 16px 16px}
+.search-modal.open{display:flex}
+.search-dialog{width:100%;max-width:620px;background:var(--bg-card);border:1px solid var(--border-strong);box-shadow:0 25px 70px #0005;overflow:hidden}
+.search-input-wrap{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border-light)}
+.search-input-wrap input{flex:1;min-width:0;border:0;background:transparent;color:var(--text-primary);font:14px var(--font-body);outline:0}
+.search-results{max-height:360px;overflow-y:auto;padding:8px}
+.search-result-item{display:block;padding:12px 14px;color:var(--text-primary)}
+.search-result-item:hover{background:var(--accent-soft)}
+.search-result-title{font:600 15px var(--font-heading);color:var(--accent)}
+.search-result-snippet{font-size:11px;color:var(--text-muted);margin-top:4px}
+.search-empty{padding:24px;text-align:center;color:var(--text-muted);font-size:13px}
+
+@media(max-width:960px){
+ .hero-grid,.section-grid{grid-template-columns:1fr;gap:35px}
+ .profile-card{display:grid;grid-template-columns:130px 1fr;column-gap:22px;align-items:center}
+ .avatar-wrap{grid-row:span 4;width:130px;height:155px;margin:0}
+ .profile-socials{margin:8px 0}.erdos-pill{grid-column:2}
+ .hero-section{padding-top:58px}
+}
+@media(max-width:768px){
+ :root{--nav-height:66px}
+ .container{padding:0 21px}
+ .navbar-inner{gap:10px}
+ .mobile-brand{display:block}
+ .mobile-toggle{display:inline-flex}
+ .nav-links{display:none;position:absolute;top:var(--nav-height);left:0;right:0;background:var(--bg-primary);border-bottom:1px solid var(--border-light);padding:15px 22px 20px;gap:4px;align-items:stretch;flex-direction:column}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:8px 0}
+ .hero-section{padding:45px 0 52px}
+ .about-heading{font-size:47px}
+ .bio-paragraph{font-size:14px}
+ .bio-subgrid,.cards-two-col{grid-template-columns:1fr;gap:22px}
+ .content-section{padding:48px 0}
+ .section-grid{gap:25px}
+ .section-heading{font-size:32px}
+ .profile-card{grid-template-columns:105px 1fr;column-gap:16px}
+ .avatar-wrap{width:105px;height:130px}
+ .profile-name{font-size:27px}
+ .profile-affiliations{font-size:11px}
+ .erdos-pill{font-size:10px}
+ .footer-inner{flex-direction:column}
+}
+@media(max-width:420px){
+ .theme-mode-btn{padding:8px;font-size:10px}
+ .icon-btn{width:34px;height:34px}
+ .profile-card{grid-template-columns:1fr}
+ .avatar-wrap{grid-row:auto;width:112px;height:135px;margin-bottom:17px}
+ .erdos-pill{grid-column:auto}
+ .about-heading{font-size:42px}
+}
+@media print{
+ .navbar,.search-modal{display:none!important}
+ body{padding-top:0;background:#fff;color:#111}
+ .content-section.alt-bg{background:#fff}
+}
+</style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#about" class="mobile-brand">Rahul Sharma</a>
+<!-- Top Navigation Bar -->
+<header class="navbar">
+<div class="container navbar-inner">
+<a href="#about" class="mobile-brand">Rahul Sharma</a>
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about" class="active">Home</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#talks">Talks</a></li>
-          <li><a href="#notes">Notes</a></li>
-          <li><a href="#reading">Reading</a></li>
-          <li><a href="#honors">Honors</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="CV.pdf" target="_blank" rel="noopener">CV</a></li>
-        </ul>
-      </nav>
+<nav aria-label="Main Navigation">
+<ul class="nav-links" id="navLinks">
+<li><a href="#about" class="active">Home</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#talks">Talks</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#reading">Reading</a></li>
+<li><a href="#honors">Honors</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search site" title="Search (/)">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
+<div class="nav-actions">
+<button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search site" title="Search (/)">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+</button>
 
-        <!-- 4-Mode Color Switcher -->
-        <div class="theme-dropdown" id="themeDropdown">
-          <button
-            type="button"
-            class="theme-mode-btn"
-            id="themeModeBtn"
-            aria-haspopup="true"
-            aria-expanded="false"
-            aria-controls="themeMenu"
-          >Light</button>
-          <div class="theme-menu" id="themeMenu" role="menu" aria-label="Select Color Mode">
-            <button type="button" class="theme-option" role="menuitemradio" data-set-theme="light" aria-checked="true">
-              <span>Light</span>
-              <span class="check-mark" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="theme-option" role="menuitemradio" data-set-theme="warm" aria-checked="false">
-              <span>Warm</span>
-              <span class="check-mark" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="theme-option" role="menuitemradio" data-set-theme="dark" aria-checked="false">
-              <span>Dark</span>
-              <span class="check-mark" aria-hidden="true">✓</span>
-            </button>
-            <button type="button" class="theme-option" role="menuitemradio" data-set-theme="scholar" aria-checked="false">
-              <span>Scholar</span>
-              <span class="check-mark" aria-hidden="true">✓</span>
-            </button>
-          </div>
-        </div>
+<!-- 4-Mode Color Switcher -->
+<div class="theme-dropdown" id="themeDropdown">
+<button
+type="button"
+class="theme-mode-btn"
+id="themeModeBtn"
+aria-haspopup="true"
+aria-expanded="false"
+aria-controls="themeMenu"
+>Light</button>
+<div class="theme-menu" id="themeMenu" role="menu" aria-label="Select Color Mode">
+<button type="button" class="theme-option" role="menuitemradio" data-set-theme="light" aria-checked="true">
+<span>Light</span>
+<span class="check-mark" aria-hidden="true">✓</span>
+</button>
+<button type="button" class="theme-option" role="menuitemradio" data-set-theme="warm" aria-checked="false">
+<span>Warm</span>
+<span class="check-mark" aria-hidden="true">✓</span>
+</button>
+<button type="button" class="theme-option" role="menuitemradio" data-set-theme="dark" aria-checked="false">
+<span>Dark</span>
+<span class="check-mark" aria-hidden="true">✓</span>
+</button>
+<button type="button" class="theme-option" role="menuitemradio" data-set-theme="scholar" aria-checked="false">
+<span>Scholar</span>
+<span class="check-mark" aria-hidden="true">✓</span>
+</button>
+</div>
+</div>
 
-        <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
-          <svg viewBox="0 0 24 24">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+<svg viewBox="0 0 24 24">
+<line x1="3" y1="6" x2="21" y2="6"></line>
+<line x1="3" y1="12" x2="21" y2="12"></line>
+<line x1="3" y1="18" x2="21" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+</header>
 
-  <main>
-    <!-- Hero / About Me Section -->
-    <section id="about" class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Left Profile Column -->
-          <div class="profile-card">
-            <div class="avatar-wrap" aria-label="Rahul Sharma">
-              <img src="profile.jpg" alt="Rahul Sharma" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <span class="avatar-fallback" style="display: none;">RS</span>
-            </div>
+<main>
+<!-- Hero / About Me Section -->
+<section id="about" class="hero-section">
+<div class="container">
+<div class="hero-grid">
+<!-- Left Profile Column -->
+<div class="profile-card">
+<div class="avatar-wrap" aria-label="Rahul Sharma">
+<img src="profile.jpg" alt="Rahul Sharma" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+<span class="avatar-fallback" style="display: none;">RS</span>
+</div>
 
-            <h1 class="profile-name">Rahul Sharma</h1>
-            <p class="profile-role">M.Math Student</p>
+<h1 class="profile-name">Rahul Sharma</h1>
+<p class="profile-role">M.Math Student</p>
 
-            <div class="profile-affiliations">
-              <span>Stat-Math Unit</span>
-              <span>Indian Statistical Institute, Bangalore</span>
-            </div>
+<div class="profile-affiliations">
+<span><a href="https://www.isibang.ac.in/~statmath/" target="_blank" rel="noopener">Stat-Math Unit</a></span>
+<span>Indian Statistical Institute, Bangalore</span>
+</div>
 
-            <div class="profile-socials" aria-label="Quick Links">
-              <!-- Email -->
-              <a class="social-link" href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry" title="Email" aria-label="Email">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-              </a>
-              <!-- Dedicated CV Icon -->
-              <a class="social-link" href="CV.pdf" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)" aria-label="Curriculum Vitae">
-                <svg viewBox="0 0 28 28" aria-hidden="true">
-                  <rect x="2" y="4" width="24" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
-                  <text x="14" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="currentColor">CV</text>
-                </svg>
-              </a>
-            </div>
+<div class="profile-socials" aria-label="Quick Links">
+<!-- Email -->
+<a class="social-link" href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry" title="Email" aria-label="Email">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+</svg>
+</a>
+<!-- Dedicated CV Icon -->
+<a class="social-link" href="CV.pdf" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)" aria-label="Curriculum Vitae">
+<svg viewBox="0 0 28 28" aria-hidden="true">
+<rect x="2" y="4" width="24" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
+<text x="14" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="currentColor">CV</text>
+</svg>
+</a>
+</div>
 
-            <div class="erdos-pill" title="Currently no published joint paper chain to Paul Erdős">
-              <span>Erdős Number:</span>
-              <strong>$\infty$ (infinite)</strong>
-            </div>
-          </div>
+<div class="erdos-pill" title="Currently no published joint paper chain to Paul Erdős">
+<span>Erdős Number:</span>
+<strong>$\infty$ (infinite)</strong>
+</div>
+</div>
 
-          <!-- Right Bio Column -->
-          <div>
-            <h2 class="about-heading">About me</h2>
-            <p class="bio-paragraph">
-              I am a second-year Master of Mathematics (M.Math) student at the <a href="#contact">Indian Statistical Institute (ISI), Bangalore</a>. Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside representation theory, Lie algebras, and homogeneous dynamical systems.
-            </p>
+<!-- Right Bio Column -->
+<div>
+<h2 class="about-heading">About me</h2>
+<p class="bio-paragraph">
+I am a second-year Master of Mathematics (M.Math) student at the <a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute (ISI), Bangalore</a>. Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside representation theory, Lie algebras, and homogeneous dynamical systems.
+</p>
 
-            <div class="theorem-box">
-              <span class="thm-title">Poincaré Recurrence Theorem.</span>
-              <span class="thm-body">
-                Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical system with $\mu(X)<\infty$. Then, for every measurable set $A\in\mathcal{B}$, almost every point $x\in A$ returns to $A$ infinitely often under the iterations of $T$.
-              </span>
-            </div>
+<div class="theorem-box">
+<span class="thm-title">Poincaré Recurrence Theorem.</span>
+<span class="thm-body">
+Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical system with $\mu(X)<\infty$. Then, for every measurable set $A\in\mathcal{B}$, almost every point $x\in A$ returns to $A$ infinitely often under the iterations of $T$.
+</span>
+</div>
 
-            <!-- Interests & Education Sub-Grid -->
-            <div class="bio-subgrid">
-              <div>
-                <h3 class="subgrid-title">Interests</h3>
-                <ul class="interests-list">
-                  <li>Analytic &amp; Probabilistic Number Theory</li>
-                  <li>Algebraic Number Theory</li>
-                  <li>Representation Theory &amp; Lie Algebras</li>
-                  <li>Homogeneous Dynamical Systems</li>
-                </ul>
-              </div>
+<!-- Interests & Education Sub-Grid -->
+<div class="bio-subgrid">
+<div>
+<h3 class="subgrid-title">Interests</h3>
+<ul class="interests-list">
+<li>Analytic &amp; Probabilistic Number Theory</li>
+<li>Algebraic Number Theory</li>
+<li>Representation Theory &amp; Lie Algebras</li>
+<li>Homogeneous Dynamical Systems</li>
+</ul>
+</div>
 
-              <div>
-                <h3 class="subgrid-title">Education</h3>
-                <ul class="education-list">
-                  <li class="edu-entry">
-                    <svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
-                    </svg>
-                    <div>
-                      <div class="edu-degree">M.Math (Master of Mathematics), 2025–2027</div>
-                      <div class="edu-inst">Indian Statistical Institute, Bangalore</div>
-                    </div>
-                  </li>
-                  <li class="edu-entry">
-                    <svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
-                    </svg>
-                    <div>
-                      <div class="edu-degree">B.Sc. (Hons.) Mathematics, 2021–2024</div>
-                      <div class="edu-inst">Shaheed Bhagat Singh College, University of Delhi</div>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div>
+<h3 class="subgrid-title">Education</h3>
+<ul class="education-list">
+<li class="edu-entry">
+<svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
+</svg>
+<div>
+<div class="edu-degree">M.Math (Master of Mathematics), 2025–2027</div>
+<div class="edu-inst">Indian Statistical Institute, Bangalore</div>
+</div>
+</li>
+<li class="edu-entry">
+<svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
+</svg>
+<div>
+<div class="edu-degree">B.Sc. (Hons.) Mathematics, 2021–2024</div>
+<div class="edu-inst">Shaheed Bhagat Singh College, University of Delhi</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Research Interests Detailed Section -->
-    <section id="research" class="content-section alt-bg">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Research Interests</h2>
-            <div class="section-subtitle">Core areas &amp; selected coursework</div>
-          </div>
+<!-- Research Interests Detailed Section -->
+<section id="research" class="content-section alt-bg">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Research Interests</h2>
+<div class="section-subtitle">Core areas &amp; selected coursework</div>
+</div>
 
-          <div>
-            <div class="cards-two-col" style="margin-bottom: 1.75rem;">
-              <div class="clean-card">
-                <div>
-                  <h3 class="card-title">Analytic &amp; Probabilistic Number Theory</h3>
-                  <p class="card-text">Random multiplicative functions, Poisson–Dirichlet processes, Selberg's central limit theorem, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.</p>
-                </div>
-              </div>
+<div>
+<div class="cards-two-col" style="margin-bottom: 1.75rem;">
+<div class="clean-card">
+<div>
+<h3 class="card-title">Analytic &amp; Probabilistic Number Theory</h3>
+<p class="card-text">Random multiplicative functions, Poisson–Dirichlet processes, Selberg's central limit theorem, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.</p>
+</div>
+</div>
 
-              <div class="clean-card">
-                <div>
-                  <h3 class="card-title">Algebraic Number Theory</h3>
-                  <p class="card-text">Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.</p>
-                </div>
-              </div>
+<div class="clean-card">
+<div>
+<h3 class="card-title">Algebraic Number Theory</h3>
+<p class="card-text">Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.</p>
+</div>
+</div>
 
-              <div class="clean-card">
-                <div>
-                  <h3 class="card-title">Representation Theory</h3>
-                  <p class="card-text">Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.</p>
-                </div>
-              </div>
+<div class="clean-card">
+<div>
+<h3 class="card-title">Representation Theory</h3>
+<p class="card-text">Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.</p>
+</div>
+</div>
 
-              <div class="clean-card">
-                <div>
-                  <h3 class="card-title">Homogeneous Dynamical Systems</h3>
-                  <p class="card-text">Ergodic theory, measure-preserving transformations, and flows on homogeneous spaces.</p>
-                </div>
-              </div>
-            </div>
+<div class="clean-card">
+<div>
+<h3 class="card-title">Homogeneous Dynamical Systems</h3>
+<p class="card-text">Ergodic theory, measure-preserving transformations, and flows on homogeneous spaces.</p>
+</div>
+</div>
+</div>
 
-            <h3 class="subgrid-title" style="font-size: 1rem; margin-bottom: 0.8rem;">Selected Advanced Coursework</h3>
-            <ul class="course-pills">
-              <li>Analytic &amp; Algebraic Number Theory</li>
-              <li>Representation Theory &amp; Lie Algebras</li>
-              <li>Functional &amp; Operator Theory</li>
-              <li>Measure-Theoretic Probability Theory</li>
-              <li>Complex Analysis</li>
-              <li>Fourier Analysis</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<h3 class="subgrid-title" style="font-size: 1rem; margin-bottom: 0.8rem;">Selected Advanced Coursework</h3>
+<ul class="course-pills">
+<li>Analytic &amp; Algebraic Number Theory</li>
+<li>Representation Theory &amp; Lie Algebras</li>
+<li>Functional &amp; Operator Theory</li>
+<li>Measure-Theoretic Probability Theory</li>
+<li>Complex Analysis</li>
+<li>Fourier Analysis</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="content-section">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Projects</h2>
-          </div>
+<!-- Projects Section -->
+<section id="projects" class="content-section">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Projects</h2>
+</div>
 
-          <div class="item-stack">
-            <article class="item-card">
-              <div class="item-top">
-                <h3 class="item-title">Lie Algebras, Root Systems, and Representation Theory</h3>
-                <span class="tag-pill">Reading Project</span>
-              </div>
-              <div class="item-meta">Summer Reading Project, Indian Institute of Technology (IIT) Delhi (May–July 2026)</div>
-              <p class="item-desc">
-                Studied the representation theory of finite groups, including Maschke’s theorem and character theory. Explored the structure theory of Lie algebras through Engel’s, Lie’s, and Weyl’s theorems, Jordan decomposition, and semisimple Lie algebras. Investigated axiomatic root systems, Weyl groups, Cartan matrices, Dynkin diagrams, and the classification of irreducible root systems.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="item-stack">
+<article class="item-card">
+<div class="item-top">
+<h3 class="item-title">Lie Algebras, Root Systems, and Representation Theory</h3>
+<span class="tag-pill">Reading Project</span>
+</div>
+<div class="item-meta">Summer Reading Project, Indian Institute of Technology (IIT) Delhi (May–July 2026)</div>
+<p class="item-desc">
+Studied the representation theory of finite groups, including Maschke’s theorem and character theory. Explored the structure theory of Lie algebras through Engel’s, Lie’s, and Weyl’s theorems, Jordan decomposition, and semisimple Lie algebras. Investigated axiomatic root systems, Weyl groups, Cartan matrices, Dynkin diagrams, and the classification of irreducible root systems.
+</p>
+</article>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Talks & Presentations Section -->
-    <section id="talks" class="content-section alt-bg">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Talks &amp; Presentations</h2>
-          </div>
+<!-- Talks & Presentations Section -->
+<section id="talks" class="content-section alt-bg">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Talks &amp; Presentations</h2>
+</div>
 
-          <div class="item-stack">
-            <article class="item-card">
-              <div class="item-top">
-                <h3 class="item-title">Majorization and Doubly Stochastic Matrices</h3>
-                <span class="tag-pill">Presentation</span>
-              </div>
-              <div class="item-meta">Linear Algebra, ISI Bangalore (Fall 2025)</div>
-              <p class="item-desc">
-                Presented the introductory theory of majorization and its characterization through doubly stochastic matrices.
-              </p>
-              <div class="btn-row">
-                <a class="outline-btn" href="MajSlides.pdf" target="_blank" rel="noopener">Slides</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="item-stack">
+<article class="item-card">
+<div class="item-top">
+<h3 class="item-title">Majorization and Doubly Stochastic Matrices</h3>
+<span class="tag-pill">Presentation</span>
+</div>
+<div class="item-meta">Linear Algebra, ISI Bangalore (Fall 2025)</div>
+<p class="item-desc">
+Presented the introductory theory of majorization and its characterization through doubly stochastic matrices.
+</p>
+<div class="btn-row">
+<a class="outline-btn" href="MajSlides.pdf" target="_blank" rel="noopener">Slides</a>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Lecture Notes Section -->
-    <section id="notes" class="content-section">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Lecture Notes</h2>
-            <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
-          </div>
+<!-- Lecture Notes Section -->
+<section id="notes" class="content-section">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Lecture Notes</h2>
+<div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
+</div>
 
-          <div class="cards-two-col">
-            <div class="clean-card">
-              <div>
-                <h3 class="card-title">Measure Theory &amp; Probability</h3>
-                <p class="card-text">$\sigma$-algebras, convergence theorems, product measures, signed measures, and $L^p$ spaces.</p>
-              </div>
-              <div class="btn-row" style="margin-top: 0.25rem;">
-                <a class="outline-btn" href="Measure_Theory_Notes.pdf" target="_blank" rel="noopener">Typeset</a>
-                <a class="outline-btn" href="Measure_Theory_Notes.zip" target="_blank" rel="noopener">LaTeX Code</a>
-                <a class="outline-btn" href="Measure Theory.pdf" target="_blank" rel="noopener">Handwritten</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="cards-two-col">
+<div class="clean-card">
+<div>
+<h3 class="card-title">Measure Theory &amp; Probability</h3>
+<p class="card-text">$\sigma$-algebras, convergence theorems, product measures, signed measures, and $L^p$ spaces.</p>
+</div>
+<div class="btn-row" style="margin-top: 0.25rem;">
+<a class="outline-btn" href="Measure_Theory_Notes.pdf" target="_blank" rel="noopener">Typeset</a>
+<a class="outline-btn" href="Measure_Theory_Notes.zip" target="_blank" rel="noopener">LaTeX Code</a>
+<a class="outline-btn" href="Measure Theory.pdf" target="_blank" rel="noopener">Handwritten</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Reading List Section -->
-    <section id="reading" class="content-section alt-bg">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Reading List</h2>
-            <div class="section-subtitle">Current study</div>
-          </div>
+<!-- Reading List Section -->
+<section id="reading" class="content-section alt-bg">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Reading List</h2>
+<div class="section-subtitle">Current study</div>
+</div>
 
-          <ul class="reading-list">
-            <li>
-              <strong>Peter Walters</strong>, <em>An Introduction to Ergodic Theory</em>.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<ul class="reading-list">
+<li>
+<strong>Peter Walters</strong>, <em>An Introduction to Ergodic Theory</em>.
+</li>
+</ul>
+</div>
+</div>
+</section>
 
-    <!-- Honors & AIR Section -->
-    <section id="honors" class="content-section">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Honors &amp; Ranks</h2>
-            <div class="section-subtitle">All India Ranks (AIR)</div>
-          </div>
+<!-- Honors & AIR Section -->
+<section id="honors" class="content-section">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Honors &amp; Ranks</h2>
+<div class="section-subtitle">All India Ranks (AIR)</div>
+</div>
 
-          <div class="cards-two-col">
-            <div class="air-card">
-              <div>
-                <div class="card-title" style="margin-bottom: 0.2rem;">ISI M.Math Entrance Examination</div>
-                <div class="item-meta" style="margin: 0;">Indian Statistical Institute &bull; 2025</div>
-              </div>
-              <span class="air-rank">AIR 21</span>
-            </div>
+<div class="cards-two-col">
+<div class="air-card">
+<div>
+<div class="card-title" style="margin-bottom: 0.2rem;">ISI M.Math Entrance Examination</div>
+<div class="item-meta" style="margin: 0;">Indian Statistical Institute &bull; 2025</div>
+</div>
+<span class="air-rank">AIR 21</span>
+</div>
 
-            <div class="air-card">
-              <div>
-                <div class="card-title" style="margin-bottom: 0.2rem;">IIT JAM Mathematics</div>
-                <div class="item-meta" style="margin: 0;">Joint Admission Test for Masters &bull; 2025</div>
-              </div>
-              <span class="air-rank">AIR 99</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="air-card">
+<div>
+<div class="card-title" style="margin-bottom: 0.2rem;">IIT JAM Mathematics</div>
+<div class="item-meta" style="margin: 0;">Joint Admission Test for Masters &bull; 2025</div>
+</div>
+<span class="air-rank">AIR 99</span>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="content-section alt-bg">
-      <div class="container">
-        <div class="section-grid">
-          <div>
-            <h2 class="section-heading">Contact</h2>
-          </div>
+<!-- Contact Section -->
+<section id="contact" class="content-section alt-bg">
+<div class="container">
+<div class="section-grid">
+<div>
+<h2 class="section-heading">Contact</h2>
+</div>
 
-          <ul class="contact-list">
-            <li class="contact-row">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <div>
-                <a href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry">mmat2518@isibang.ac.in</a><br />
-                <a href="mailto:sharmarahulnew02@gmail.com">sharmarahulnew02@gmail.com</a>
-              </div>
-            </li>
+<ul class="contact-list">
+<li class="contact-row">
+<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+<div>
+<a href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry">mmat2518@isibang.ac.in</a><br />
+<a href="mailto:sharmarahulnew02@gmail.com">sharmarahulnew02@gmail.com</a>
+</div>
+</li>
 
-            <li class="contact-row">
-              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <div>
-                Stat-Math Unit<br />
-                Indian Statistical Institute, Bangalore Centre<br />
-                8th Mile Mysore Road, Bengaluru 560059, India
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
+<li class="contact-row">
+<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div>
+Stat-Math Unit<br />
+Indian Statistical Institute, Bangalore Centre<br />
+8th Mile Mysore Road, Bengaluru 560059, India
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bengaluru 560059</div>
-      <div>Last updated: December 2026 &bull; Rahul Sharma</div>
-    </div>
-  </footer>
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container footer-inner">
+<div>Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bengaluru 560059</div>
+<div>Last updated: December 2026 &bull; Rahul Sharma</div>
+</div>
+</footer>
 
-  <!-- Quick Search Modal -->
-  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search homepage">
-    <div class="search-dialog">
-      <div class="search-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Search sections, notes, projects, coursework..." autocomplete="off" />
-        <button type="button" class="icon-btn" id="searchCloseBtn" aria-label="Close search">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="search-results" id="searchResults"></div>
-    </div>
-  </div>
+<!-- Quick Search Modal -->
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search homepage">
+<div class="search-dialog">
+<div class="search-input-wrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+</svg>
+<input type="text" id="searchInput" placeholder="Search sections, notes, projects, coursework..." autocomplete="off" />
+<button type="button" class="icon-btn" id="searchCloseBtn" aria-label="Close search">
+<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+</button>
+</div>
+<div class="search-results" id="searchResults"></div>
+</div>
+</div>
 
-  <script>
-    // 1. 4-Mode Color Dropdown Selector
-    (function () {
-      const root = document.documentElement;
-      const dropdown = document.getElementById('themeDropdown');
-      const modeBtn = document.getElementById('themeModeBtn');
-      const menu = document.getElementById('themeMenu');
-      const options = document.querySelectorAll('[data-set-theme]');
+<script>
+// 1. 4-Mode Color Dropdown Selector
+(function () {
+const root = document.documentElement;
+const dropdown = document.getElementById('themeDropdown');
+const modeBtn = document.getElementById('themeModeBtn');
+const menu = document.getElementById('themeMenu');
+const options = document.querySelectorAll('[data-set-theme]');
 
-      const labels = {
-        light: 'Light',
-        warm: 'Warm',
-        dark: 'Dark',
-        scholar: 'Scholar'
-      };
+const labels = {
+light: 'Light',
+warm: 'Warm',
+dark: 'Dark',
+scholar: 'Scholar'
+};
 
-      function setMenuOpen(isOpen) {
-        menu.classList.toggle('open', isOpen);
-        modeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      }
+function setMenuOpen(isOpen) {
+menu.classList.toggle('open', isOpen);
+modeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
 
-      function applyTheme(themeId) {
-        if (!labels[themeId]) themeId = 'light';
-        root.setAttribute('data-theme', themeId);
-        modeBtn.textContent = labels[themeId];
+function applyTheme(themeId) {
+if (!labels[themeId]) themeId = 'light';
+root.setAttribute('data-theme', themeId);
+modeBtn.textContent = labels[themeId];
 
-        options.forEach(function (opt) {
-          const isActive = opt.getAttribute('data-set-theme') === themeId;
-          opt.classList.toggle('active', isActive);
-          opt.setAttribute('aria-checked', isActive ? 'true' : 'false');
-        });
+options.forEach(function (opt) {
+const isActive = opt.getAttribute('data-set-theme') === themeId;
+opt.classList.toggle('active', isActive);
+opt.setAttribute('aria-checked', isActive ? 'true' : 'false');
+});
 
-        try { localStorage.setItem('academic-theme', themeId); } catch (e) {}
-      }
+try { localStorage.setItem('academic-theme', themeId); } catch (e) {}
+}
 
-      applyTheme(root.getAttribute('data-theme') || 'light');
+applyTheme(root.getAttribute('data-theme') || 'light');
 
-      modeBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setMenuOpen(!menu.classList.contains('open'));
-      });
+modeBtn.addEventListener('click', function (e) {
+e.stopPropagation();
+setMenuOpen(!menu.classList.contains('open'));
+});
 
-      options.forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          applyTheme(opt.getAttribute('data-set-theme'));
-          setMenuOpen(false);
-        });
-      });
+options.forEach(function (opt) {
+opt.addEventListener('click', function () {
+applyTheme(opt.getAttribute('data-set-theme'));
+setMenuOpen(false);
+});
+});
 
-      document.addEventListener('click', function (e) {
-        if (!dropdown.contains(e.target)) setMenuOpen(false);
-      });
+document.addEventListener('click', function (e) {
+if (!dropdown.contains(e.target)) setMenuOpen(false);
+});
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && menu.classList.contains('open')) {
-          setMenuOpen(false);
-          modeBtn.focus();
-        }
-      });
-    })();
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && menu.classList.contains('open')) {
+setMenuOpen(false);
+modeBtn.focus();
+}
+});
+})();
 
-    // 2. Mobile Navigation Toggle
-    (function () {
-      const btn = document.getElementById('mobileMenuBtn');
-      const nav = document.getElementById('navLinks');
+// 2. Mobile Navigation Toggle
+(function () {
+const btn = document.getElementById('mobileMenuBtn');
+const nav = document.getElementById('navLinks');
 
-      btn.addEventListener('click', function () {
-        const open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
+btn.addEventListener('click', function () {
+const open = nav.classList.toggle('open');
+btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          nav.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    })();
+nav.querySelectorAll('a').forEach(function (link) {
+link.addEventListener('click', function () {
+nav.classList.remove('open');
+btn.setAttribute('aria-expanded', 'false');
+});
+});
+})();
 
-    // 3. Active Nav Link on Scroll
-    (function () {
-      const sections = document.querySelectorAll('main section[id]');
-      const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+// 3. Active Nav Link on Scroll
+(function () {
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
 
-      function onScroll() {
-        let current = 'about';
-        const scrollPos = window.scrollY + 120;
-        sections.forEach(function (sec) {
-          if (scrollPos >= sec.offsetTop) current = sec.id;
-        });
-        navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-        });
-      }
+function onScroll() {
+let current = 'about';
+const scrollPos = window.scrollY + 120;
+sections.forEach(function (sec) {
+if (scrollPos >= sec.offsetTop) current = sec.id;
+});
+navLinks.forEach(function (link) {
+link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+});
+}
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+})();
 
-    // 4. Quick On-Page Search Modal
-    (function () {
-      const modal = document.getElementById('searchModal');
-      const openBtn = document.getElementById('searchOpenBtn');
-      const closeBtn = document.getElementById('searchCloseBtn');
-      const input = document.getElementById('searchInput');
-      const resultsBox = document.getElementById('searchResults');
+// 4. Quick On-Page Search Modal
+(function () {
+const modal = document.getElementById('searchModal');
+const openBtn = document.getElementById('searchOpenBtn');
+const closeBtn = document.getElementById('searchCloseBtn');
+const input = document.getElementById('searchInput');
+const resultsBox = document.getElementById('searchResults');
 
-      const index = [
-        { title: 'About Me & Education', href: '#about', text: 'M.Math ISI Bangalore B.Sc Shaheed Bhagat Singh College University of Delhi Poincare Recurrence Theorem Erdos number' },
-        { title: 'Research Interests & Coursework', href: '#research', text: 'Analytic Probabilistic Number Theory Random multiplicative functions Poisson Dirichlet Selberg Algebraic Number Theory Dedekind Representation Theory Lie algebras root systems Homogeneous Dynamical Systems Ergodic Functional Operator Measure Complex Fourier Analysis' },
-        { title: 'Projects — Lie Algebras & Root Systems', href: '#projects', text: 'Summer Reading Project IIT Delhi Maschke character theory Engel Lie Weyl Jordan semisimple Cartan matrices Dynkin diagrams' },
-        { title: 'Talks — Majorization & Doubly Stochastic Matrices', href: '#talks', text: 'Linear Algebra ISI Bangalore Fall 2025 presentation slides' },
-        { title: 'Lecture Notes — Measure Theory & Probability', href: '#notes', text: 'sigma algebras convergence theorems product signed measures Lp spaces typeset latex code handwritten' },
-        { title: 'Reading List', href: '#reading', text: 'Peter Walters An Introduction to Ergodic Theory current study' },
-        { title: 'Honors & All India Ranks (AIR)', href: '#honors', text: 'ISI M.Math Entrance AIR 21 IIT JAM Mathematics AIR 99 2025' },
-        { title: 'Contact & Address', href: '#contact', text: 'mmat2518@isibang.ac.in sharmarahulnew02@gmail.com Stat-Math Unit Bengaluru Mysore Road' }
-      ];
+const index = [
+{ title: 'About Me & Education', href: '#about', text: 'M.Math ISI Bangalore B.Sc Shaheed Bhagat Singh College University of Delhi Poincare Recurrence Theorem Erdos number' },
+{ title: 'Research Interests & Coursework', href: '#research', text: 'Analytic Probabilistic Number Theory Random multiplicative functions Poisson Dirichlet Selberg Algebraic Number Theory Dedekind Representation Theory Lie algebras root systems Homogeneous Dynamical Systems Ergodic Functional Operator Measure Complex Fourier Analysis' },
+{ title: 'Projects — Lie Algebras & Root Systems', href: '#projects', text: 'Summer Reading Project IIT Delhi Maschke character theory Engel Lie Weyl Jordan semisimple Cartan matrices Dynkin diagrams' },
+{ title: 'Talks — Majorization & Doubly Stochastic Matrices', href: '#talks', text: 'Linear Algebra ISI Bangalore Fall 2025 presentation slides' },
+{ title: 'Lecture Notes — Measure Theory & Probability', href: '#notes', text: 'sigma algebras convergence theorems product signed measures Lp spaces typeset latex code handwritten' },
+{ title: 'Reading List', href: '#reading', text: 'Peter Walters An Introduction to Ergodic Theory current study' },
+{ title: 'Honors & All India Ranks (AIR)', href: '#honors', text: 'ISI M.Math Entrance AIR 21 IIT JAM Mathematics AIR 99 2025' },
+{ title: 'Contact & Address', href: '#contact', text: 'mmat2518@isibang.ac.in sharmarahulnew02@gmail.com Stat-Math Unit Bengaluru Mysore Road' }
+];
 
-      function render(query) {
-        const q = query.trim().toLowerCase();
-        const matches = q
-          ? index.filter(item => (item.title + ' ' + item.text).toLowerCase().includes(q))
-          : index;
+function render(query) {
+const q = query.trim().toLowerCase();
+const matches = q
+? index.filter(item => (item.title + ' ' + item.text).toLowerCase().includes(q))
+: index;
 
-        if (!matches.length) {
-          resultsBox.innerHTML = '<div class="search-empty">No matching sections found.</div>';
-          return;
-        }
+if (!matches.length) {
+resultsBox.innerHTML = '<div class="search-empty">No matching sections found.</div>';
+return;
+}
 
-        resultsBox.innerHTML = matches.map(item => (
-          '<a class="search-result-item" href="' + item.href + '">' +
-            '<div class="search-result-title">' + item.title + '</div>' +
-            '<div class="search-result-snippet">' + item.text.slice(0, 95) + '...</div>' +
-          '</a>'
-        )).join('');
+resultsBox.innerHTML = matches.map(item => (
+'<a class="search-result-item" href="' + item.href + '">' +
+'<div class="search-result-title">' + item.title + '</div>' +
+'<div class="search-result-snippet">' + item.text.slice(0, 95) + '...</div>' +
+'</a>'
+)).join('');
 
-        resultsBox.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-      }
+resultsBox.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+}
 
-      function open() {
-        modal.classList.add('open');
-        input.value = '';
-        render('');
-        setTimeout(() => input.focus(), 20);
-      }
+function open() {
+modal.classList.add('open');
+input.value = '';
+render('');
+setTimeout(() => input.focus(), 20);
+}
 
-      function close() {
-        modal.classList.remove('open');
-      }
+function close() {
+modal.classList.remove('open');
+}
 
-      openBtn.addEventListener('click', open);
-      closeBtn.addEventListener('click', close);
-      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
-      input.addEventListener('input', function () { render(input.value); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) close();
-        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !modal.classList.contains('open')) {
-          e.preventDefault();
-          open();
-        }
-      });
-    })();
-  </script>
+openBtn.addEventListener('click', open);
+closeBtn.addEventListener('click', close);
+modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+input.addEventListener('input', function () { render(input.value); });
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && modal.classList.contains('open')) close();
+if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !modal.classList.contains('open')) {
+e.preventDefault();
+open();
+}
+});
+})();
+</script>
 </body>
 </html>
