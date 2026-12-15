@@ -1,27 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-layout="simple" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rahul Sharma — Academic Homepage</title>
-<link rel="icon" type="image/png" href="assets/images/RS.png" />
+<title>Rahul Sharma</title>
 <meta name="description" content="Academic homepage of Rahul Sharma, Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore." />
-
-<!-- Apply saved layout and color theme before first paint -->
-<script>
-(function () {
-  try {
-    var savedLayout = localStorage.getItem('academic-layout');
-    if (savedLayout === 'simple' || savedLayout === 'modern') {
-      document.documentElement.setAttribute('data-layout', savedLayout);
-    }
-    var savedTheme = localStorage.getItem('academic-theme');
-    if (savedTheme && ['light', 'warm', 'dark', 'scholar'].indexOf(savedTheme) !== -1) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-  } catch (e) {}
-})();
-</script>
 
 <!-- MathJax 3 Configuration -->
 <script>
@@ -38,1326 +21,233 @@ window.MathJax = {
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- Fonts for Modern Layout -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
 <style>
-/* ==========================================================================
-   1. SIMPLE LAYOUT STYLES (Scoped to html[data-layout="simple"])
-   ========================================================================== */
-html[data-layout="simple"] body {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14.5px;
-  line-height: 1.4;
-  color: #000000;
-  background-color: #ffffff;
-  margin: 12px 16px 36px 16px;
-  max-width: 1100px;
-  padding: 0;
-}
-
-html[data-layout="simple"] a {
-  color: #0000ee;
-  text-decoration: underline;
-}
-
-html[data-layout="simple"] a:visited {
-  color: #551a8b;
-}
-
-html[data-layout="simple"] .simple-topbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 8px;
-}
-
-html[data-layout="simple"] .style-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-html[data-layout="simple"] .style-toggle-btn {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12.5px;
-  padding: 4px 10px;
-  background: #f5f5f5;
-  color: #111111;
-  border: 1px solid #bbbbbb;
-  cursor: pointer;
-}
-
-html[data-layout="simple"] .style-toggle-btn:hover {
-  background: #eaeaea;
-}
-
-html[data-layout="simple"] .style-menu {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 4px);
-  min-width: 130px;
-  background: #ffffff;
-  border: 1px solid #aaaaaa;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  z-index: 1000;
-}
-
-html[data-layout="simple"] .style-menu.open {
-  display: flex;
-  flex-direction: column;
-}
-
-html[data-layout="simple"] .style-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  color: #111111;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12.5px;
-  text-align: left;
-  cursor: pointer;
-}
-
-html[data-layout="simple"] .style-option:hover,
-html[data-layout="simple"] .style-option.active {
-  background: #eeeeee;
-  font-weight: bold;
-}
-
-html[data-layout="simple"] .style-option .check-mark {
-  visibility: hidden;
-}
-
-html[data-layout="simple"] .style-option.active .check-mark {
-  visibility: visible;
-}
-
-html[data-layout="simple"] .header-block {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-html[data-layout="simple"] .profile-photo {
-  width: 195px;
-  height: auto;
-  display: block;
-  flex-shrink: 0;
-}
-
-html[data-layout="simple"] .header-info {
-  padding-top: 4px;
-}
-
-html[data-layout="simple"] .header-info h1 {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 14px 0 14px 0;
-}
-
-html[data-layout="simple"] .header-info p {
-  margin: 0 0 12px 0;
-}
-
-html[data-layout="simple"] h2 {
-  font-size: 15.5px;
-  font-weight: bold;
-  margin: 18px 0 6px 0;
-}
-
-html[data-layout="simple"] p.inline-section {
-  margin: 10px 0;
-}
-
-html[data-layout="simple"] ul {
-  margin: 6px 0 14px 0;
-  padding-left: 24px;
-}
-
-html[data-layout="simple"] li {
-  margin-bottom: 3px;
-}
-
-html[data-layout="simple"] .theorem {
-  margin: 14px 0;
-  padding: 10px 14px;
-  border: 1px solid #cccccc;
-  border-left: 3px solid #222222;
-  background-color: #f9f9f9;
-  color: #111111;
-}
-
-html[data-layout="simple"] footer {
-  margin-top: 28px;
-  padding-top: 8px;
-  border-top: 1px solid #dddddd;
-  font-size: 12.5px;
-  color: #444444;
-}
-
-@media (max-width: 600px) {
-  html[data-layout="simple"] .header-block {
-    flex-direction: column;
-    gap: 10px;
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: #000000;
+    background-color: #ffffff;
+    margin: 12px 16px 36px 16px;
+    max-width: 1100px;
   }
-  html[data-layout="simple"] .profile-photo {
-    width: 160px;
+
+  a {
+    color: #0000ee;
+    text-decoration: underline;
   }
-  html[data-layout="simple"] .header-info h1 {
-    margin-top: 4px;
+
+  a:visited {
+    color: #551a8b;
   }
-}
 
-/* ==========================================================================
-   2. MODERN LAYOUT STYLES (Scoped to html[data-layout="modern"])
-   ========================================================================== */
-html[data-layout="modern"],
-html[data-layout="modern"][data-theme="light"] {
-  --bg-primary:#ffffff; --bg-alt:#f6f6f6; --bg-card:#ffffff; --bg-nav:rgba(255,255,255,.94);
-  --bg-callout:#f4f4f4; --text-primary:#111111; --text-secondary:#404040; --text-muted:#737373;
-  --accent:#111111; --accent-hover:#454545; --accent-soft:rgba(17,17,17,.065);
-  --border-light:#e6e6e6; --border-strong:#c4c4c4;
-  --nav-shadow:0 1px 0 rgba(0,0,0,.06); --card-shadow:none;
-  --font-heading:Georgia,'Times New Roman',serif; --font-body:Inter,Arial,sans-serif;
-  --font-mono:'JetBrains Mono',monospace; --nav-height:76px;
-}
-html[data-layout="modern"][data-theme="light"] .bio-paragraph a,
-html[data-layout="modern"][data-theme="light"] .profile-affiliations a,
-html[data-layout="modern"][data-theme="light"] .contact-row a {
-  text-decoration:underline;
-  text-decoration-color:rgba(17,17,17,.35);
-  text-underline-offset:3px;
-  text-decoration-thickness:1px;
-}
-html[data-layout="modern"][data-theme="light"] .bio-paragraph a:hover,
-html[data-layout="modern"][data-theme="light"] .profile-affiliations a:hover,
-html[data-layout="modern"][data-theme="light"] .contact-row a:hover {
-  text-decoration-color:#111111;
-}
-html[data-layout="modern"][data-theme="warm"] {
-  --bg-primary:#f1e6d5; --bg-alt:#e7d9c5; --bg-card:#f8f0e4; --bg-nav:rgba(241,230,213,.95);
-  --bg-callout:#e9d9c6; --text-primary:#2d2119; --text-secondary:#554337; --text-muted:#826f5d;
-  --accent:#9b422d; --accent-hover:#713020; --accent-soft:rgba(155,66,45,.12);
-  --border-light:#d6c5ad; --border-strong:#bda88e; --nav-shadow:0 1px 0 rgba(45,33,25,.1); --card-shadow:none;
-}
-html[data-layout="modern"][data-theme="dark"] {
-  --bg-primary:#111a18; --bg-alt:#17231f; --bg-card:#1b2924; --bg-nav:rgba(17,26,24,.95);
-  --bg-callout:#20312a; --text-primary:#edf0e8; --text-secondary:#c3ccc2; --text-muted:#91a096;
-  --accent:#e28a68; --accent-hover:#f0a184; --accent-soft:rgba(226,138,104,.13);
-  --border-light:#2b3b34; --border-strong:#40564a; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-}
-html[data-layout="modern"][data-theme="scholar"] {
-  --bg-primary:#14251f; --bg-alt:#1b3028; --bg-card:#20382e; --bg-nav:rgba(20,37,31,.96);
-  --bg-callout:#263d32; --text-primary:#f2eddf; --text-secondary:#d7d5c7; --text-muted:#a6b2a4;
-  --accent:#d8b46b; --accent-hover:#edce8d; --accent-soft:rgba(216,180,107,.13);
-  --border-light:#334b3e; --border-strong:#526c5b; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-}
+  /* Top Profile Header */
+  .header-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
 
-html[data-layout="modern"] * { box-sizing: border-box; }
-html[data-layout="modern"] { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 20px); }
-html[data-layout="modern"] body {
-  margin: 0; padding-top: var(--nav-height); background: var(--bg-primary); color: var(--text-primary);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased;
-  transition: background .2s, color .2s;
-}
-html[data-layout="modern"] a { color: var(--accent); text-decoration: none; transition: color .15s; }
-html[data-layout="modern"] a:hover { color: var(--accent-hover); }
-html[data-layout="modern"] :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-html[data-layout="modern"] .container { width: min(1180px, 100%); margin: 0 auto; padding: 0 34px; }
+  .profile-photo {
+    width: 195px;
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+  }
 
-/* Modern Navigation */
-html[data-layout="modern"] .navbar { position: fixed; inset: 0 0 auto; height: var(--nav-height); z-index: 1000; background: var(--bg-nav); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-light); }
-html[data-layout="modern"] .navbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-html[data-layout="modern"] .mobile-brand { display: none; font: 600 19px var(--font-heading); color: var(--text-primary); white-space: nowrap; }
-html[data-layout="modern"] .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 25px); list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .nav-links a { display: block; color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: 9px 0; position: relative; }
-html[data-layout="modern"] .nav-links a:after { content: ""; position: absolute; bottom: 2px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width .2s; }
-html[data-layout="modern"] .nav-links a:hover,
-html[data-layout="modern"] .nav-links a.active { color: var(--text-primary); }
-html[data-layout="modern"] .nav-links a:hover:after,
-html[data-layout="modern"] .nav-links a.active:after { width: 100%; }
-html[data-layout="modern"] .nav-actions { display: flex; align-items: center; gap: 8px; }
-html[data-layout="modern"] .icon-btn { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; }
-html[data-layout="modern"] .icon-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-html[data-layout="modern"] .icon-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .header-info {
+    padding-top: 4px;
+  }
 
-html[data-layout="modern"] .theme-dropdown,
-html[data-layout="modern"] .style-dropdown { position: relative; }
-html[data-layout="modern"] .theme-mode-btn,
-html[data-layout="modern"] .style-toggle-btn {
-  font: 11px var(--font-mono); letter-spacing: .04em; padding: 10px 12px;
-  border: 1px solid var(--border-light); background: transparent; color: var(--text-primary);
-  cursor: pointer; text-transform: uppercase; white-space: nowrap;
-}
-html[data-layout="modern"] .theme-mode-btn:hover,
-html[data-layout="modern"] .theme-mode-btn[aria-expanded=true],
-html[data-layout="modern"] .style-toggle-btn:hover,
-html[data-layout="modern"] .style-toggle-btn[aria-expanded=true] { border-color: var(--accent); color: var(--accent); }
-html[data-layout="modern"] .theme-menu,
-html[data-layout="modern"] .style-menu {
-  display: none; position: absolute; right: 0; top: calc(100% + 9px); min-width: 145px; padding: 6px;
-  background: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: 0 12px 30px #0002; z-index: 1200;
-}
-html[data-layout="modern"] .theme-menu.open,
-html[data-layout="modern"] .style-menu.open { display: flex; flex-direction: column; gap: 2px; }
-html[data-layout="modern"] .theme-option,
-html[data-layout="modern"] .style-option {
-  display: flex; justify-content: space-between; padding: 9px 10px; border: 0;
-  background: transparent; color: var(--text-primary); font: 11px var(--font-mono); cursor: pointer; text-align: left;
-}
-html[data-layout="modern"] .theme-option:hover,
-html[data-layout="modern"] .theme-option.active,
-html[data-layout="modern"] .style-option:hover,
-html[data-layout="modern"] .style-option.active { background: var(--accent-soft); color: var(--accent); }
-html[data-layout="modern"] .theme-option .check-mark,
-html[data-layout="modern"] .style-option .check-mark { visibility: hidden; }
-html[data-layout="modern"] .theme-option.active .check-mark,
-html[data-layout="modern"] .style-option.active .check-mark { visibility: visible; }
-html[data-layout="modern"] .mobile-toggle { display: none; }
+  .header-info h1 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 14px 0 14px 0;
+  }
 
-/* Modern Hero */
-html[data-layout="modern"] .hero-section { padding: 82px 0 76px; scroll-margin-top: var(--nav-height); position: relative; overflow: hidden; }
-html[data-layout="modern"] .hero-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(48px, 8vw, 112px); align-items: start; }
-html[data-layout="modern"] .profile-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-top: 8px; }
-html[data-layout="modern"] .avatar-wrap { width: 190px; height: 220px; overflow: hidden; margin: 0 0 27px; background: var(--bg-alt); border: 1px solid var(--border-strong); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
-html[data-layout="modern"] .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.78); }
-html[data-layout="modern"] .avatar-fallback { font: 52px var(--font-heading); color: var(--accent); }
-html[data-layout="modern"] .profile-name { font: 400 clamp(28px, 3vw, 38px)/1.1 var(--font-heading); letter-spacing: -.04em; margin: 0 0 7px; }
-html[data-layout="modern"] .profile-role { margin: 0 0 8px; color: var(--text-muted); font-size: 13px; }
-html[data-layout="modern"] .profile-affiliations { display: flex; flex-direction: column; gap: 2px; color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin-bottom: 20px; }
-html[data-layout="modern"] .profile-affiliations span:first-child { color: var(--accent); font-weight: 700; }
-html[data-layout="modern"] .profile-socials { display: flex; gap: 15px; margin: 0 0 20px; }
-html[data-layout="modern"] .social-link { display: inline-flex; color: var(--text-secondary); }
-html[data-layout="modern"] .social-link:hover { color: var(--accent); transform: translateY(-2px); }
-html[data-layout="modern"] .social-link svg { width: 23px; height: 23px; }
-html[data-layout="modern"] .erdos-pill { display: inline-flex; gap: 7px; align-items: center; border-top: 1px solid var(--border-strong); padding-top: 10px; color: var(--text-muted); font-size: 11px; }
-html[data-layout="modern"] .erdos-pill strong { font: 11px var(--font-mono); color: var(--text-primary); }
-html[data-layout="modern"] .about-heading { font: 400 clamp(42px, 6vw, 72px)/.98 var(--font-heading); letter-spacing: -.055em; margin: 0 0 28px; max-width: 700px; }
-html[data-layout="modern"] .bio-paragraph { font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 780px; margin: 0 0 27px; }
-html[data-layout="modern"] .theorem-box { margin: 30px 0 38px; padding: 18px 22px; background: var(--bg-callout); border-left: 2px solid var(--accent); color: var(--text-secondary); font: italic 14px/1.8 var(--font-heading); }
-html[data-layout="modern"] .theorem-box .thm-title { font-style: normal; font-weight: bold; color: var(--text-primary); margin-right: 5px; }
-html[data-layout="modern"] .theorem-box .thm-body { font-style: italic; }
-html[data-layout="modern"] .bio-subgrid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 38px; border-top: 1px solid var(--border-light); padding-top: 25px; }
-html[data-layout="modern"] .subgrid-title { font: 700 11px var(--font-body); letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin: 0 0 15px; }
-html[data-layout="modern"] .interests-list { margin: 0; padding-left: 17px; color: var(--text-secondary); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
-html[data-layout="modern"] .interests-list li::marker { color: var(--accent); }
-html[data-layout="modern"] .education-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 15px; }
-html[data-layout="modern"] .edu-entry { display: flex; align-items: flex-start; gap: 11px; }
-html[data-layout="modern"] .edu-icon { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--accent); }
-html[data-layout="modern"] .edu-degree { font-size: 13px; font-weight: 600; line-height: 1.45; }
-html[data-layout="modern"] .edu-inst { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .header-info p {
+    margin: 0 0 12px 0;
+  }
+  
+  /* Sections */
+  h2 {
+    font-size: 15.5px;
+    font-weight: bold;
+    margin: 18px 0 6px 0;
+  }
 
-/* Modern Sections */
-html[data-layout="modern"] .content-section { padding: 72px 0; border-top: 1px solid var(--border-light); scroll-margin-top: var(--nav-height); }
-html[data-layout="modern"] .content-section.alt-bg { background: var(--bg-alt); }
-html[data-layout="modern"] .section-grid { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: clamp(35px, 7vw, 95px); align-items: start; }
-html[data-layout="modern"] .section-heading { font: 400 clamp(29px, 3vw, 39px)/1.1 var(--font-heading); letter-spacing: -.035em; margin: 0; }
-html[data-layout="modern"] .section-subtitle { font: 11px var(--font-mono); color: var(--text-muted); margin-top: 12px; letter-spacing: .02em; }
-html[data-layout="modern"] .cards-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-html[data-layout="modern"] .clean-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 20px 0 23px; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-html[data-layout="modern"] .card-title { font: 600 17px/1.3 var(--font-heading); margin: 0 0 8px; color: var(--text-primary); }
-html[data-layout="modern"] .card-text { font-size: 13px; line-height: 1.75; color: var(--text-secondary); margin: 0; }
-html[data-layout="modern"] .item-stack { display: flex; flex-direction: column; gap: 0; }
-html[data-layout="modern"] .item-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 22px 0 27px; box-shadow: none; }
-html[data-layout="modern"] .item-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 18px; margin-bottom: 7px; }
-html[data-layout="modern"] .item-title { font: 600 19px/1.3 var(--font-heading); margin: 0; color: var(--text-primary); }
-html[data-layout="modern"] .tag-pill { font: 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 8px; white-space: nowrap; }
-html[data-layout="modern"] .item-meta { font: 11px var(--font-mono); color: var(--text-muted); margin: 9px 0 14px; }
-html[data-layout="modern"] .item-desc { font-size: 13px; line-height: 1.8; color: var(--text-secondary); margin: 0; max-width: 850px; }
-html[data-layout="modern"] .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-html[data-layout="modern"] .outline-btn { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid var(--border-strong); color: var(--text-primary); font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
-html[data-layout="modern"] .outline-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-html[data-layout="modern"] .course-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .course-pills li { font-size: 12px; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-light); padding: 7px 11px; }
-html[data-layout="modern"] .reading-list { list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .reading-list li { border-top: 1px solid var(--border-strong); padding: 18px 0; font: 16px var(--font-heading); color: var(--text-secondary); }
-html[data-layout="modern"] .reading-list strong { color: var(--text-primary); }
-html[data-layout="modern"] .air-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 19px 0; box-shadow: none; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-html[data-layout="modern"] .air-rank { font: 11px var(--font-mono); background: var(--accent); color: white; padding: 8px 11px; white-space: nowrap; }
-html[data-layout="modern"] .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
-html[data-layout="modern"] .contact-row { display: flex; align-items: flex-start; gap: 14px; font-size: 13px; color: var(--text-secondary); }
-html[data-layout="modern"] .contact-row svg { flex: none; width: 19px; height: 19px; margin-top: 3px; color: var(--accent); stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-html[data-layout="modern"] .site-footer { border-top: 1px solid var(--border-light); padding: 25px 0 30px; background: var(--bg-primary); font: 10px var(--font-mono); letter-spacing: .02em; color: var(--text-muted); }
-html[data-layout="modern"] .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 25px; }
+  p.inline-section {
+    margin: 10px 0;
+  }
 
-/* Modern Search Modal */
-html[data-layout="modern"] .search-modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .55); backdrop-filter: blur(5px); z-index: 2000; align-items: flex-start; justify-content: center; padding: 9vh 16px 16px; }
-html[data-layout="modern"] .search-modal.open { display: flex; }
-html[data-layout="modern"] .search-dialog { width: 100%; max-width: 620px; background: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: 0 25px 70px #0005; overflow: hidden; }
-html[data-layout="modern"] .search-input-wrap { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--border-light); }
-html[data-layout="modern"] .search-input-wrap input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-primary); font: 14px var(--font-body); outline: 0; }
-html[data-layout="modern"] .search-results { max-height: 360px; overflow-y: auto; padding: 8px; }
-html[data-layout="modern"] .search-result-item { display: block; padding: 12px 14px; color: var(--text-primary); }
-html[data-layout="modern"] .search-result-item:hover { background: var(--accent-soft); }
-html[data-layout="modern"] .search-result-title { font: 600 15px var(--font-heading); color: var(--accent); }
-html[data-layout="modern"] .search-result-snippet { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-html[data-layout="modern"] .search-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px; }
+  ul {
+    margin: 6px 0 14px 0;
+    padding-left: 24px;
+  }
 
-@media (max-width: 960px) {
-  html[data-layout="modern"] .hero-grid,
-  html[data-layout="modern"] .section-grid { grid-template-columns: 1fr; gap: 35px; }
-  html[data-layout="modern"] .profile-card { display: grid; grid-template-columns: 130px 1fr; column-gap: 22px; align-items: center; }
-  html[data-layout="modern"] .avatar-wrap { grid-row: span 4; width: 130px; height: 155px; margin: 0; }
-  html[data-layout="modern"] .profile-socials { margin: 8px 0; }
-  html[data-layout="modern"] .erdos-pill { grid-column: 2; }
-  html[data-layout="modern"] .hero-section { padding-top: 58px; }
-}
-@media (max-width: 768px) {
-  html[data-layout="modern"] { --nav-height: 66px; }
-  html[data-layout="modern"] .container { padding: 0 21px; }
-  html[data-layout="modern"] .navbar-inner { gap: 10px; }
-  html[data-layout="modern"] .mobile-brand { display: block; }
-  html[data-layout="modern"] .mobile-toggle { display: inline-flex; }
-  html[data-layout="modern"] .nav-links { display: none; position: absolute; top: var(--nav-height); left: 0; right: 0; background: var(--bg-primary); border-bottom: 1px solid var(--border-light); padding: 15px 22px 20px; gap: 4px; align-items: stretch; flex-direction: column; }
-  html[data-layout="modern"] .nav-links.open { display: flex; }
-  html[data-layout="modern"] .nav-links a { padding: 8px 0; }
-  html[data-layout="modern"] .hero-section { padding: 45px 0 52px; }
-  html[data-layout="modern"] .about-heading { font-size: 47px; }
-  html[data-layout="modern"] .bio-paragraph { font-size: 14px; }
-  html[data-layout="modern"] .bio-subgrid,
-  html[data-layout="modern"] .cards-two-col { grid-template-columns: 1fr; gap: 22px; }
-  html[data-layout="modern"] .content-section { padding: 48px 0; }
-  html[data-layout="modern"] .section-grid { gap: 25px; }
-  html[data-layout="modern"] .section-heading { font-size: 32px; }
-  html[data-layout="modern"] .profile-card { grid-template-columns: 105px 1fr; column-gap: 16px; }
-  html[data-layout="modern"] .avatar-wrap { width: 105px; height: 130px; }
-  html[data-layout="modern"] .profile-name { font-size: 27px; }
-  html[data-layout="modern"] .profile-affiliations { font-size: 11px; }
-  html[data-layout="modern"] .erdos-pill { font-size: 10px; }
-  html[data-layout="modern"] .footer-inner { flex-direction: column; }
-}
-@media (max-width: 420px) {
-  html[data-layout="modern"] .theme-mode-btn,
-  html[data-layout="modern"] .style-toggle-btn { padding: 8px; font-size: 10px; }
-  html[data-layout="modern"] .icon-btn { width: 34px; height: 34px; }
-  html[data-layout="modern"] .profile-card { grid-template-columns: 1fr; }
-  html[data-layout="modern"] .avatar-wrap { grid-row: auto; width: 112px; height: 135px; margin-bottom: 17px; }
-  html[data-layout="modern"] .erdos-pill { grid-column: auto; }
-  html[data-layout="modern"] .about-heading { font-size: 42px; }
-}
-@media print {
-  .navbar, .search-modal, .simple-topbar { display: none !important; }
-  html[data-layout="modern"] body { padding-top: 0; background: #fff; color: #111; }
-  html[data-layout="modern"] .content-section.alt-bg { background: #fff; }
-}
+  li {
+    margin-bottom: 3px;
+  }
+
+  .theorem {
+    margin: 14px 0;
+    padding: 10px 14px;
+    border: 1px solid #cccccc;
+    border-left: 3px solid #222222;
+    background-color: #f9f9f9;
+    color: #111111;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 8px;
+    border-top: 1px solid #dddddd;
+    font-size: 12.5px;
+    color: #444444;
+  }
+
+  @media (max-width: 600px) {
+    .header-block {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .profile-photo {
+      width: 160px;
+    }
+    .header-info h1 {
+      margin-top: 4px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<!-- Active layout renders here from SITE_DATA -->
-<div id="app"></div>
+<!-- Top Profile Block -->
+<div class="header-block">
+  <img class="profile-photo" src="assets/profile.jpg" alt="Rahul Sharma" onerror="this.style.display='none';" />
+
+  <div class="header-info">
+    <h1>Rahul Sharma</h1>
+
+    <p>
+      M.Math Student, <a href="https://www.isibang.ac.in/~statmath/" target="_blank" rel="noopener">Stat-Math Unit</a><br />
+      <a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute, Bangalore</a><br />
+      8th Mile Mysore Road, Bengaluru 560059, India.
+    </p>
+
+    <p>
+      email: <a href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry">mmat2518@isibang.ac.in</a> <br />
+      <a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a> &nbsp;|&nbsp; Erdős Number: $\infty$
+    </p>
+
+    <p>
+      <strong>Research Interests:</strong> analytic and probabilistic number theory, algebraic number theory, representation theory and Lie algebras, homogeneous dynamical systems.
+    </p>
+
+    <p class="inline-section">
+      <strong>Currently Reading:</strong> Peter Walters, <em>An Introduction to Ergodic Theory</em>.
+    </p>
+  </div>
+</div>
+
+<!-- About Me -->
+<p>
+  I am a second-year Master of Mathematics (M.Math) student at the <a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute (ISI), Bangalore</a>. Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside representation theory, Lie algebras, and homogeneous dynamical systems.
+</p>
+
+<p class="theorem">
+  <strong>Poincaré Recurrence Theorem.</strong> <em>Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical system with $\mu(X)&lt;\infty$. Then, for every measurable set $A\in\mathcal{B}$, almost every point $x\in A$ returns to $A$ infinitely often under the iterations of $T$.</em>
+</p>
+
+<!-- Research Interests -->
+<h2 id="research">Research Interests:</h2>
+<ul>
+  <li><strong>Analytic &amp; Probabilistic Number Theory:</strong> Random multiplicative functions, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.</li>
+  <li><strong>Algebraic Number Theory:</strong> Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.</li>
+  <li><strong>Representation Theory:</strong> Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.</li>
+  <li><strong>Homogeneous Dynamical Systems:</strong> Ergodic theory, measure-preserving transformations, and flows on homogeneous spaces..</li>
+</ul>
+
+<p>
+  <strong>Selected Coursework:</strong> Analytic &amp; Algebraic Number Theory, Representation Theory &amp; Lie Algebras, Functional &amp; Operator Theory, Measure-Theoretic Probability Theory, Complex Analysis, Fourier Analysis.
+</p>
+
+<!-- Lecture Notes -->
+<h2>Lecture Notes:</h2>
+<ul>
+  <li>
+    <strong>Measure Theory</strong> — $\sigma$-algebras, measurable functions, convergence theorems, product measures, signed measures, and $L^p$ spaces.<br>
+    <a href="notes/Latex notes/Measure_Theory_Notes.pdf" target="_blank" rel="noopener">[Typeset]</a>
+    <a href="notes/Code/Measure_Theory_Notes.zip" target="_blank" rel="noopener">[LaTeX]</a>
+    <a href="notes/hand/Measure Theory.pdf" target="_blank" rel="noopener">[Handwritten]</a>
+    <a href="notes/QR/MT.pdf" target="_blank" rel="noopener">[QR]</a>
+  </li>
+  <li>
+    <strong>Probability Theory</strong> — Probability spaces, random variables, independence, modes of convergence, laws of large numbers, characteristic functions, and weak convergence.<br>
+    <a href="notes/Latex notes/Probability_Theory_Notes.pdf" target="_blank" rel="noopener">[Typeset]</a>
+    <a href="notes/Code/Probability_Theory_Notes.zip" target="_blank" rel="noopener">[LaTeX]</a>
+    <a href="notes/hand/Probability Theory.pdf" target="_blank" rel="noopener">[Handwritten]</a>
+    <a href="notes/QR/PT.pdf" target="_blank" rel="noopener">[QR]</a>
+  </li>
+  <li>
+    <strong>Complex Analysis</strong> — Analytic functions, poles and residues, Möbius transformations, conformal mapping, and the Riemann mapping theorem.<br>
+    <a href="notes/Latex notes/Complex_Analysis_Notes.pdf" target="_blank" rel="noopener">[Typeset]</a>
+    <a href="notes/Code/Complex_Analysis_Notes.zip" target="_blank" rel="noopener">[LaTeX]</a>
+    <a href="notes/hand/Complex Analysis.pdf" target="_blank" rel="noopener">[Handwritten]</a>
+    <a href="notes/QR/CA.pdf" target="_blank" rel="noopener">[QR]</a>
+  </li>
+  <li>
+    <strong>Representation Theory</strong> — Topological groups, Haar measure, Schur's lemma, Plancherel theorem, and Peter-Weyl theorem.<br>
+    <a href="notes/Latex notes/Representation_Theory_Notes.pdf" target="_blank" rel="noopener">[Typeset]</a>
+    <a href="notes/Code/Representation_Theory_Notes.zip" target="_blank" rel="noopener">[LaTeX]</a>
+    <a href="notes/hand/Representation Theory.pdf" target="_blank" rel="noopener">[Handwritten]</a>
+  </li>
+</ul>
+
+<!-- Projects -->
+<h2>Projects:</h2>
+<ul>
+  <li>
+    <strong>Lie Algebras, Root Systems, and Representation Theory</strong> (<em>Summer Reading Project, IIT Delhi, May–July 2026</em>). <br>
+    Studied representation theory of finite groups (Maschke's theorem, character theory), structure theory of Lie algebras (Engel's, Lie's, and Weyl's theorems, Jordan decomposition, semisimple Lie algebras), axiomatic root systems, Weyl groups, Cartan matrices, Dynkin diagrams, and the classification of irreducible root systems.
+  </li>
+</ul>
+
+<!-- Talks & Presentations -->
+<h2>Talks &amp; Presentations:</h2>
+<ul>
+  <li>
+    <strong>Majorization and Doubly Stochastic Matrices</strong> (<em>Linear Algebra, ISI Bangalore, Fall 2025</em>). <br> Introductory theory of majorization and its characterization through doubly stochastic matrices.
+    <a href="MajSlides.pdf" target="_blank" rel="noopener">[Slides]</a>
+  </li>
+</ul>
+
+<!-- Education -->
+<h2>Education:</h2>
+<ul>
+  <li><strong>M.Math (Master of Mathematics)</strong>, Indian Statistical Institute, Bangalore (2025–2027).</li>
+  <li><strong>B.Sc. (Hons.) Mathematics</strong>, Shaheed Bhagat Singh College, University of Delhi (2021–2024).</li>
+</ul>
+
+<!-- Honors & Ranks -->
+<h2>Honors &amp; Ranks:</h2>
+<ul>
+  <li><strong>ISI M.Math Entrance Examination</strong> (2025) — All India Rank (AIR) 21.</li>
+  <li><strong>CUET PG Mathematics</strong> (2025) — All India Rank (AIR) 25.</li>
+  <li><strong>IIT JAM Mathematics</strong> (2025) — All India Rank (AIR) 99.</li>
+</ul>
+
+<!-- Contact -->
+<h2 id="contact">Contact:</h2>
+<p>
+  <strong>Email:</strong> <a href="mailto:mmat2518@isibang.ac.in?subject=Academic%20Enquiry">mmat2518@isibang.ac.in</a>, <a href="mailto:sharmarahulnew02@gmail.com">sharmarahulnew02@gmail.com</a><br />
+  <strong>Address:</strong> Stat-Math Unit, Indian Statistical Institute, Bangalore Centre, 8th Mile Mysore Road, Bengaluru 560059, India.
+</p>
+
+<footer>
+  &bull; Last updated: December 2026 
+</footer>
 
-<script>
-/* ==========================================================================
-   SINGLE SOURCE OF TRUTH — EDIT YOUR DATA HERE ONLY
-   Tip: Wrap strings containing LaTeX backslashes in String.raw`...` so
-   \mathcal, \mathfrak, \sigma, \infty work without double-escaping.
-   ========================================================================== */
-const SITE_DATA = {
-  name: "Rahul Sharma",
-  initials: "RS",
-  role: "M.Math Student",
-  profilePhoto: "assets/images/profile.jpg",
-  cvUrl: "assets/docs/CV.pdf",
-  lastUpdated: "December 2026",
-
-  affiliation: {
-    unitName: "Stat-Math Unit",
-    unitUrl: "https://www.isibang.ac.in/~statmath/",
-    instituteName: "Indian Statistical Institute, Bangalore",
-    instituteCentre: "Indian Statistical Institute, Bangalore Centre",
-    instituteUrl: "https://www.isibang.ac.in/",
-    address: "8th Mile Mysore Road, Bengaluru 560059, India"
-  },
-
-  emails: [
-    { address: "mmat2518@isibang.ac.in", subject: "Academic Enquiry" },
-    { address: "sharmarahulnew02@gmail.com" }
-  ],
-
-  erdosNumber: {
-    symbol: String.raw`$\infty$`,
-    note: "infinite",
-    tooltip: "Currently no published joint paper chain to Paul Erdős"
-  },
-
-  bioHtml:
-    'I am a second-year Master of Mathematics (M.Math) student at the ' +
-    '<a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute (ISI), Bangalore</a>. ' +
-    'Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. ' +
-    'My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside ' +
-    'representation theory, Lie algebras, and homogeneous dynamical systems.',
-
-  theorem: {
-    title: "Poincaré Recurrence Theorem.",
-    body: String.raw`Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical system with $\mu(X)<\infty$. Then, for every measurable set $A\in\mathcal{B}$, almost every point $x\in A$ returns to $A$ infinitely often under the iterations of $T$.`
-  },
-
-  researchSummary:
-    "analytic and probabilistic number theory, algebraic number theory, representation theory and Lie algebras, homogeneous dynamical systems.",
-
-  researchInterests: [
-    {
-      title: "Analytic & Probabilistic Number Theory",
-      shortTitle: "Analytic & Probabilistic Number Theory",
-      description: String.raw`Random multiplicative functions, Poisson–Dirichlet processes, Selberg's central limit theorem, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.`
-    },
-    {
-      title: "Algebraic Number Theory",
-      shortTitle: "Algebraic Number Theory",
-      description: String.raw`Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.`
-    },
-    {
-      title: "Representation Theory",
-      shortTitle: "Representation Theory & Lie Algebras",
-      description: String.raw`Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.`
-    },
-    {
-      title: "Homogeneous Dynamical Systems",
-      shortTitle: "Homogeneous Dynamical Systems",
-      description: "Ergodic theory, measure-preserving transformations, and flows on homogeneous spaces."
-    }
-  ],
-
-  coursework: [
-    "Analytic & Algebraic Number Theory",
-    "Representation Theory & Lie Algebras",
-    "Functional & Operator Theory",
-    "Measure-Theoretic Probability Theory",
-    "Complex Analysis",
-    "Fourier Analysis"
-  ],
-
-  readingList: [
-    { author: "Peter Walters", title: "An Introduction to Ergodic Theory" }
-  ],
-
-  lectureNotes: [
-    {
-      title: "Measure Theory",
-      description: String.raw`$\sigma$-algebras, measurable functions, convergence theorems, product measures, signed measures, and $L^p$ spaces.`,
-      links: [
-        { label: "Typeset", url: "notes/Latex notes/Measure_Theory_Notes.pdf" },
-        { label: "LaTeX Code", simpleLabel: "LaTeX", url: "notes/Code/Measure_Theory_Notes.zip" },
-        { label: "Handwritten", url: "notes/hand/Measure Theory.pdf" },
-        { label: "QR", url: "notes/QR/MT.pdf" }
-      ]
-    },
-    {
-      title: "Probability Theory",
-      description: "Probability spaces, random variables, independence, modes of convergence, laws of large numbers, characteristic functions, and weak convergence.",
-      links: [
-        { label: "Typeset", url: "notes/Latex notes/Probability_Theory_Notes.pdf" },
-        { label: "LaTeX Code", simpleLabel: "LaTeX", url: "notes/Code/Probability_Theory_Notes.zip" },
-        { label: "Handwritten", url: "notes/hand/Probability Theory.pdf" },
-        { label: "QR", url: "notes/QR/PT.pdf" }
-      ]
-    },
-    {
-      title: "Complex Analysis",
-      description: "Analytic functions, poles and residues, Möbius transformations, conformal mapping, and the Riemann mapping theorem.",
-      links: [
-        { label: "Typeset", url: "notes/Latex notes/Complex_Analysis_Notes.pdf" },
-        { label: "LaTeX Code", simpleLabel: "LaTeX", url: "notes/Code/Complex_Analysis_Notes.zip" },
-        { label: "Handwritten", url: "notes/hand/Complex Analysis.pdf" },
-        { label: "QR", url: "notes/QR/CA.pdf" }
-      ]
-    },
-    {
-      title: "Representation Theory",
-      description: "Topological groups, Haar measure, Schur's lemma, Plancherel theorem, and Peter-Weyl theorem.",
-      links: [
-        { label: "Typeset", url: "notes/Latex notes/Representation_Theory_Notes.pdf" },
-        { label: "LaTeX Code", simpleLabel: "LaTeX", url: "notes/Code/Representation_Theory_Notes.zip" },
-        { label: "Handwritten", url: "notes/hand/Representation Theory.pdf" }
-      ]
-    }
-  ],
-
-  projects: [
-    {
-      title: "Lie Algebras, Root Systems, and Representation Theory",
-      tag: "Reading Project",
-      venue: "Summer Reading Project, Indian Institute of Technology (IIT) Delhi",
-      period: "May–July 2026",
-      description:
-        "Studied the representation theory of finite groups, including Maschke’s theorem and character theory. " +
-        "Explored the structure theory of Lie algebras through Engel’s, Lie’s, and Weyl’s theorems, Jordan decomposition, " +
-        "and semisimple Lie algebras. Investigated axiomatic root systems, Weyl groups, Cartan matrices, Dynkin diagrams, " +
-        "and the classification of irreducible root systems."
-    }
-  ],
-
-  talks: [
-    {
-      title: "Majorization and Doubly Stochastic Matrices",
-      tag: "Presentation",
-      venue: "Linear Algebra, ISI Bangalore",
-      period: "Fall 2025",
-      description: "Presented the introductory theory of majorization and its characterization through doubly stochastic matrices.",
-      links: [
-        { label: "Slides", url: "presentations/MajSlides.pdf" }
-      ]
-    }
-  ],
-
-  education: [
-    {
-      degree: "M.Math (Master of Mathematics)",
-      institution: "Indian Statistical Institute, Bangalore",
-      period: "2025–2027"
-    },
-    {
-      degree: "B.Sc. (Hons.) Mathematics",
-      institution: "Shaheed Bhagat Singh College, University of Delhi",
-      period: "2021–2024"
-    }
-  ],
-
-  honors: [
-    {
-      exam: "ISI M.Math Entrance Examination",
-      subtitle: "Indian Statistical Institute",
-      year: "2025",
-      rank: "AIR 21",
-      rankFull: "All India Rank (AIR) 21"
-    },
-    {
-      exam: "CUET PG Mathematics",
-      subtitle: "Common University Entrance Test – Postgraduate",
-      year: "2025",
-      rank: "AIR 25",
-      rankFull: "All India Rank (AIR) 25"
-    },
-    {
-      exam: "IIT JAM Mathematics",
-      subtitle: "Joint Admission Test for Masters",
-      year: "2025",
-      rank: "AIR 99",
-      rankFull: "All India Rank (AIR) 99"
-    }
-  ]
-};
-
-/* ==========================================================================
-   RENDERING & INTERACTION ENGINE
-   ========================================================================== */
-(function () {
-  const app = document.getElementById("app");
-  const root = document.documentElement;
-  let cleanupFns = [];
-
-  function mailtoHref(emailObj) {
-    return "mailto:" + emailObj.address + (emailObj.subject ? "?subject=" + encodeURIComponent(emailObj.subject) : "");
-  }
-
-  function styleSwitcherHtml(currentLayout) {
-    const label = currentLayout === "simple" ? "Simple" : "Modern";
-    return `
-      <div class="style-dropdown" id="styleDropdown">
-        <button
-          type="button"
-          class="style-toggle-btn"
-          id="styleToggleBtn"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="styleMenu"
-          title="Switch page style"
-        >${label}</button>
-        <div class="style-menu" id="styleMenu" role="menu" aria-label="Choose page style">
-          <button type="button" class="style-option ${currentLayout === "simple" ? "active" : ""}" role="menuitemradio" data-set-layout="simple" aria-checked="${currentLayout === "simple"}">
-            <span>Simple</span>
-            <span class="check-mark" aria-hidden="true">✓</span>
-          </button>
-          <button type="button" class="style-option ${currentLayout === "modern" ? "active" : ""}" role="menuitemradio" data-set-layout="modern" aria-checked="${currentLayout === "modern"}">
-            <span>Modern</span>
-            <span class="check-mark" aria-hidden="true">✓</span>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ---------- SIMPLE TEMPLATE ---------- */
-  function renderSimple(d) {
-    const primaryEmail = d.emails[0];
-    const allEmailsHtml = d.emails
-      .map(e => `<a href="${mailtoHref(e)}">${e.address}</a>`)
-      .join(", ");
-
-    const readingHtml = d.readingList
-      .map(r => `${r.author}, <em>${r.title}</em>`)
-      .join("; ");
-
-    return `
-      <div class="simple-topbar">
-        ${styleSwitcherHtml("simple")}
-      </div>
-
-      <div class="header-block">
-        <img class="profile-photo" src="${d.profilePhoto}" alt="${d.name}" onerror="this.style.display='none';" />
-        <div class="header-info">
-          <h1>${d.name}</h1>
-          <p>
-            ${d.role}, <a href="${d.affiliation.unitUrl}" target="_blank" rel="noopener">${d.affiliation.unitName}</a><br />
-            <a href="${d.affiliation.instituteUrl}" target="_blank" rel="noopener">${d.affiliation.instituteName}</a><br />
-            ${d.affiliation.address}.
-          </p>
-          <p>
-            email: <a href="${mailtoHref(primaryEmail)}">${primaryEmail.address}</a><br />
-            <a href="${d.cvUrl}" target="_blank" rel="noopener">CV</a> &nbsp;|&nbsp; Erdős Number: ${d.erdosNumber.symbol}
-          </p>
-          <p>
-            <strong>Research Interests:</strong> ${d.researchSummary}
-          </p>
-          <p class="inline-section">
-            <strong>Currently Reading:</strong> ${readingHtml}.
-          </p>
-        </div>
-      </div>
-
-      <p>${d.bioHtml}</p>
-
-      <p class="theorem">
-        <strong>${d.theorem.title}</strong> <em>${d.theorem.body}</em>
-      </p>
-
-      <h2 id="research">Research Interests:</h2>
-      <ul>
-        ${d.researchInterests.map(item => `
-          <li><strong>${item.title}:</strong> ${item.description}</li>
-        `).join("")}
-      </ul>
-
-      <p>
-        <strong>Selected Coursework:</strong> ${d.coursework.join(", ")}.
-      </p>
-
-      <h2 id="notes">Lecture Notes:</h2>
-      <ul>
-        ${d.lectureNotes.map(note => `
-          <li>
-            <strong>${note.title}</strong> — ${note.description}<br />
-            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2>Projects:</h2>
-      <ul>
-        ${d.projects.map(p => `
-          <li>
-            <strong>${p.title}</strong> (<em>${p.venue}, ${p.period}</em>).<br />
-            ${p.description}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2 id="talks">Talks &amp; Presentations:</h2>
-      <ul>
-        ${d.talks.map(t => `
-          <li>
-            <strong>${t.title}</strong> (<em>${t.venue}, ${t.period}</em>).<br />
-            ${t.description}
-            ${(t.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2>Education:</h2>
-      <ul>
-        ${d.education.map(ed => `
-          <li><strong>${ed.degree}</strong>, ${ed.institution} (${ed.period}).</li>
-        `).join("")}
-      </ul>
-
-      <h2 id="honors">Honors &amp; Ranks:</h2>
-      <ul>
-        ${d.honors.map(h => `
-          <li><strong>${h.exam}</strong> (${h.year}) — ${h.rankFull || h.rank}.</li>
-        `).join("")}
-      </ul>
-
-      <h2 id="contact">Contact:</h2>
-      <p>
-        <strong>Email:</strong> ${allEmailsHtml}<br />
-        <strong>Address:</strong> ${d.affiliation.unitName}, ${d.affiliation.instituteCentre}, ${d.affiliation.address}.
-      </p>
-
-      <footer>
-        &bull; Last updated: ${d.lastUpdated}
-      </footer>
-    `;
-  }
-
-  /* ---------- MODERN TEMPLATE ---------- */
-  function renderModern(d) {
-    const primaryEmail = d.emails[0];
-    const currentTheme = root.getAttribute("data-theme") || "light";
-    const themeLabels = { light: "Light", warm: "Warm", dark: "Dark", scholar: "Scholar" };
-
-    return `
-      <header class="navbar">
-        <div class="container navbar-inner">
-          <a href="#about" class="mobile-brand">${d.name}</a>
-
-          <nav aria-label="Main Navigation">
-            <ul class="nav-links" id="navLinks">
-              <li><a href="#about" class="active">Home</a></li>
-              <li><a href="#notes">Notes</a></li>
-              <li><a href="#research">Research</a></li>
-              <li><a href="#talks">Talks</a></li>
-              <li><a href="#honors">Honors</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </nav>
-
-          <div class="nav-actions">
-            <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search site" title="Search (/)">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </button>
-
-            ${styleSwitcherHtml("modern")}
-
-            <div class="theme-dropdown" id="themeDropdown">
-              <button
-                type="button"
-                class="theme-mode-btn"
-                id="themeModeBtn"
-                aria-haspopup="true"
-                aria-expanded="false"
-                aria-controls="themeMenu"
-              >${themeLabels[currentTheme] || "Light"}</button>
-              <div class="theme-menu" id="themeMenu" role="menu" aria-label="Select Color Mode">
-                ${["light", "warm", "dark", "scholar"].map(id => `
-                  <button type="button" class="theme-option ${currentTheme === id ? "active" : ""}" role="menuitemradio" data-set-theme="${id}" aria-checked="${currentTheme === id}">
-                    <span>${themeLabels[id]}</span>
-                    <span class="check-mark" aria-hidden="true">✓</span>
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-
-            <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
-              <svg viewBox="0 0 24 24">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <section id="about" class="hero-section">
-          <div class="container">
-            <div class="hero-grid">
-              <div class="profile-card">
-                <div class="avatar-wrap" aria-label="${d.name}">
-                  <img src="${d.profilePhoto}" alt="${d.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="avatar-fallback" style="display: none;">${d.initials}</span>
-                </div>
-
-                <h1 class="profile-name">${d.name}</h1>
-                <p class="profile-role">${d.role}</p>
-
-                <div class="profile-affiliations">
-                  <span><a href="${d.affiliation.unitUrl}" target="_blank" rel="noopener">${d.affiliation.unitName}</a></span>
-                  <span>${d.affiliation.instituteName}</span>
-                </div>
-
-                <div class="profile-socials" aria-label="Quick Links">
-                  <a class="social-link" href="${mailtoHref(primaryEmail)}" title="Email" aria-label="Email">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                  </a>
-                  <a class="social-link" href="${d.cvUrl}" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)" aria-label="Curriculum Vitae">
-                    <svg viewBox="0 0 28 28" aria-hidden="true">
-                      <rect x="2" y="4" width="24" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
-                      <text x="14" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="currentColor">CV</text>
-                    </svg>
-                  </a>
-                </div>
-
-                <div class="erdos-pill" title="${d.erdosNumber.tooltip}">
-                  <span>Erdős Number:</span>
-                  <strong>${d.erdosNumber.symbol} (${d.erdosNumber.note})</strong>
-                </div>
-              </div>
-
-              <div>
-                <h2 class="about-heading">About me</h2>
-                <p class="bio-paragraph">${d.bioHtml}</p>
-
-                <div class="theorem-box">
-                  <span class="thm-title">${d.theorem.title}</span>
-                  <span class="thm-body">${d.theorem.body}</span>
-                </div>
-
-                <div class="bio-subgrid">
-                  <div>
-                    <h3 class="subgrid-title">Interests</h3>
-                    <ul class="interests-list">
-                      ${d.researchInterests.map(item => `<li>${item.shortTitle || item.title}</li>`).join("")}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 class="subgrid-title">Education</h3>
-                    <ul class="education-list">
-                      ${d.education.map(ed => `
-                        <li class="edu-entry">
-                          <svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
-                          </svg>
-                          <div>
-                            <div class="edu-degree">${ed.degree}, ${ed.period}</div>
-                            <div class="edu-inst">${ed.institution}</div>
-                          </div>
-                        </li>
-                      `).join("")}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="notes" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Lecture Notes</h2>
-                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.lectureNotes.map(note => `
-                  <div class="clean-card">
-                    <div>
-                      <h3 class="card-title">${note.title}</h3>
-                      <p class="card-text">${note.description}</p>
-                    </div>
-                    <div class="btn-row" style="margin-top: 0.25rem;">
-                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="research" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Research Interests</h2>
-                <div class="section-subtitle">Core areas &amp; selected coursework</div>
-              </div>
-
-              <div>
-                <div class="cards-two-col" style="margin-bottom: 1.75rem;">
-                  ${d.researchInterests.map(item => `
-                    <div class="clean-card">
-                      <div>
-                        <h3 class="card-title">${item.title}</h3>
-                        <p class="card-text">${item.description}</p>
-                      </div>
-                    </div>
-                  `).join("")}
-                </div>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin-bottom: 0.8rem;">Selected Advanced Coursework</h3>
-                <ul class="course-pills">
-                  ${d.coursework.map(c => `<li>${c}</li>`).join("")}
-                </ul>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin: 2rem 0 0.8rem;">Projects</h3>
-                <div class="item-stack">
-                  ${d.projects.map(p => `
-                    <article class="item-card">
-                      <div class="item-top">
-                        <h3 class="item-title">${p.title}</h3>
-                        ${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}
-                      </div>
-                      <div class="item-meta">${p.venue} (${p.period})</div>
-                      <p class="item-desc">${p.description}</p>
-                    </article>
-                  `).join("")}
-                </div>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin: 2rem 0 0.8rem;">Reading List</h3>
-                <ul class="reading-list">
-                  ${d.readingList.map(r => `
-                    <li><strong>${r.author}</strong>, <em>${r.title}</em>.</li>
-                  `).join("")}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="talks" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Talks &amp; Presentations</h2>
-              </div>
-
-              <div class="item-stack">
-                ${d.talks.map(t => `
-                  <article class="item-card">
-                    <div class="item-top">
-                      <h3 class="item-title">${t.title}</h3>
-                      ${t.tag ? `<span class="tag-pill">${t.tag}</span>` : ""}
-                    </div>
-                    <div class="item-meta">${t.venue} (${t.period})</div>
-                    <p class="item-desc">${t.description}</p>
-                    ${t.links && t.links.length ? `
-                      <div class="btn-row">
-                        ${t.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                      </div>
-                    ` : ""}
-                  </article>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="honors" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Honors &amp; Ranks</h2>
-                <div class="section-subtitle">All India Ranks (AIR)</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.honors.map(h => `
-                  <div class="air-card">
-                    <div>
-                      <div class="card-title" style="margin-bottom: 0.2rem;">${h.exam}</div>
-                      <div class="item-meta" style="margin: 0;">${h.subtitle} &bull; ${h.year}</div>
-                    </div>
-                    <span class="air-rank">${h.rank}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Contact</h2>
-              </div>
-
-              <ul class="contact-list">
-                <li class="contact-row">
-                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  <div>
-                    ${d.emails.map(e => `<a href="${mailtoHref(e)}">${e.address}</a>`).join("<br />")}
-                  </div>
-                </li>
-
-                <li class="contact-row">
-                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                  <div>
-                    ${d.affiliation.unitName}<br />
-                    ${d.affiliation.instituteCentre}<br />
-                    ${d.affiliation.address}
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <div>${d.affiliation.unitName}, ${d.affiliation.instituteName}, ${d.affiliation.address}</div>
-          <div>Last updated: ${d.lastUpdated} &bull; ${d.name}</div>
-        </div>
-      </footer>
-
-      <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search homepage">
-        <div class="search-dialog">
-          <div class="search-input-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="searchInput" placeholder="Search sections, notes, projects, coursework..." autocomplete="off" />
-            <button type="button" class="icon-btn" id="searchCloseBtn" aria-label="Close search">
-              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
-          <div class="search-results" id="searchResults"></div>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ---------- BIND SHARED STYLE SWITCHER ---------- */
-  function bindStyleSwitcher() {
-    const dropdown = document.getElementById("styleDropdown");
-    const btn = document.getElementById("styleToggleBtn");
-    const menu = document.getElementById("styleMenu");
-    if (!dropdown || !btn || !menu) return;
-
-    function setOpen(isOpen) {
-      menu.classList.toggle("open", isOpen);
-      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    }
-
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setOpen(!menu.classList.contains("open"));
-    });
-
-    menu.querySelectorAll("[data-set-layout]").forEach(function (opt) {
-      opt.addEventListener("click", function () {
-        const nextLayout = opt.getAttribute("data-set-layout");
-        setOpen(false);
-        setLayout(nextLayout);
-      });
-    });
-
-    function onDocClick(e) {
-      if (!dropdown.contains(e.target)) setOpen(false);
-    }
-    function onKeyDown(e) {
-      if (e.key === "Escape" && menu.classList.contains("open")) {
-        setOpen(false);
-        btn.focus();
-      }
-    }
-
-    document.addEventListener("click", onDocClick);
-    document.addEventListener("keydown", onKeyDown);
-    cleanupFns.push(function () {
-      document.removeEventListener("click", onDocClick);
-      document.removeEventListener("keydown", onKeyDown);
-    });
-  }
-
-  /* ---------- BIND MODERN-ONLY INTERACTIONS ---------- */
-  function bindModernInteractions() {
-    // 1. 4-Mode Color Dropdown
-    const themeDropdown = document.getElementById("themeDropdown");
-    const modeBtn = document.getElementById("themeModeBtn");
-    const themeMenu = document.getElementById("themeMenu");
-    const themeOptions = document.querySelectorAll("[data-set-theme]");
-    const themeLabels = { light: "Light", warm: "Warm", dark: "Dark", scholar: "Scholar" };
-
-    function setThemeMenuOpen(isOpen) {
-      themeMenu.classList.toggle("open", isOpen);
-      modeBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    }
-
-    function applyTheme(themeId) {
-      if (!themeLabels[themeId]) themeId = "light";
-      root.setAttribute("data-theme", themeId);
-      modeBtn.textContent = themeLabels[themeId];
-      themeOptions.forEach(function (opt) {
-        const active = opt.getAttribute("data-set-theme") === themeId;
-        opt.classList.toggle("active", active);
-        opt.setAttribute("aria-checked", active ? "true" : "false");
-      });
-      try { localStorage.setItem("academic-theme", themeId); } catch (e) {}
-    }
-
-    modeBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setThemeMenuOpen(!themeMenu.classList.contains("open"));
-    });
-
-    themeOptions.forEach(function (opt) {
-      opt.addEventListener("click", function () {
-        applyTheme(opt.getAttribute("data-set-theme"));
-        setThemeMenuOpen(false);
-      });
-    });
-
-    function onDocClick(e) {
-      if (!themeDropdown.contains(e.target)) setThemeMenuOpen(false);
-    }
-    function onThemeEsc(e) {
-      if (e.key === "Escape" && themeMenu.classList.contains("open")) {
-        setThemeMenuOpen(false);
-        modeBtn.focus();
-      }
-    }
-    document.addEventListener("click", onDocClick);
-    document.addEventListener("keydown", onThemeEsc);
-
-    // 2. Mobile Navigation
-    const mobileBtn = document.getElementById("mobileMenuBtn");
-    const navLinksEl = document.getElementById("navLinks");
-    mobileBtn.addEventListener("click", function () {
-      const open = navLinksEl.classList.toggle("open");
-      mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    navLinksEl.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinksEl.classList.remove("open");
-        mobileBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // 3. Active Nav Link on Scroll
-    const sections = document.querySelectorAll("main section[id]");
-    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-    function onScroll() {
-      let current = "about";
-      const scrollPos = window.scrollY + 120;
-      sections.forEach(function (sec) {
-        if (scrollPos >= sec.offsetTop) current = sec.id;
-      });
-      navAnchors.forEach(function (link) {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
-      });
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // 4. Dynamic Search Modal (auto-built from SITE_DATA)
-    const modal = document.getElementById("searchModal");
-    const openBtn = document.getElementById("searchOpenBtn");
-    const closeBtn = document.getElementById("searchCloseBtn");
-    const input = document.getElementById("searchInput");
-    const resultsBox = document.getElementById("searchResults");
-
-    const searchIndex = [
-      {
-        title: "About Me & Education",
-        href: "#about",
-        text: SITE_DATA.bioHtml.replace(/<[^>]+>/g, " ") + " " + SITE_DATA.education.map(e => e.degree + " " + e.institution).join(" ") + " " + SITE_DATA.theorem.title
-      },
-      {
-        title: "Lecture Notes",
-        href: "#notes",
-        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
-      },
-      {
-        title: "Research Interests & Coursework",
-        href: "#research",
-        text: SITE_DATA.researchInterests.map(r => r.title + " " + r.description).join(" ") + " " + SITE_DATA.coursework.join(" ")
-      },
-      {
-        title: "Projects & Reading List",
-        href: "#research",
-        text: SITE_DATA.projects.map(p => p.title + " " + p.venue + " " + p.description).join(" ") + " " + SITE_DATA.readingList.map(r => r.author + " " + r.title).join(" ")
-      },
-      {
-        title: "Talks & Presentations",
-        href: "#talks",
-        text: SITE_DATA.talks.map(t => t.title + " " + t.venue + " " + t.description).join(" ")
-      },
-      {
-        title: "Honors & All India Ranks (AIR)",
-        href: "#honors",
-        text: SITE_DATA.honors.map(h => h.exam + " " + h.rank + " " + h.year).join(" ")
-      },
-      {
-        title: "Contact & Address",
-        href: "#contact",
-        text: SITE_DATA.emails.map(e => e.address).join(" ") + " " + SITE_DATA.affiliation.unitName + " " + SITE_DATA.affiliation.address
-      }
-    ];
-
-    function renderResults(query) {
-      const q = query.trim().toLowerCase();
-      const matches = q
-        ? searchIndex.filter(item => (item.title + " " + item.text).toLowerCase().includes(q))
-        : searchIndex;
-
-      if (!matches.length) {
-        resultsBox.innerHTML = '<div class="search-empty">No matching sections found.</div>';
-        return;
-      }
-
-      resultsBox.innerHTML = matches.map(item => `
-        <a class="search-result-item" href="${item.href}">
-          <div class="search-result-title">${item.title}</div>
-          <div class="search-result-snippet">${item.text.replace(/\s+/g, " ").trim().slice(0, 95)}...</div>
-        </a>
-      `).join("");
-
-      resultsBox.querySelectorAll("a").forEach(a => a.addEventListener("click", closeSearch));
-    }
-
-    function openSearch() {
-      modal.classList.add("open");
-      input.value = "";
-      renderResults("");
-      setTimeout(() => input.focus(), 20);
-    }
-
-    function closeSearch() {
-      modal.classList.remove("open");
-    }
-
-    openBtn.addEventListener("click", openSearch);
-    closeBtn.addEventListener("click", closeSearch);
-    modal.addEventListener("click", function (e) { if (e.target === modal) closeSearch(); });
-    input.addEventListener("input", function () { renderResults(input.value); });
-
-    function onSearchKey(e) {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeSearch();
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && !modal.classList.contains("open")) {
-        e.preventDefault();
-        openSearch();
-      }
-    }
-    document.addEventListener("keydown", onSearchKey);
-
-    cleanupFns.push(function () {
-      document.removeEventListener("click", onDocClick);
-      document.removeEventListener("keydown", onThemeEsc);
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("keydown", onSearchKey);
-    });
-  }
-
-  /* ---------- MOUNT & SWITCH LAYOUT ---------- */
-  function setLayout(layout) {
-    if (layout !== "simple" && layout !== "modern") layout = "simple";
-
-    cleanupFns.forEach(fn => fn());
-    cleanupFns = [];
-
-    root.setAttribute("data-layout", layout);
-    try { localStorage.setItem("academic-layout", layout); } catch (e) {}
-
-    app.innerHTML = layout === "simple" ? renderSimple(SITE_DATA) : renderModern(SITE_DATA);
-    bindStyleSwitcher();
-    if (layout === "modern") bindModernInteractions();
-
-    window.scrollTo(0, 0);
-
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise([app]).catch(function () {});
-    }
-  }
-
-  // Initial render
-  setLayout(root.getAttribute("data-layout") || "simple");
-})();
-</script>
 </body>
 </html>
