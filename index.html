@@ -45,7 +45,7 @@ window.MathJax = {
 
 <style>
 /* ==========================================================================
-   1. SIMPLE LAYOUT STYLES (Scoped to html[data-layout="simple"])
+1. SIMPLE LAYOUT STYLES (Scoped to html[data-layout="simple"])
    ========================================================================== */
 html[data-layout="simple"] body {
   font-family: Arial, Helvetica, sans-serif;
@@ -215,7 +215,7 @@ html[data-layout="simple"] footer {
 }
 
 /* ==========================================================================
-   2. MODERN LAYOUT STYLES (Scoped to html[data-layout="modern"])
+2. MODERN LAYOUT STYLES (Scoped to html[data-layout="modern"])
    ========================================================================== */
 html[data-layout="modern"],
 html[data-layout="modern"][data-theme="light"] {
@@ -229,7 +229,8 @@ html[data-layout="modern"][data-theme="light"] {
 }
 html[data-layout="modern"][data-theme="light"] .bio-paragraph a,
 html[data-layout="modern"][data-theme="light"] .profile-affiliations a,
-html[data-layout="modern"][data-theme="light"] .contact-row a {
+html[data-layout="modern"][data-theme="light"] .contact-row a,
+html[data-layout="modern"][data-theme="light"] .personal-reading-line a {
   text-decoration:underline;
   text-decoration-color:rgba(17,17,17,.35);
   text-underline-offset:3px;
@@ -237,7 +238,8 @@ html[data-layout="modern"][data-theme="light"] .contact-row a {
 }
 html[data-layout="modern"][data-theme="light"] .bio-paragraph a:hover,
 html[data-layout="modern"][data-theme="light"] .profile-affiliations a:hover,
-html[data-layout="modern"][data-theme="light"] .contact-row a:hover {
+html[data-layout="modern"][data-theme="light"] .contact-row a:hover,
+html[data-layout="modern"][data-theme="light"] .personal-reading-line a:hover {
   text-decoration-color:#111111;
 }
 html[data-layout="modern"][data-theme="warm"] {
@@ -378,6 +380,8 @@ html[data-layout="modern"] .course-pills li { font-size: 12px; color: var(--text
 html[data-layout="modern"] .reading-list { list-style: none; margin: 0; padding: 0; }
 html[data-layout="modern"] .reading-list li { border-top: 1px solid var(--border-strong); padding: 18px 0; font: 16px var(--font-heading); color: var(--text-secondary); }
 html[data-layout="modern"] .reading-list strong { color: var(--text-primary); }
+html[data-layout="modern"] .personal-reading-line { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); }
+html[data-layout="modern"] .personal-reading-line a { font-weight: 500; }
 html[data-layout="modern"] .air-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 19px 0; box-shadow: none; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 html[data-layout="modern"] .air-rank { font: 11px var(--font-mono); background: var(--accent); color: white; padding: 8px 11px; white-space: nowrap; }
 html[data-layout="modern"] .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
@@ -538,6 +542,93 @@ const SITE_DATA = {
     { author: "Peter Walters", title: "An Introduction to Ergodic Theory" }
   ],
 
+  personalReading: {
+    title: "Personal Reading",
+    subtitle: "Books outside mathematics — fiction, non-fiction, and philosophy.",
+    sections: [
+      {
+        heading: "Have Been Reading",
+        books: []
+      },
+      {
+        heading: "Books I Have Finished",
+        books: [
+          { title: "Harry Potter and the Cursed Child", author: "J.K. Rowling, John Tiffany & Jack Thorne" },
+          { title: "Goosebumps HorrorLand", author: "R.L. Stine" },
+          { title: "Atomic Habits", author: "James Clear" },
+          { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson" },
+          { title: "Don't Believe Everything You Think", author: "Joseph Nguyen" },
+          { title: "Everything Is F*cked", author: "Mark Manson" },
+          { title: "The Alchemist", author: "Paulo Coelho" },
+          { title: "Brida", author: "Paulo Coelho" },
+          { title: "Eleven Minutes", author: "Paulo Coelho" },
+          { title: "Veronika Decides to Die", author: "Paulo Coelho" },
+          { title: "Dark Matter", author: "Blake Crouch" },
+          { title: "The Silent Patient", author: "Alex Michaelides" },
+          { title: "The Diary of a Young Girl", author: "Anne Frank" },
+          { title: "The Zahir", author: "Paulo Coelho" },
+          { title: "To Kill a Mockingbird", author: "Harper Lee" },
+          { title: "The Lost World", author: "Arthur Conan Doyle" },
+          { title: "Think Straight", author: "Darius Foroux" },
+          { title: "Man's Search for Meaning", author: "Viktor E. Frankl" },
+          { title: "The Kite Runner", author: "Khaled Hosseini" },
+          { title: "The Girl on the Train", author: "Paula Hawkins" },
+          { title: "Like the Flowing River", author: "Paulo Coelho" },
+          { title: "The Book Thief", author: "Markus Zusak" },
+          { title: "A Thousand Splendid Suns", author: "Khaled Hosseini" },
+          { title: "The Shadow of the Wind", author: "Carlos Ruiz Zafón" },
+          { title: "Siddhartha (D)", author: "Hermann Hesse" },
+          { title: "And the Mountains Echoed", author: "Khaled Hosseini" },
+          { title: "The Midnight Library", author: "Matt Haig" },
+          { title: "The Housemaid", author: "Freida McFadden" },
+          { title: "A Man Called Ove", author: "Fredrik Backman" },
+          { title: "1984", author: "George Orwell" },
+          { title: "The Valkyries", author: "Paulo Coelho" },
+          { title: "Norwegian Wood", author: "Haruki Murakami" },
+          { title: "The Housemaid's Secret", author: "Freida McFadden" },
+          { title: "Kafka on the Shore", author: "Haruki Murakami" },
+          { title: "The Angel's Game (D)", author: "Carlos Ruiz Zafón" },
+          { title: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+          { title: "The Prisoner of Heaven (D)", author: "Carlos Ruiz Zafón" }
+        ]
+      },
+      {
+        heading: "To Read",
+        books: [
+          { title: "The Labyrinth of the Spirits", author: "Carlos Ruiz Zafón" },
+          { title: "KRSNA", author: "A.C. Bhaktivedanta Swami Prabhupada" },
+          { title: "Psycho-Cybernetics", author: "Maxwell Maltz" }
+        ]
+      },
+      {
+        heading: "Haven't Read Yet",
+        books: [
+          { title: "The Theory of Everything", author: "Stephen Hawking" },
+          { title: "The Brothers Karamazov", author: "Fyodor Dostoevsky" },
+          { title: "The Girl on the Stairs", author: "Louise Welsh" },
+          { title: "Stories from the Scriptures", author: "Various Authors" },
+          { title: "All the Light We Cannot See", author: "Anthony Doerr" },
+          { title: "The Bible", author: "Various Authors" }
+        ]
+      },
+      {
+        heading: "Haven't Completed",
+        books: [
+          { title: "The Interpretation of Dreams", author: "Sigmund Freud" },
+          { title: "The Man Who Knew Infinity (D)", author: "Robert Kanigel" },
+          { title: "The Metamorphosis (D)", author: "Franz Kafka" },
+          { title: "A Brief History of Time", author: "Stephen Hawking" },
+          { title: "Meditations", author: "Marcus Aurelius" },
+          { title: "The Island", author: "Victoria Hislop" },
+          { title: "Apocryphal", author: "Various Authors" },
+          { title: "Thinking, Fast and Slow", author: "Daniel Kahneman" },
+          { title: "A Mathematician's Apology", author: "G.H. Hardy" },
+          { title: "The Wind-Up Bird Chronicle", author: "Haruki Murakami" }
+        ]
+      }
+    ]
+  },
+
   lectureNotes: [
     {
       title: "Measure Theory",
@@ -655,6 +746,150 @@ const SITE_DATA = {
 
   function mailtoHref(emailObj) {
     return "mailto:" + emailObj.address + (emailObj.subject ? "?subject=" + encodeURIComponent(emailObj.subject) : "");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ---------- PERSONAL READING NEW-TAB PAGE ---------- */
+  function buildReadingPopupHtml(d) {
+    const layout = root.getAttribute("data-layout") || "simple";
+    const theme = root.getAttribute("data-theme") || "light";
+    const pr = d.personalReading;
+
+    const themeVars = {
+      light: "bg:#ffffff; text:#111111; muted:#666666; border:#dcdcdc; accent:#111111;",
+      warm: "bg:#f1e6d5; text:#2d2119; muted:#7a6756; border:#d6c5ad; accent:#9b422d;",
+      dark: "bg:#111a18; text:#edf0e8; muted:#91a096; border:#2b3b34; accent:#e28a68;",
+      scholar: "bg:#14251f; text:#f2eddf; muted:#a6b2a4; border:#334b3e; accent:#d8b46b;"
+    };
+
+    const colors = {};
+    (themeVars[theme] || themeVars.light).split(";").forEach(function (pair) {
+      const parts = pair.split(":");
+      if (parts.length === 2) colors[parts[0].trim()] = parts[1].trim();
+    });
+
+    const isSimple = layout === "simple";
+    const sectionsHtml = pr.sections.map(function (sec) {
+      const countLabel = sec.books.length ? ` <span class="count">(${sec.books.length})</span>` : "";
+      const listHtml = sec.books.length
+        ? `<ol>${sec.books.map(function (b) {
+            return `<li>${escapeHtml(b.title)} — <strong>${escapeHtml(b.author)}</strong></li>`;
+          }).join("")}</ol>`
+        : `<p class="empty">—</p>`;
+
+      return `
+        <section>
+          <h2>${escapeHtml(sec.heading)}${countLabel}</h2>
+          ${listHtml}
+        </section>
+      `;
+    }).join("");
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${escapeHtml(pr.title)} — ${escapeHtml(d.name)}</title>
+<style>
+  body {
+    margin: ${isSimple ? "20px 22px 48px" : "0 auto"};
+    max-width: ${isSimple ? "860px" : "780px"};
+    padding: ${isSimple ? "0" : "48px 28px 64px"};
+    background: ${isSimple ? "#ffffff" : colors.bg};
+    color: ${isSimple ? "#000000" : colors.text};
+    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Inter, Arial, sans-serif"};
+    font-size: ${isSimple ? "14.5px" : "15px"};
+    line-height: ${isSimple ? "1.5" : "1.75"};
+  }
+  header {
+    border-bottom: 1px solid ${isSimple ? "#cccccc" : colors.border};
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Georgia, 'Times New Roman', serif"};
+    font-size: ${isSimple ? "20px" : "34px"};
+    font-weight: ${isSimple ? "bold" : "400"};
+    letter-spacing: ${isSimple ? "0" : "-0.02em"};
+  }
+  .subtitle {
+    margin: 0;
+    color: ${isSimple ? "#444444" : colors.muted};
+    font-size: ${isSimple ? "13.5px" : "13.5px"};
+  }
+  section {
+    margin-bottom: 26px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid ${isSimple ? "#e5e5e5" : colors.border};
+    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Georgia, 'Times New Roman', serif"};
+    font-size: ${isSimple ? "15.5px" : "19px"};
+    color: ${isSimple ? "#000000" : colors.accent};
+  }
+  .count {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: ${isSimple ? "#555555" : colors.muted};
+  }
+  ol {
+    margin: 8px 0 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  .empty {
+    margin: 6px 0 0;
+    color: ${isSimple ? "#555555" : colors.muted};
+  }
+  footer {
+    margin-top: 36px;
+    padding-top: 10px;
+    border-top: 1px solid ${isSimple ? "#dddddd" : colors.border};
+    font-size: 12px;
+    color: ${isSimple ? "#555555" : colors.muted};
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>${escapeHtml(pr.title)}</h1>
+    <p class="subtitle">${escapeHtml(pr.subtitle)}</p>
+  </header>
+  <main>
+    ${sectionsHtml}
+  </main>
+  <footer>${escapeHtml(d.name)} &bull; Last updated: ${escapeHtml(d.lastUpdated)}</footer>
+</body>
+</html>`;
+  }
+
+  function openReadingPopup(e) {
+    if (e) e.preventDefault();
+    const html = buildReadingPopupHtml(SITE_DATA);
+    const tab = window.open("", "_blank");
+    if (tab) {
+      tab.document.open();
+      tab.document.write(html);
+      tab.document.close();
+    }
+  }
+
+  function bindReadingLinks() {
+    document.querySelectorAll("[data-open-reading]").forEach(function (el) {
+      el.addEventListener("click", openReadingPopup);
+    });
   }
 
   function styleSwitcherHtml(currentLayout) {
@@ -783,6 +1018,10 @@ const SITE_DATA = {
           <li><strong>${h.exam}</strong> (${h.year}) — ${h.rankFull || h.rank}.</li>
         `).join("")}
       </ul>
+
+      <p class="inline-section">
+        <strong>${d.personalReading.title}:</strong> Outside mathematics, I maintain a list of books I read — <a href="#personal-reading" data-open-reading>view reading list ↗</a>.
+      </p>
 
       <h2 id="contact">Contact:</h2>
       <p>
@@ -1002,6 +1241,9 @@ const SITE_DATA = {
                     <li><strong>${r.author}</strong>, <em>${r.title}</em>.</li>
                   `).join("")}
                 </ul>
+                <p class="personal-reading-line">
+                  Outside mathematics: <a href="#personal-reading" data-open-reading>${d.personalReading.title} ↗</a>
+                </p>
               </div>
             </div>
           </div>
@@ -1242,6 +1484,10 @@ const SITE_DATA = {
     const input = document.getElementById("searchInput");
     const resultsBox = document.getElementById("searchResults");
 
+    const personalBooksText = SITE_DATA.personalReading.sections
+      .map(s => s.books.map(b => b.title + " " + b.author).join(" "))
+      .join(" ");
+
     const searchIndex = [
       {
         title: "About Me & Education",
@@ -1262,6 +1508,12 @@ const SITE_DATA = {
         title: "Projects & Reading List",
         href: "#research",
         text: SITE_DATA.projects.map(p => p.title + " " + p.venue + " " + p.description).join(" ") + " " + SITE_DATA.readingList.map(r => r.author + " " + r.title).join(" ")
+      },
+      {
+        title: "Personal Reading List (New Tab)",
+        href: "#personal-reading",
+        openReading: true,
+        text: "books fiction non-fiction reading list " + personalBooksText
       },
       {
         title: "Talks & Presentations",
@@ -1292,13 +1544,16 @@ const SITE_DATA = {
       }
 
       resultsBox.innerHTML = matches.map(item => `
-        <a class="search-result-item" href="${item.href}">
+        <a class="search-result-item" href="${item.href}" ${item.openReading ? 'data-search-reading="1"' : ""}>
           <div class="search-result-title">${item.title}</div>
           <div class="search-result-snippet">${item.text.replace(/\s+/g, " ").trim().slice(0, 95)}...</div>
         </a>
       `).join("");
 
-      resultsBox.querySelectorAll("a").forEach(a => a.addEventListener("click", closeSearch));
+      resultsBox.querySelectorAll("a").forEach(a => a.addEventListener("click", function (e) {
+        closeSearch();
+        if (a.hasAttribute("data-search-reading")) openReadingPopup(e);
+      }));
     }
 
     function openSearch() {
@@ -1346,6 +1601,7 @@ const SITE_DATA = {
 
     app.innerHTML = layout === "simple" ? renderSimple(SITE_DATA) : renderModern(SITE_DATA);
     bindStyleSwitcher();
+    bindReadingLinks();
     if (layout === "modern") bindModernInteractions();
 
     window.scrollTo(0, 0);
