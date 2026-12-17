@@ -678,7 +678,7 @@ const SITE_DATA = {
         { label: "Handwritten", url: "notes/hand/Field and Galois Theory.pdf" }
       ]
     },
-  {
+    {
       title: "Fourier Analysis",
       description: String.raw`Fourier analysis on $\mathbb{T}$ and $\mathbb{R}$, Summability kernels, Schwartz class and Maximal functions.`,
       links: [
@@ -779,6 +779,7 @@ const SITE_DATA = {
     const layout = root.getAttribute("data-layout") || "simple";
     const theme = root.getAttribute("data-theme") || "light";
     const pr = d.personalReading;
+    const faviconUrl = new URL("assets/images/books.png", window.location.href).href;
 
     const themeVars = {
       light: "bg:#ffffff; text:#111111; muted:#666666; border:#dcdcdc; accent:#111111;",
@@ -816,6 +817,7 @@ const SITE_DATA = {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${escapeHtml(pr.title)} — ${escapeHtml(d.name)}</title>
+<link rel="icon" type="image/png" href="${faviconUrl}" />
 <style>
   body {
     margin: ${isSimple ? "20px 22px 48px" : "0 auto"};
