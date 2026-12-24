@@ -968,22 +968,22 @@ const SITE_DATA = {
         <strong>Selected Coursework:</strong> ${d.coursework.join(", ")}.
       </p>
 
-      <h2 id="notes">Lecture Notes:</h2>
-      <ul>
-        ${d.lectureNotes.map(note => `
-          <li>
-            <strong>${note.title}</strong> — ${note.description}<br />
-            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
       <h2>Projects:</h2>
       <ul>
         ${d.projects.map(p => `
           <li>
             <strong>${p.title}</strong> (<em>${p.venue}, ${p.period}</em>).<br />
             ${p.description}
+          </li>
+        `).join("")}
+      </ul>
+
+      <h2 id="notes">Lecture Notes:</h2>
+      <ul>
+        ${d.lectureNotes.map(note => `
+          <li>
+            <strong>${note.title}</strong> — ${note.description}<br />
+            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
           </li>
         `).join("")}
       </ul>
@@ -1036,8 +1036,8 @@ const SITE_DATA = {
           <nav aria-label="Main Navigation">
             <ul class="nav-links" id="navLinks">
               <li><a href="#about" class="active">Home</a></li>
-              <li><a href="#notes">Notes</a></li>
               <li><a href="#research">Research</a></li>
+              <li><a href="#notes">Notes</a></li>
               <li><a href="#talks">Talks</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
@@ -1157,32 +1157,7 @@ const SITE_DATA = {
           </div>
         </section>
 
-        <section id="notes" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Lecture Notes</h2>
-                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.lectureNotes.map(note => `
-                  <div class="clean-card">
-                    <div>
-                      <h3 class="card-title">${note.title}</h3>
-                      <p class="card-text">${note.description}</p>
-                    </div>
-                    <div class="btn-row" style="margin-top: 0.25rem;">
-                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="research" class="content-section">
+        <section id="research" class="content-section alt-bg">
           <div class="container">
             <div class="section-grid">
               <div>
@@ -1230,6 +1205,31 @@ const SITE_DATA = {
                 <p class="personal-reading-line">
                   Outside mathematics: <a href="#personal-reading" data-open-reading>${d.personalReading.title}</a>
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="notes" class="content-section">
+          <div class="container">
+            <div class="section-grid">
+              <div>
+                <h2 class="section-heading">Lecture Notes</h2>
+                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
+              </div>
+
+              <div class="cards-two-col">
+                ${d.lectureNotes.map(note => `
+                  <div class="clean-card">
+                    <div>
+                      <h3 class="card-title">${note.title}</h3>
+                      <p class="card-text">${note.description}</p>
+                    </div>
+                    <div class="btn-row" style="margin-top: 0.25rem;">
+                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+                    </div>
+                  </div>
+                `).join("")}
               </div>
             </div>
           </div>
@@ -1458,11 +1458,6 @@ const SITE_DATA = {
         text: SITE_DATA.bioHtml.replace(/<[^>]+>/g, " ") + " " + SITE_DATA.education.map(e => e.degree + " " + e.institution).join(" ") + " " + SITE_DATA.theorem.title
       },
       {
-        title: "Lecture Notes",
-        href: "#notes",
-        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
-      },
-      {
         title: "Research Interests & Coursework",
         href: "#research",
         text: SITE_DATA.researchInterests.map(r => r.title + " " + r.description).join(" ") + " " + SITE_DATA.coursework.join(" ")
@@ -1477,6 +1472,11 @@ const SITE_DATA = {
         href: "#personal-reading",
         openReading: true,
         text: "books fiction non-fiction reading list " + personalBooksText
+      },
+      {
+        title: "Lecture Notes",
+        href: "#notes",
+        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
       },
       {
         title: "Talks & Presentations",
