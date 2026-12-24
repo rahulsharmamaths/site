@@ -382,8 +382,6 @@ html[data-layout="modern"] .reading-list li { border-top: 1px solid var(--border
 html[data-layout="modern"] .reading-list strong { color: var(--text-primary); }
 html[data-layout="modern"] .personal-reading-line { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); }
 html[data-layout="modern"] .personal-reading-line a { font-weight: 500; }
-html[data-layout="modern"] .air-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 19px 0; box-shadow: none; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-html[data-layout="modern"] .air-rank { font: 11px var(--font-mono); background: var(--accent); color: white; padding: 8px 11px; white-space: nowrap; }
 html[data-layout="modern"] .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 html[data-layout="modern"] .contact-row { display: flex; align-items: flex-start; gap: 14px; font-size: 13px; color: var(--text-secondary); }
 html[data-layout="modern"] .contact-row svg { flex: none; width: 19px; height: 19px; margin-top: 3px; color: var(--accent); stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -476,8 +474,7 @@ const SITE_DATA = {
     unitUrl: "https://www.isibang.ac.in/~statmath/",
     instituteName: "Indian Statistical Institute, Bangalore",
     instituteCentre: "Indian Statistical Institute, Bangalore Centre",
-    instituteUrl: "https://www.isibang.ac.in/",
-    address: "8th Mile Mysore Road, Bengaluru 560059, India"
+    instituteUrl: "https://www.isibang.ac.in/"
   },
 
   emails: [
@@ -493,10 +490,10 @@ const SITE_DATA = {
 
   bioHtml:
     'I am a second-year Master of Mathematics (M.Math) student at the ' +
-    '<a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute (ISI), Bangalore</a>. ' +
+    '<a href="https://www.isibang.ac.in/" target="_blank" rel="noopener">Indian Statistical Institute, Bangalore</a>. ' +
     'Previously, I completed my B.Sc. (Hons.) in Mathematics at Shaheed Bhagat Singh College, University of Delhi. ' +
     'My mathematical interests lie at the crossroads of analytic, probabilistic, and algebraic number theory alongside ' +
-    'representation theory, Lie algebras, and homogeneous dynamical systems.',
+    'representation theory and Lie algebras.',
 
   theorem: {
     title: "Poincaré Recurrence Theorem.",
@@ -504,13 +501,13 @@ const SITE_DATA = {
   },
 
   researchSummary:
-    "analytic and probabilistic number theory, algebraic number theory, representation theory and Lie algebras, homogeneous dynamical systems.",
+    "analytic and probabilistic number theory, algebraic number theory, representation theory and Lie algebras.",
 
   researchInterests: [
     {
       title: "Analytic & Probabilistic Number Theory",
       shortTitle: "Analytic & Probabilistic Number Theory",
-      description: String.raw`Random multiplicative functions, Poisson–Dirichlet processes, Selberg's central limit theorem, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.`
+      description: String.raw`Random multiplicative functions, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.`
     },
     {
       title: "Algebraic Number Theory",
@@ -521,17 +518,12 @@ const SITE_DATA = {
       title: "Representation Theory",
       shortTitle: "Representation Theory & Lie Algebras",
       description: String.raw`Representations of finite groups, Lie algebras $\mathfrak{g}$, root systems, Weyl groups, character theory, and harmonic analysis.`
-    },
-    {
-      title: "Homogeneous Dynamical Systems",
-      shortTitle: "Homogeneous Dynamical Systems",
-      description: "Ergodic theory, measure-preserving transformations, and flows on homogeneous spaces."
     }
   ],
 
   coursework: [
     "Analytic & Algebraic Number Theory",
-    "Representation Theory & Lie Algebras",
+    "Representation Theory",
     "Functional & Operator Theory",
     "Measure-Theoretic Probability Theory",
     "Complex Analysis",
@@ -678,7 +670,7 @@ const SITE_DATA = {
         { label: "Handwritten", url: "notes/hand/Field and Galois Theory.pdf" }
       ]
     },
-  {
+    {
       title: "Fourier Analysis",
       description: String.raw`Fourier analysis on $\mathbb{T}$ and $\mathbb{R}$, Summability kernels, Schwartz class and Maximal functions.`,
       links: [
@@ -727,30 +719,6 @@ const SITE_DATA = {
       institution: "Shaheed Bhagat Singh College, University of Delhi",
       period: "2021–2024"
     }
-  ],
-
-  honors: [
-    {
-      exam: "ISI M.Math Entrance Examination",
-      subtitle: "Indian Statistical Institute",
-      year: "2025",
-      rank: "AIR 21",
-      rankFull: "All India Rank (AIR) 21"
-    },
-    {
-      exam: "CUET PG Mathematics",
-      subtitle: "Common University Entrance Test – Postgraduate",
-      year: "2025",
-      rank: "AIR 25",
-      rankFull: "All India Rank (AIR) 25"
-    },
-    {
-      exam: "IIT JAM Mathematics",
-      subtitle: "Joint Admission Test for Masters",
-      year: "2025",
-      rank: "AIR 99",
-      rankFull: "All India Rank (AIR) 99"
-    }
   ]
 };
 
@@ -779,6 +747,7 @@ const SITE_DATA = {
     const layout = root.getAttribute("data-layout") || "simple";
     const theme = root.getAttribute("data-theme") || "light";
     const pr = d.personalReading;
+    const faviconUrl = new URL("assets/images/books.png", window.location.href).href;
 
     const themeVars = {
       light: "bg:#ffffff; text:#111111; muted:#666666; border:#dcdcdc; accent:#111111;",
@@ -816,6 +785,7 @@ const SITE_DATA = {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${escapeHtml(pr.title)} — ${escapeHtml(d.name)}</title>
+<link rel="icon" type="image/png" href="${faviconUrl}" />
 <style>
   body {
     margin: ${isSimple ? "20px 22px 48px" : "0 auto"};
@@ -992,22 +962,22 @@ const SITE_DATA = {
         <strong>Selected Coursework:</strong> ${d.coursework.join(", ")}.
       </p>
 
-      <h2 id="notes">Lecture Notes:</h2>
-      <ul>
-        ${d.lectureNotes.map(note => `
-          <li>
-            <strong>${note.title}</strong> — ${note.description}<br />
-            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
       <h2>Projects:</h2>
       <ul>
         ${d.projects.map(p => `
           <li>
             <strong>${p.title}</strong> (<em>${p.venue}, ${p.period}</em>).<br />
             ${p.description}
+          </li>
+        `).join("")}
+      </ul>
+
+      <h2 id="notes">Lecture Notes:</h2>
+      <ul>
+        ${d.lectureNotes.map(note => `
+          <li>
+            <strong>${note.title}</strong> — ${note.description}<br />
+            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
           </li>
         `).join("")}
       </ul>
@@ -1027,13 +997,6 @@ const SITE_DATA = {
       <ul>
         ${d.education.map(ed => `
           <li><strong>${ed.degree}</strong>, ${ed.institution} (${ed.period}).</li>
-        `).join("")}
-      </ul>
-
-      <h2 id="honors">Honors &amp; Ranks:</h2>
-      <ul>
-        ${d.honors.map(h => `
-          <li><strong>${h.exam}</strong> (${h.year}) — ${h.rankFull || h.rank}.</li>
         `).join("")}
       </ul>
 
@@ -1067,10 +1030,9 @@ const SITE_DATA = {
           <nav aria-label="Main Navigation">
             <ul class="nav-links" id="navLinks">
               <li><a href="#about" class="active">Home</a></li>
-              <li><a href="#notes">Notes</a></li>
               <li><a href="#research">Research</a></li>
+              <li><a href="#notes">Notes</a></li>
               <li><a href="#talks">Talks</a></li>
-              <li><a href="#honors">Honors</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
@@ -1189,32 +1151,7 @@ const SITE_DATA = {
           </div>
         </section>
 
-        <section id="notes" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Lecture Notes</h2>
-                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.lectureNotes.map(note => `
-                  <div class="clean-card">
-                    <div>
-                      <h3 class="card-title">${note.title}</h3>
-                      <p class="card-text">${note.description}</p>
-                    </div>
-                    <div class="btn-row" style="margin-top: 0.25rem;">
-                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="research" class="content-section">
+        <section id="research" class="content-section alt-bg">
           <div class="container">
             <div class="section-grid">
               <div>
@@ -1267,6 +1204,31 @@ const SITE_DATA = {
           </div>
         </section>
 
+        <section id="notes" class="content-section">
+          <div class="container">
+            <div class="section-grid">
+              <div>
+                <h2 class="section-heading">Lecture Notes</h2>
+                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
+              </div>
+
+              <div class="cards-two-col">
+                ${d.lectureNotes.map(note => `
+                  <div class="clean-card">
+                    <div>
+                      <h3 class="card-title">${note.title}</h3>
+                      <p class="card-text">${note.description}</p>
+                    </div>
+                    <div class="btn-row" style="margin-top: 0.25rem;">
+                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="talks" class="content-section alt-bg">
           <div class="container">
             <div class="section-grid">
@@ -1295,30 +1257,7 @@ const SITE_DATA = {
           </div>
         </section>
 
-        <section id="honors" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Honors &amp; Ranks</h2>
-                <div class="section-subtitle">All India Ranks (AIR)</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.honors.map(h => `
-                  <div class="air-card">
-                    <div>
-                      <div class="card-title" style="margin-bottom: 0.2rem;">${h.exam}</div>
-                      <div class="item-meta" style="margin: 0;">${h.subtitle} &bull; ${h.year}</div>
-                    </div>
-                    <span class="air-rank">${h.rank}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" class="content-section alt-bg">
+        <section id="contact" class="content-section">
           <div class="container">
             <div class="section-grid">
               <div>
@@ -1513,11 +1452,6 @@ const SITE_DATA = {
         text: SITE_DATA.bioHtml.replace(/<[^>]+>/g, " ") + " " + SITE_DATA.education.map(e => e.degree + " " + e.institution).join(" ") + " " + SITE_DATA.theorem.title
       },
       {
-        title: "Lecture Notes",
-        href: "#notes",
-        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
-      },
-      {
         title: "Research Interests & Coursework",
         href: "#research",
         text: SITE_DATA.researchInterests.map(r => r.title + " " + r.description).join(" ") + " " + SITE_DATA.coursework.join(" ")
@@ -1534,14 +1468,14 @@ const SITE_DATA = {
         text: "books fiction non-fiction reading list " + personalBooksText
       },
       {
+        title: "Lecture Notes",
+        href: "#notes",
+        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
+      },
+      {
         title: "Talks & Presentations",
         href: "#talks",
         text: SITE_DATA.talks.map(t => t.title + " " + t.venue + " " + t.description).join(" ")
-      },
-      {
-        title: "Honors & All India Ranks (AIR)",
-        href: "#honors",
-        text: SITE_DATA.honors.map(h => h.exam + " " + h.rank + " " + h.year).join(" ")
       },
       {
         title: "Contact & Address",
