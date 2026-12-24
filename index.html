@@ -382,8 +382,6 @@ html[data-layout="modern"] .reading-list li { border-top: 1px solid var(--border
 html[data-layout="modern"] .reading-list strong { color: var(--text-primary); }
 html[data-layout="modern"] .personal-reading-line { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); }
 html[data-layout="modern"] .personal-reading-line a { font-weight: 500; }
-html[data-layout="modern"] .air-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 19px 0; box-shadow: none; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-html[data-layout="modern"] .air-rank { font: 11px var(--font-mono); background: var(--accent); color: white; padding: 8px 11px; white-space: nowrap; }
 html[data-layout="modern"] .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 html[data-layout="modern"] .contact-row { display: flex; align-items: flex-start; gap: 14px; font-size: 13px; color: var(--text-secondary); }
 html[data-layout="modern"] .contact-row svg { flex: none; width: 19px; height: 19px; margin-top: 3px; color: var(--accent); stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -499,8 +497,8 @@ const SITE_DATA = {
     'representation theory, Lie algebras, and homogeneous dynamical systems.',
 
   theorem: {
-    title: "Erdős–Kac Theorem.",
-    body: String.raw`Let $\omega(n)$ denote the number of distinct prime factors of a positive integer $n$. Then, for any real numbers $a < b$, the distribution of $\frac{\omega(n) - \log\log n}{\sqrt{\log\log n}}$ converges to the standard normal distribution: $$\lim_{x\to\infty} \frac{1}{x} \left|\left\{ n \le x : a \le \frac{\omega(n) - \log\log n}{\sqrt{\log\log n}} \le b \right\}\right| = \frac{1}{\sqrt{2\pi}} \int_a^b e^{-t^2/2}\,dt.$$`
+    title: "Poincaré Recurrence Theorem.",
+    body: String.raw`Let $(X,\mathcal{B},\mu,T)$ be a measure-preserving dynamical system with $\mu(X)<\infty$. Then, for every measurable set $A\in\mathcal{B}$, almost every point $x\in A$ returns to $A$ infinitely often under the iterations of $T$.`
   },
 
   researchSummary:
@@ -726,30 +724,6 @@ const SITE_DATA = {
       degree: "B.Sc. (Hons.) Mathematics",
       institution: "Shaheed Bhagat Singh College, University of Delhi",
       period: "2021–2024"
-    }
-  ],
-
-  honors: [
-    {
-      exam: "ISI M.Math Entrance Examination",
-      subtitle: "Indian Statistical Institute",
-      year: "2025",
-      rank: "AIR 21",
-      rankFull: "All India Rank (AIR) 21"
-    },
-    {
-      exam: "CUET PG Mathematics",
-      subtitle: "Common University Entrance Test – Postgraduate",
-      year: "2025",
-      rank: "AIR 25",
-      rankFull: "All India Rank (AIR) 25"
-    },
-    {
-      exam: "IIT JAM Mathematics",
-      subtitle: "Joint Admission Test for Masters",
-      year: "2025",
-      rank: "AIR 99",
-      rankFull: "All India Rank (AIR) 99"
     }
   ]
 };
@@ -1032,13 +1006,6 @@ const SITE_DATA = {
         `).join("")}
       </ul>
 
-      <h2 id="honors">Honors &amp; Ranks:</h2>
-      <ul>
-        ${d.honors.map(h => `
-          <li><strong>${h.exam}</strong> (${h.year}) — ${h.rankFull || h.rank}.</li>
-        `).join("")}
-      </ul>
-
       <p class="inline-section">
         <strong>${d.personalReading.title}:</strong> Outside mathematics, I maintain a list of books I read — <a href="#personal-reading" data-open-reading>reading list</a>.
       </p>
@@ -1072,7 +1039,6 @@ const SITE_DATA = {
               <li><a href="#notes">Notes</a></li>
               <li><a href="#research">Research</a></li>
               <li><a href="#talks">Talks</a></li>
-              <li><a href="#honors">Honors</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
@@ -1297,30 +1263,7 @@ const SITE_DATA = {
           </div>
         </section>
 
-        <section id="honors" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Honors &amp; Ranks</h2>
-                <div class="section-subtitle">All India Ranks (AIR)</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.honors.map(h => `
-                  <div class="air-card">
-                    <div>
-                      <div class="card-title" style="margin-bottom: 0.2rem;">${h.exam}</div>
-                      <div class="item-meta" style="margin: 0;">${h.subtitle} &bull; ${h.year}</div>
-                    </div>
-                    <span class="air-rank">${h.rank}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" class="content-section alt-bg">
+        <section id="contact" class="content-section">
           <div class="container">
             <div class="section-grid">
               <div>
@@ -1539,11 +1482,6 @@ const SITE_DATA = {
         title: "Talks & Presentations",
         href: "#talks",
         text: SITE_DATA.talks.map(t => t.title + " " + t.venue + " " + t.description).join(" ")
-      },
-      {
-        title: "Honors & All India Ranks (AIR)",
-        href: "#honors",
-        text: SITE_DATA.honors.map(h => h.exam + " " + h.rank + " " + h.year).join(" ")
       },
       {
         title: "Contact & Address",
