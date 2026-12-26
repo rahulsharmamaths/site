@@ -1,466 +1,178 @@
-<!DOCTYPE html>
-<html lang="en" data-layout="simple" data-theme="light">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rahul Sharma — Academic Homepage</title>
-<link rel="icon" type="image/png" href="assets/images/RS.png" />
-<meta name="description" content="Academic homepage of Rahul Sharma, Master of Mathematics (M.Math) student at the Indian Statistical Institute (ISI), Bangalore." />
-
-<!-- Apply saved layout and color theme before first paint -->
-<script>
-(function () {
-  try {
-    var savedLayout = localStorage.getItem('academic-layout');
-    if (savedLayout === 'simple' || savedLayout === 'modern') {
-      document.documentElement.setAttribute('data-layout', savedLayout);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rahul Sharma’s academic homepage — mathematics, research interests, lecture notes and talks.">
+  <title>Rahul Sharma — Mathematics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23246354'/%3E%3Ctext x='19' y='29' text-anchor='middle' fill='%23fffdf7' font-family='Georgia,serif' font-style='italic' font-size='29'%3ER%3C/text%3E%3C/svg%3E">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('academic-theme') === 'dark' ? 'dark' : 'light'; } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ee; --surface: #fffdf7; --ink: #202d29; --muted: #56645d;
+      --line: #d9dcd0; --accent: #246354; --accent-strong: #194b40;
+      --wash: #e7ede2; --grid: #b0c1ae; --gold: #9b6935; --shadow: 0 12px 32px #273d2810;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     }
-    var savedTheme = localStorage.getItem('academic-theme');
-    if (savedTheme && ['light', 'warm', 'dark', 'scholar'].indexOf(savedTheme) !== -1) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #17231f; --surface: #1e2d27; --ink: #eef0e5; --muted: #b1bcae;
+      --line: #35473c; --accent: #a5d1b7; --accent-strong: #c2e4cb;
+      --wash: #253a30; --grid: #526b58; --gold: #d8ad76; --shadow: 0 12px 32px #0002;
     }
-  } catch (e) {}
-})();
-</script>
-
-<!-- MathJax 3 Configuration -->
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-  }
-};
-</script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<!-- Fonts for Modern Layout -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-<style>
-/* ==========================================================================
-1. SIMPLE LAYOUT STYLES (Scoped to html[data-layout="simple"])
-   ========================================================================== */
-html[data-layout="simple"] body {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14.5px;
-  line-height: 1.4;
-  color: #000000;
-  background-color: #ffffff;
-  margin: 12px 16px 36px 16px;
-  max-width: 1100px;
-  padding: 0;
-}
-
-html[data-layout="simple"] a {
-  color: #0000ee;
-  text-decoration: underline;
-}
-
-html[data-layout="simple"] a:visited {
-  color: #551a8b;
-}
-
-html[data-layout="simple"] .simple-topbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 8px;
-}
-
-html[data-layout="simple"] .style-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-html[data-layout="simple"] .style-toggle-btn {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12.5px;
-  padding: 4px 10px;
-  background: #f5f5f5;
-  color: #111111;
-  border: 1px solid #bbbbbb;
-  cursor: pointer;
-}
-
-html[data-layout="simple"] .style-toggle-btn:hover {
-  background: #eaeaea;
-}
-
-html[data-layout="simple"] .style-menu {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 4px);
-  min-width: 130px;
-  background: #ffffff;
-  border: 1px solid #aaaaaa;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  z-index: 1000;
-}
-
-html[data-layout="simple"] .style-menu.open {
-  display: flex;
-  flex-direction: column;
-}
-
-html[data-layout="simple"] .style-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  color: #111111;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12.5px;
-  text-align: left;
-  cursor: pointer;
-}
-
-html[data-layout="simple"] .style-option:hover,
-html[data-layout="simple"] .style-option.active {
-  background: #eeeeee;
-  font-weight: bold;
-}
-
-html[data-layout="simple"] .style-option .check-mark {
-  visibility: hidden;
-}
-
-html[data-layout="simple"] .style-option.active .check-mark {
-  visibility: visible;
-}
-
-html[data-layout="simple"] .header-block {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-html[data-layout="simple"] .profile-photo {
-  width: 195px;
-  height: auto;
-  display: block;
-  flex-shrink: 0;
-}
-
-html[data-layout="simple"] .header-info {
-  padding-top: 4px;
-}
-
-html[data-layout="simple"] .header-info h1 {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 14px 0 14px 0;
-}
-
-html[data-layout="simple"] .header-info p {
-  margin: 0 0 12px 0;
-}
-
-html[data-layout="simple"] h2 {
-  font-size: 15.5px;
-  font-weight: bold;
-  margin: 18px 0 6px 0;
-}
-
-html[data-layout="simple"] p.inline-section {
-  margin: 10px 0;
-}
-
-html[data-layout="simple"] ul {
-  margin: 6px 0 14px 0;
-  padding-left: 24px;
-}
-
-html[data-layout="simple"] li {
-  margin-bottom: 3px;
-}
-
-html[data-layout="simple"] .theorem {
-  margin: 14px 0;
-  padding: 10px 14px;
-  border: 1px solid #cccccc;
-  border-left: 3px solid #222222;
-  background-color: #f9f9f9;
-  color: #111111;
-}
-
-html[data-layout="simple"] footer {
-  margin-top: 28px;
-  padding-top: 8px;
-  border-top: 1px solid #dddddd;
-  font-size: 12.5px;
-  color: #444444;
-}
-
-@media (max-width: 600px) {
-  html[data-layout="simple"] .header-block {
-    flex-direction: column;
-    gap: 10px;
-  }
-  html[data-layout="simple"] .profile-photo {
-    width: 160px;
-  }
-  html[data-layout="simple"] .header-info h1 {
-    margin-top: 4px;
-  }
-}
-
-/* ==========================================================================
-2. MODERN LAYOUT STYLES (Scoped to html[data-layout="modern"])
-   ========================================================================== */
-html[data-layout="modern"],
-html[data-layout="modern"][data-theme="light"] {
-  --bg-primary:#ffffff; --bg-alt:#f6f6f6; --bg-card:#ffffff; --bg-nav:rgba(255,255,255,.94);
-  --bg-callout:#f4f4f4; --text-primary:#111111; --text-secondary:#404040; --text-muted:#737373;
-  --accent:#111111; --accent-hover:#454545; --accent-soft:rgba(17,17,17,.065);
-  --border-light:#e6e6e6; --border-strong:#c4c4c4;
-  --nav-shadow:0 1px 0 rgba(0,0,0,.06); --card-shadow:none;
-  --font-heading:Georgia,'Times New Roman',serif; --font-body:Inter,Arial,sans-serif;
-  --font-mono:'JetBrains Mono',monospace; --nav-height:76px;
-}
-html[data-layout="modern"][data-theme="light"] .bio-paragraph a,
-html[data-layout="modern"][data-theme="light"] .profile-affiliations a,
-html[data-layout="modern"][data-theme="light"] .contact-row a,
-html[data-layout="modern"][data-theme="light"] .personal-reading-line a {
-  text-decoration:underline;
-  text-decoration-color:rgba(17,17,17,.35);
-  text-underline-offset:3px;
-  text-decoration-thickness:1px;
-}
-html[data-layout="modern"][data-theme="light"] .bio-paragraph a:hover,
-html[data-layout="modern"][data-theme="light"] .profile-affiliations a:hover,
-html[data-layout="modern"][data-theme="light"] .contact-row a:hover,
-html[data-layout="modern"][data-theme="light"] .personal-reading-line a:hover {
-  text-decoration-color:#111111;
-}
-html[data-layout="modern"][data-theme="warm"] {
-  --bg-primary:#f1e6d5; --bg-alt:#e7d9c5; --bg-card:#f8f0e4; --bg-nav:rgba(241,230,213,.95);
-  --bg-callout:#e9d9c6; --text-primary:#2d2119; --text-secondary:#554337; --text-muted:#826f5d;
-  --accent:#9b422d; --accent-hover:#713020; --accent-soft:rgba(155,66,45,.12);
-  --border-light:#d6c5ad; --border-strong:#bda88e; --nav-shadow:0 1px 0 rgba(45,33,25,.1); --card-shadow:none;
-}
-html[data-layout="modern"][data-theme="dark"] {
-  --bg-primary:#111a18; --bg-alt:#17231f; --bg-card:#1b2924; --bg-nav:rgba(17,26,24,.95);
-  --bg-callout:#20312a; --text-primary:#edf0e8; --text-secondary:#c3ccc2; --text-muted:#91a096;
-  --accent:#e28a68; --accent-hover:#f0a184; --accent-soft:rgba(226,138,104,.13);
-  --border-light:#2b3b34; --border-strong:#40564a; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-}
-html[data-layout="modern"][data-theme="scholar"] {
-  --bg-primary:#14251f; --bg-alt:#1b3028; --bg-card:#20382e; --bg-nav:rgba(20,37,31,.96);
-  --bg-callout:#263d32; --text-primary:#f2eddf; --text-secondary:#d7d5c7; --text-muted:#a6b2a4;
-  --accent:#d8b46b; --accent-hover:#edce8d; --accent-soft:rgba(216,180,107,.13);
-  --border-light:#334b3e; --border-strong:#526c5b; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-}
-
-html[data-layout="modern"] * { box-sizing: border-box; }
-html[data-layout="modern"] { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 20px); }
-html[data-layout="modern"] body {
-  margin: 0; padding-top: var(--nav-height); background: var(--bg-primary); color: var(--text-primary);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased;
-  transition: background .2s, color .2s;
-}
-html[data-layout="modern"] a { color: var(--accent); text-decoration: none; transition: color .15s; }
-html[data-layout="modern"] a:hover { color: var(--accent-hover); }
-html[data-layout="modern"] :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-html[data-layout="modern"] .container { width: min(1180px, 100%); margin: 0 auto; padding: 0 34px; }
-
-/* Modern Navigation */
-html[data-layout="modern"] .navbar { position: fixed; inset: 0 0 auto; height: var(--nav-height); z-index: 1000; background: var(--bg-nav); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-light); }
-html[data-layout="modern"] .navbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-html[data-layout="modern"] .mobile-brand { display: none; font: 600 19px var(--font-heading); color: var(--text-primary); white-space: nowrap; }
-html[data-layout="modern"] .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 25px); list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .nav-links a { display: block; color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: 9px 0; position: relative; }
-html[data-layout="modern"] .nav-links a:after { content: ""; position: absolute; bottom: 2px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width .2s; }
-html[data-layout="modern"] .nav-links a:hover,
-html[data-layout="modern"] .nav-links a.active { color: var(--text-primary); }
-html[data-layout="modern"] .nav-links a:hover:after,
-html[data-layout="modern"] .nav-links a.active:after { width: 100%; }
-html[data-layout="modern"] .nav-actions { display: flex; align-items: center; gap: 8px; }
-html[data-layout="modern"] .icon-btn { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; }
-html[data-layout="modern"] .icon-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-html[data-layout="modern"] .icon-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-html[data-layout="modern"] .theme-dropdown,
-html[data-layout="modern"] .style-dropdown { position: relative; }
-html[data-layout="modern"] .theme-mode-btn,
-html[data-layout="modern"] .style-toggle-btn {
-  font: 11px var(--font-mono); letter-spacing: .04em; padding: 10px 12px;
-  border: 1px solid var(--border-light); background: transparent; color: var(--text-primary);
-  cursor: pointer; text-transform: uppercase; white-space: nowrap;
-}
-html[data-layout="modern"] .theme-mode-btn:hover,
-html[data-layout="modern"] .theme-mode-btn[aria-expanded=true],
-html[data-layout="modern"] .style-toggle-btn:hover,
-html[data-layout="modern"] .style-toggle-btn[aria-expanded=true] { border-color: var(--accent); color: var(--accent); }
-html[data-layout="modern"] .theme-menu,
-html[data-layout="modern"] .style-menu {
-  display: none; position: absolute; right: 0; top: calc(100% + 9px); min-width: 145px; padding: 6px;
-  background: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: 0 12px 30px #0002; z-index: 1200;
-}
-html[data-layout="modern"] .theme-menu.open,
-html[data-layout="modern"] .style-menu.open { display: flex; flex-direction: column; gap: 2px; }
-html[data-layout="modern"] .theme-option,
-html[data-layout="modern"] .style-option {
-  display: flex; justify-content: space-between; padding: 9px 10px; border: 0;
-  background: transparent; color: var(--text-primary); font: 11px var(--font-mono); cursor: pointer; text-align: left;
-}
-html[data-layout="modern"] .theme-option:hover,
-html[data-layout="modern"] .theme-option.active,
-html[data-layout="modern"] .style-option:hover,
-html[data-layout="modern"] .style-option.active { background: var(--accent-soft); color: var(--accent); }
-html[data-layout="modern"] .theme-option .check-mark,
-html[data-layout="modern"] .style-option .check-mark { visibility: hidden; }
-html[data-layout="modern"] .theme-option.active .check-mark,
-html[data-layout="modern"] .style-option.active .check-mark { visibility: visible; }
-html[data-layout="modern"] .mobile-toggle { display: none; }
-
-/* Modern Hero */
-html[data-layout="modern"] .hero-section { padding: 82px 0 76px; scroll-margin-top: var(--nav-height); position: relative; overflow: hidden; }
-html[data-layout="modern"] .hero-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(48px, 8vw, 112px); align-items: start; }
-html[data-layout="modern"] .profile-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-top: 8px; }
-html[data-layout="modern"] .avatar-wrap { width: 190px; height: 220px; overflow: hidden; margin: 0 0 27px; background: var(--bg-alt); border: 1px solid var(--border-strong); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
-html[data-layout="modern"] .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.78); }
-html[data-layout="modern"] .avatar-fallback { font: 52px var(--font-heading); color: var(--accent); }
-html[data-layout="modern"] .profile-name { font: 400 clamp(28px, 3vw, 38px)/1.1 var(--font-heading); letter-spacing: -.04em; margin: 0 0 7px; }
-html[data-layout="modern"] .profile-role { margin: 0 0 8px; color: var(--text-muted); font-size: 13px; }
-html[data-layout="modern"] .profile-affiliations { display: flex; flex-direction: column; gap: 2px; color: var(--text-secondary); font-size: 12px; line-height: 1.5; margin-bottom: 20px; }
-html[data-layout="modern"] .profile-affiliations span:first-child { color: var(--accent); font-weight: 700; }
-html[data-layout="modern"] .profile-socials { display: flex; gap: 15px; margin: 0 0 20px; }
-html[data-layout="modern"] .social-link { display: inline-flex; color: var(--text-secondary); }
-html[data-layout="modern"] .social-link:hover { color: var(--accent); transform: translateY(-2px); }
-html[data-layout="modern"] .social-link svg { width: 23px; height: 23px; }
-html[data-layout="modern"] .erdos-pill { display: inline-flex; gap: 7px; align-items: center; border-top: 1px solid var(--border-strong); padding-top: 10px; color: var(--text-muted); font-size: 11px; }
-html[data-layout="modern"] .erdos-pill strong { font: 11px var(--font-mono); color: var(--text-primary); }
-html[data-layout="modern"] .about-heading { font: 400 clamp(42px, 6vw, 72px)/.98 var(--font-heading); letter-spacing: -.055em; margin: 0 0 28px; max-width: 700px; }
-html[data-layout="modern"] .bio-paragraph { font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 780px; margin: 0 0 27px; }
-html[data-layout="modern"] .theorem-box { margin: 30px 0 38px; padding: 18px 22px; background: var(--bg-callout); border-left: 2px solid var(--accent); color: var(--text-secondary); font: italic 14px/1.8 var(--font-heading); }
-html[data-layout="modern"] .theorem-box .thm-title { font-style: normal; font-weight: bold; color: var(--text-primary); margin-right: 5px; }
-html[data-layout="modern"] .theorem-box .thm-body { font-style: italic; }
-html[data-layout="modern"] .bio-subgrid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 38px; border-top: 1px solid var(--border-light); padding-top: 25px; }
-html[data-layout="modern"] .subgrid-title { font: 700 11px var(--font-body); letter-spacing: .13em; text-transform: uppercase; color: var(--accent); margin: 0 0 15px; }
-html[data-layout="modern"] .interests-list { margin: 0; padding-left: 17px; color: var(--text-secondary); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
-html[data-layout="modern"] .interests-list li::marker { color: var(--accent); }
-html[data-layout="modern"] .education-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 15px; }
-html[data-layout="modern"] .edu-entry { display: flex; align-items: flex-start; gap: 11px; }
-html[data-layout="modern"] .edu-icon { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--accent); }
-html[data-layout="modern"] .edu-degree { font-size: 13px; font-weight: 600; line-height: 1.45; }
-html[data-layout="modern"] .edu-inst { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
-
-/* Modern Sections */
-html[data-layout="modern"] .content-section { padding: 72px 0; border-top: 1px solid var(--border-light); scroll-margin-top: var(--nav-height); }
-html[data-layout="modern"] .content-section.alt-bg { background: var(--bg-alt); }
-html[data-layout="modern"] .section-grid { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: clamp(35px, 7vw, 95px); align-items: start; }
-html[data-layout="modern"] .section-heading { font: 400 clamp(29px, 3vw, 39px)/1.1 var(--font-heading); letter-spacing: -.035em; margin: 0; }
-html[data-layout="modern"] .section-subtitle { font: 11px var(--font-mono); color: var(--text-muted); margin-top: 12px; letter-spacing: .02em; }
-html[data-layout="modern"] .cards-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-html[data-layout="modern"] .clean-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 20px 0 23px; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-html[data-layout="modern"] .card-title { font: 600 17px/1.3 var(--font-heading); margin: 0 0 8px; color: var(--text-primary); }
-html[data-layout="modern"] .card-text { font-size: 13px; line-height: 1.75; color: var(--text-secondary); margin: 0; }
-html[data-layout="modern"] .item-stack { display: flex; flex-direction: column; gap: 0; }
-html[data-layout="modern"] .item-card { background: transparent; border: 0; border-top: 1px solid var(--border-strong); border-radius: 0; padding: 22px 0 27px; box-shadow: none; }
-html[data-layout="modern"] .item-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 18px; margin-bottom: 7px; }
-html[data-layout="modern"] .item-title { font: 600 19px/1.3 var(--font-heading); margin: 0; color: var(--text-primary); }
-html[data-layout="modern"] .tag-pill { font: 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 8px; white-space: nowrap; }
-html[data-layout="modern"] .item-meta { font: 11px var(--font-mono); color: var(--text-muted); margin: 9px 0 14px; }
-html[data-layout="modern"] .item-desc { font-size: 13px; line-height: 1.8; color: var(--text-secondary); margin: 0; max-width: 850px; }
-html[data-layout="modern"] .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-html[data-layout="modern"] .outline-btn { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid var(--border-strong); color: var(--text-primary); font: 10px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
-html[data-layout="modern"] .outline-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-html[data-layout="modern"] .course-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .course-pills li { font-size: 12px; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-light); padding: 7px 11px; }
-html[data-layout="modern"] .reading-list { list-style: none; margin: 0; padding: 0; }
-html[data-layout="modern"] .reading-list li { border-top: 1px solid var(--border-strong); padding: 18px 0; font: 16px var(--font-heading); color: var(--text-secondary); }
-html[data-layout="modern"] .reading-list strong { color: var(--text-primary); }
-html[data-layout="modern"] .personal-reading-line { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); }
-html[data-layout="modern"] .personal-reading-line a { font-weight: 500; }
-html[data-layout="modern"] .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
-html[data-layout="modern"] .contact-row { display: flex; align-items: flex-start; gap: 14px; font-size: 13px; color: var(--text-secondary); }
-html[data-layout="modern"] .contact-row svg { flex: none; width: 19px; height: 19px; margin-top: 3px; color: var(--accent); stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-html[data-layout="modern"] .site-footer { border-top: 1px solid var(--border-light); padding: 25px 0 30px; background: var(--bg-primary); font: 10px var(--font-mono); letter-spacing: .02em; color: var(--text-muted); }
-html[data-layout="modern"] .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 25px; }
-
-/* Modern Search Modal */
-html[data-layout="modern"] .search-modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .55); backdrop-filter: blur(5px); z-index: 2000; align-items: flex-start; justify-content: center; padding: 9vh 16px 16px; }
-html[data-layout="modern"] .search-modal.open { display: flex; }
-html[data-layout="modern"] .search-dialog { width: 100%; max-width: 620px; background: var(--bg-card); border: 1px solid var(--border-strong); box-shadow: 0 25px 70px #0005; overflow: hidden; }
-html[data-layout="modern"] .search-input-wrap { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--border-light); }
-html[data-layout="modern"] .search-input-wrap input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-primary); font: 14px var(--font-body); outline: 0; }
-html[data-layout="modern"] .search-results { max-height: 360px; overflow-y: auto; padding: 8px; }
-html[data-layout="modern"] .search-result-item { display: block; padding: 12px 14px; color: var(--text-primary); }
-html[data-layout="modern"] .search-result-item:hover { background: var(--accent-soft); }
-html[data-layout="modern"] .search-result-title { font: 600 15px var(--font-heading); color: var(--accent); }
-html[data-layout="modern"] .search-result-snippet { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-html[data-layout="modern"] .search-empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px; }
-
-@media (max-width: 960px) {
-  html[data-layout="modern"] .hero-grid,
-  html[data-layout="modern"] .section-grid { grid-template-columns: 1fr; gap: 35px; }
-  html[data-layout="modern"] .profile-card { display: grid; grid-template-columns: 130px 1fr; column-gap: 22px; align-items: center; }
-  html[data-layout="modern"] .avatar-wrap { grid-row: span 4; width: 130px; height: 155px; margin: 0; }
-  html[data-layout="modern"] .profile-socials { margin: 8px 0; }
-  html[data-layout="modern"] .erdos-pill { grid-column: 2; }
-  html[data-layout="modern"] .hero-section { padding-top: 58px; }
-}
-@media (max-width: 768px) {
-  html[data-layout="modern"] { --nav-height: 66px; }
-  html[data-layout="modern"] .container { padding: 0 21px; }
-  html[data-layout="modern"] .navbar-inner { gap: 10px; }
-  html[data-layout="modern"] .mobile-brand { display: block; }
-  html[data-layout="modern"] .mobile-toggle { display: inline-flex; }
-  html[data-layout="modern"] .nav-links { display: none; position: absolute; top: var(--nav-height); left: 0; right: 0; background: var(--bg-primary); border-bottom: 1px solid var(--border-light); padding: 15px 22px 20px; gap: 4px; align-items: stretch; flex-direction: column; }
-  html[data-layout="modern"] .nav-links.open { display: flex; }
-  html[data-layout="modern"] .nav-links a { padding: 8px 0; }
-  html[data-layout="modern"] .hero-section { padding: 45px 0 52px; }
-  html[data-layout="modern"] .about-heading { font-size: 47px; }
-  html[data-layout="modern"] .bio-paragraph { font-size: 14px; }
-  html[data-layout="modern"] .bio-subgrid,
-  html[data-layout="modern"] .cards-two-col { grid-template-columns: 1fr; gap: 22px; }
-  html[data-layout="modern"] .content-section { padding: 48px 0; }
-  html[data-layout="modern"] .section-grid { gap: 25px; }
-  html[data-layout="modern"] .section-heading { font-size: 32px; }
-  html[data-layout="modern"] .profile-card { grid-template-columns: 105px 1fr; column-gap: 16px; }
-  html[data-layout="modern"] .avatar-wrap { width: 105px; height: 130px; }
-  html[data-layout="modern"] .profile-name { font-size: 27px; }
-  html[data-layout="modern"] .profile-affiliations { font-size: 11px; }
-  html[data-layout="modern"] .erdos-pill { font-size: 10px; }
-  html[data-layout="modern"] .footer-inner { flex-direction: column; }
-}
-@media (max-width: 420px) {
-  html[data-layout="modern"] .theme-mode-btn,
-  html[data-layout="modern"] .style-toggle-btn { padding: 8px; font-size: 10px; }
-  html[data-layout="modern"] .icon-btn { width: 34px; height: 34px; }
-  html[data-layout="modern"] .profile-card { grid-template-columns: 1fr; }
-  html[data-layout="modern"] .avatar-wrap { grid-row: auto; width: 112px; height: 135px; margin-bottom: 17px; }
-  html[data-layout="modern"] .erdos-pill { grid-column: auto; }
-  html[data-layout="modern"] .about-heading { font-size: 42px; }
-}
-@media print {
-  .navbar, .search-modal, .simple-topbar { display: none !important; }
-  html[data-layout="modern"] body { padding-top: 0; background: #fff; color: #111; }
-  html[data-layout="modern"] .content-section.alt-bg { background: #fff; }
-}
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: .21em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent-strong); }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { background: var(--wash); color: var(--ink); }
+    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: fixed; left: 12px; top: -70px; z-index: 10; padding: 8px 16px; background: var(--surface); }
+    .skip:focus { top: 10px; }
+    .topbar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 74px; display: flex; align-items: center; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); margin-right: auto; flex-shrink: 0; }
+    .brand-mark { width: 37px; height: 37px; color: var(--accent); display: block; }
+    .brand-name { font: 600 15px/1.25 var(--sans); letter-spacing: -.025em; }
+    .brand-caption { display: block; font: 10px/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a { position: relative; color: var(--muted); font-size: 14px; text-decoration: none; padding: 7px 0; }
+    .nav a::after { content: ''; position: absolute; bottom: 1px; left: 0; right: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
+    .nav a:hover, .nav a[aria-current] { color: var(--accent); }
+    .nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
+    .tools { display: flex; align-items: center; gap: 7px; padding-left: 18px; border-left: 1px solid var(--line); }
+    .icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--muted); transition: background .18s, color .18s, border-color .18s; }
+    .icon-btn:hover { background: var(--wash); border-color: var(--line); color: var(--accent); }
+    .icon { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.65; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .menu-btn { display: none; }
+    .hero { position: relative; padding: 66px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, .85fr); align-items: center; gap: clamp(30px, 5vw, 76px); }
+    @keyframes arrive { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-grid { animation: arrive .35s ease-out both; }
+    .eyebrow, .section-index, .micro { font: 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--accent); }
+    .eyebrow { display: flex; align-items: center; gap: 11px; }
+    .eyebrow::before { content: ''; width: 25px; height: 1px; background: var(--accent); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.048em; }
+    h1 { font-size: clamp(50px, 6.5vw, 91px); line-height: 1.04; margin: 15px 0 10px; }
+    .name-dot { color: var(--gold); }
+    .role { font-size: clamp(17px, 1.8vw, 22px); color: var(--accent); font-weight: 500; letter-spacing: -.025em; }
+    .bio { max-width: 660px; margin-top: 20px; font-size: 16px; line-height: 1.75; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 41px; padding: 8px 16px; border-radius: 7px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--paper); }
+    :root[data-theme="dark"] .button.primary { color: #17231f; }
+    .button .icon { width: 16px; height: 16px; }
+    .portrait-figure { margin: 0; min-width: 0; }
+    .portrait-field { position: relative; display: grid; place-items: center; aspect-ratio: 1.13; background: var(--wash); border: 1px solid var(--line); border-radius: 13px; isolation: isolate; overflow: hidden; }
+    .portrait-field::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(var(--grid) .7px, transparent .8px); background-size: 15px 15px; opacity: .55; z-index: -1; }
+    .orbit-art { position: absolute; width: 100%; height: 100%; inset: 0; color: var(--accent); opacity: .46; pointer-events: none; }
+    .portrait-frame { position: relative; width: 44%; aspect-ratio:  .88; border: 1px solid var(--accent); padding: 5px; border-radius: 48% 48% 10px 10px; background: var(--surface); box-shadow: 0 5px 15px #1d392426; transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease; }
+    .portrait-frame::after { content: ''; position: absolute; inset: -5px; border: 1px solid var(--grid); border-radius: inherit; pointer-events: none; transition: transform .28s ease; }
+    .portrait-field:hover .portrait-frame { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 10px 22px #1d392435; }
+    .portrait-field:hover .portrait-frame::after { transform: rotate(2deg); }
+    .portrait-inner { position: relative; height: 100%; width: 100%; overflow: hidden; border-radius: inherit; background: var(--accent-strong); }
+    .portrait-inner img { display: none; width: 100%; height: 100%; object-fit: cover; }
+    .portrait-inner img.loaded { display: block; }
+    .portrait-inner:has(img.loaded) .monogram { display: none; }
+    .monogram { position: absolute; inset: 0; display: grid; place-items: center; color: #f4f1e1; background: repeating-radial-gradient(ellipse at 50% 70%, transparent 0 10px, #ffffff15 11px 12px, transparent 13px 19px), #27594b; font: 400 clamp(30px, 4.5vw, 65px)/1 var(--serif); letter-spacing: -.09em; padding-right: .08em; }
+    .figure-caption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 9px; font: 10px/1.4 var(--mono); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .figure-caption span:last-child { color: var(--accent); }
+    .theorem { display: grid; grid-template-columns: 44px 1fr; gap: 15px; margin-top: 34px; padding: 19px 22px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--surface); }
+    .theorem-symbol { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: italic 25px/1 var(--serif); }
+    .theorem h2 { font: 600 14px/1.5 var(--sans); letter-spacing: 0; margin: 2px 0 3px; }
+    .theorem p { font: 15px/1.65 var(--serif); color: var(--muted); }
+    .section { padding: 44px 0 48px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: baseline; gap: 15px; margin-bottom: 23px; }
+    .section-index { flex-shrink: 0; color: var(--gold); }
+    .section h2 { font-size: clamp(32px, 3.8vw, 51px); line-height: 1.12; }
+    .section-intro { color: var(--muted); margin: -12px 0 23px; font-size: 15px; }
+    .research-grid, .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { min-width: 0; padding: 21px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .card:hover { border-color: var(--grid); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; min-height: 57px; }
+    .card-no { color: var(--gold); font: 11px/1.4 var(--mono); letter-spacing: .08em; }
+    .mini-art { width: 68px; height: 48px; color: var(--accent); opacity: .8; }
+    .card h3, .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.035em; }
+    .card p, .entry p { color: var(--muted); font-size: 14px; line-height: 1.65; margin-top: 8px; }
+    .subsection { margin-top: 29px; }
+    .subheading { color: var(--accent); font: 600 14px/1.4 var(--sans); margin-bottom: 11px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+    .chips li, .tag { padding: 4px 10px; border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--muted); background: var(--surface); }
+    .entry { border-left: 2px solid var(--grid); padding: 3px 0 3px 17px; margin: 12px 0; }
+    .entry-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; }
+    .meta { color: var(--muted); font: 12px/1.55 var(--mono); margin-top: 4px; }
+    .reading-line { color: var(--muted); font-size: 15px; }
+    .note-card { display: flex; flex-direction: column; }
+    .note-card .links { margin-top: auto; padding-top: 15px; }
+    .note-card h3 { margin-top: 6px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .resource { color: var(--accent); display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; font-weight: 600; text-decoration: none; }
+    .resource:hover { background: var(--wash); border-color: var(--grid); }
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font: 12px/1.6 var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    dialog { width: min(580px, calc(100% - 28px)); max-height: min(78vh, 760px); border: 1px solid var(--line); padding: 0; border-radius: 13px; color: var(--ink); background: var(--surface); box-shadow: 0 18px 65px #0003; }
+    dialog::backdrop { background: #18241c70; }
+    .dialog-head { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { font-size: 25px; margin-right: auto; }
+    .dialog-head input { flex: 1; min-width: 0; background: transparent; color: var(--ink); border: 0; padding: 6px; }
+    .dialog-body { padding: 15px 20px 22px; overflow: auto; }
+    .result { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 10px 4px; }
+    .result:hover { color: var(--accent); background: var(--wash); }
+    .result small { display: block; color: var(--muted); font: 11px/1.5 var(--mono); }
+    .dialog-body ol { padding-left: 23px; }
+    .dialog-body li { margin-bottom: 5px; font-size: 14px; }
+    .dialog-body h3 { font-size: 17px; margin-top: 15px; }
+    @media (max-width: 850px) {
+      .topbar-inner { gap: 14px; } .nav { gap: 13px; } .tools { padding-left: 10px; }
+      .research-grid, .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { gap: 25px; grid-template-columns: minmax(0, 1.3fr) minmax(235px, .8fr); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 36px); } .topbar-inner { min-height: 62px; }
+      .menu-btn { display: grid; } .tools { border: 0; padding: 0; gap: 3px; }
+      .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); padding: 10px 18px 15px; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 8px 20px; }
+      .nav.open { display: flex; }
+      .hero { padding: 34px 0 26px; } .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      h1 { font-size: clamp(49px, 11vw, 72px); } .bio { margin-top: 14px; }
+      .portrait-figure { max-width: 360px; width: 100%; } .portrait-field { aspect-ratio: 1.55; }
+      .portrait-frame { width: 30%; } .theorem { margin-top: 23px; padding: 14px; grid-template-columns: 34px 1fr; gap: 10px; }
+      .theorem-symbol { width: 32px; height: 32px; font-size: 21px; }
+      .section { padding: 31px 0 35px; } .section-heading { gap: 10px; margin-bottom: 17px; }
+      .details-grid { grid-template-columns: 1fr; gap: 15px; }
+    }
+    @media (max-width: 460px) {
+      .research-grid, .notes-grid { grid-template-columns: 1fr; }
+      .brand-caption { font-size: 9px; } .brand-mark { width: 31px; height: 31px; }
+      .icon-btn { width: 32px; height: 32px; } .card { padding: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .card:hover, .button:hover, .portrait-field:hover .portrait-frame, .portrait-field:hover .portrait-frame::after { transform: none; }
+    }
+    @media print {
+      .topbar, .hero-actions, dialog, .tools { display: none; }
+      body { background: white; color: black; } .card, .entry { break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- Active layout renders here from SITE_DATA -->
-<div id="app"></div>
-
-<script>
-/* ==========================================================================
-   SINGLE SOURCE OF TRUTH — EDIT YOUR DATA HERE ONLY
-   Tip: Wrap strings containing LaTeX backslashes in String.raw`...` so
-   \mathcal, \mathfrak, \sigma, \infty work without double-escaping.
-   ========================================================================== */
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app"></div>
+  <noscript>This academic homepage requires JavaScript to display the portfolio.</noscript>
+  <script>
 const SITE_DATA = {
   name: "Rahul Sharma",
   initials: "RS",
@@ -721,851 +433,260 @@ const SITE_DATA = {
     }
   ]
 };
-
-/* ==========================================================================
-   RENDERING & INTERACTION ENGINE
-   ========================================================================== */
-(function () {
-  const app = document.getElementById("app");
-  const root = document.documentElement;
-  let cleanupFns = [];
-
-  function mailtoHref(emailObj) {
-    return "mailto:" + emailObj.address + (emailObj.subject ? "?subject=" + encodeURIComponent(emailObj.subject) : "");
+// The supplied portfolio data is rendered locally. No framework is required.
+const app = document.getElementById('app');
+const root = document.documentElement;
+const d = SITE_DATA;
+const escapeHtml = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+const mailto = e => 'mailto:' + e.address + (e.subject ? '?subject=' + encodeURIComponent(e.subject) : '');
+const icons = {
+  search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+  moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',
+  menu: '<path d="M3 7h18M3 12h18M3 17h18"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  file: '<path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h5"/>'
+};
+function icon(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>';
+}
+function brandMark() {
+  return '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" fill="none"><rect x="1" y="1" width="38" height="38" rx="10" stroke="currentColor"/><circle cx="20" cy="20" r="14" stroke="currentColor" opacity=".35"/><path d="M10 30h20M20 7v26" stroke="currentColor" opacity=".3"/><text x="19.5" y="27" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="24" font-style="italic">R</text></svg>';
+}
+function orbitArt() {
+  const rings = [43, 69, 96, 124, 153].map(r => '<circle cx="200" cy="177" r="' + r + '"/>').join('');
+  const rays = Array.from({length: 24}, (_, i) => {
+    const t = i * Math.PI / 12;
+    return '<line x1="200" y1="177" x2="' + (200 + 171 * Math.cos(t)).toFixed(2) + '" y2="' + (177 + 171 * Math.sin(t)).toFixed(2) + '"/>';
+  }).join('');
+  const points = Array.from({length: 100}, (_, i) => {
+    const t = i / 99 * Math.PI * 3.4;
+    const r = 145 * Math.pow((1 + Math.sqrt(5)) / 2, (t - Math.PI * 3.4) / (Math.PI / 2));
+    return (200 + r * Math.cos(t + .35)).toFixed(1) + ',' + (177 + r * Math.sin(t + .35)).toFixed(1);
+  }).join(' ');
+  return '<svg class="orbit-art" viewBox="0 0 400 354" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<g fill="none" stroke="currentColor" stroke-width=".7" opacity=".55">' + rings + rays +
+    '<ellipse cx="200" cy="177" rx="174" ry="77" transform="rotate(-27 200 177)" stroke-width="1.2"/>' +
+    '<polyline points="' + points + '" stroke-width="1.5"/></g>' +
+    '<g fill="currentColor"><circle cx="67" cy="219" r="2.8"/><circle cx="322" cy="104" r="3"/><circle cx="113" cy="69" r="2"/></g>' +
+    '<g fill="currentColor" font-family="Georgia,serif" font-size="12" font-style="italic"><text x="23" y="39">φ</text><text x="362" y="319">π</text></g>' +
+    '<g stroke="currentColor" stroke-width="1"><path d="M18 18h10m-5-5v10M372 335h10m-5-5v10"/></g></svg>';
+}
+function miniArt(kind) {
+  let art = '';
+  if (kind === 0) {
+    art = '<path d="M4 39H66M8 43V5"/><path d="M9 34 17 28 25 29 34 20 42 21 51 13 62 9" stroke-dasharray="2 2"/>' +
+      [[10,34],[17,28],[25,29],[34,20],[42,21],[51,13],[62,9]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.8" fill="currentColor"/>').join('');
+  } else if (kind === 1) {
+    art = '<g opacity=".75">' + [0,1,2,3].map(i => '<path d="M' + (7+i*10) + ' 39l20-31M' + (7+i*10) + ' 8l20 31"/>').join('') +
+      [0,1,2,3].map(i => '<path d="M' + (7+i*5) + ' ' + (39-i*8) + 'h35"/>').join('') + '</g>';
+  } else {
+    art = '<circle cx="35" cy="24" r="18" opacity=".5"/>' + Array.from({length: 6}, (_, i) => {
+      const a = i * Math.PI / 3;
+      return '<path d="M35 24L' + (35+18*Math.cos(a)).toFixed(1) + ' ' + (24+18*Math.sin(a)).toFixed(1) + '"/>';
+    }).join('') + '<circle cx="35" cy="24" r="2" fill="currentColor"/>';
   }
+  return '<svg class="mini-art" viewBox="0 0 70 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">' + art + '</svg>';
+}
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+// Native MathML keeps the supplied inline formulas readable without a CDN.
+const mathMap = new Map();
+function mathKey(s) { return s.replaceAll('~', String.fromCharCode(92)); }
+function addMath(key, value) { mathMap.set(mathKey(key), value); }
+addMath('~infty', '<mo>∞</mo>');
+for (const letter of ['A', 'T', 'L']) addMath(letter, '<mi>' + letter + '</mi>');
+addMath('(X,~mathcal{B},~mu,T)', '<mo>(</mo><mi>X</mi><mo>,</mo><mi mathvariant="script">B</mi><mo>,</mo><mi>μ</mi><mo>,</mo><mi>T</mi><mo>)</mo>');
+addMath('~mu(X)<~infty', '<mi>μ</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>&lt;</mo><mo>∞</mo>');
+addMath('A~in~mathcal{B}', '<mi>A</mi><mo>∈</mo><mi mathvariant="script">B</mi>');
+addMath('x~in A', '<mi>x</mi><mo>∈</mo><mi>A</mi>');
+addMath('L(s, ~chi)', '<mi>L</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>χ</mi><mo>)</mo>');
+addMath('~mathfrak{D}_{B/A}^{-1}', '<msubsup><mi mathvariant="fraktur">D</mi><mrow><mi>B</mi><mo>/</mo><mi>A</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>');
+addMath('~mathfrak{g}', '<mi mathvariant="fraktur">g</mi>');
+addMath('~sigma', '<mi>σ</mi>');
+addMath('L^p', '<msup><mi>L</mi><mi>p</mi></msup>');
+addMath('~mathbb{T}', '<mi mathvariant="double-struck">T</mi>');
+addMath('~mathbb{R}', '<mi mathvariant="double-struck">R</mi>');
+function mathHtml(html) {
+  const dollar = String.fromCharCode(36);
+  return String(html).split(dollar).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const inner = mathMap.get(part);
+    return inner ? '<math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="' + escapeHtml(part) + '">' + inner + '</math>' : '<i>' + escapeHtml(part) + '</i>';
+  }).join('');
+}
+function heading(index, title) {
+  return '<div class="section-heading"><span class="section-index">' + index + ' /</span><h2>' + title + '</h2></div>';
+}
+function resource(l) {
+  return '<a class="resource" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + '</a>';
+}
+function entry(p, id) {
+  return '<article class="entry" id="' + id + '"><div class="entry-head"><h3>' + escapeHtml(p.title) + '</h3>' +
+    (p.tag ? '<span class="tag">' + escapeHtml(p.tag) + '</span>' : '') + '</div><div class="meta">' +
+    escapeHtml(p.venue + ' · ' + p.period) + '</div><p>' + escapeHtml(p.description) + '</p>' +
+    (p.links && p.links.length ? '<div class="links" style="margin-top:10px">' + p.links.map(resource).join('') + '</div>' : '') + '</article>';
+}
+const navItems = [['about','Home'],['research','Research'],['notes','Notes'],['talks','Talks'],['education','Education'],['contact','Contact']];
+app.innerHTML =
+  '<header class="topbar"><div class="wrap topbar-inner">' +
+    '<a class="brand" href="#about">' + brandMark() + '<span class="brand-name">' + escapeHtml(d.name) + '<span class="brand-caption">Mathematics</span></span></a>' +
+    '<nav class="nav" id="nav" aria-label="Main navigation">' + navItems.map(([id, label]) => '<a href="#' + id + '">' + label + '</a>').join('') + '</nav>' +
+    '<div class="tools"><button class="icon-btn" id="searchBtn" aria-label="Search site" title="Search (/)">' + icon('search') + '</button>' +
+    '<button class="icon-btn" id="themeBtn" aria-label="Switch color theme"></button>' +
+    '<button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">' + icon('menu') + '</button></div>' +
+  '</div></header>' +
+  '<main id="main"><section class="hero wrap" id="about"><div class="hero-grid"><div>' +
+    '<div class="eyebrow">Academic homepage</div><h1>' + escapeHtml(d.name) + '<span class="name-dot" aria-hidden="true">.</span></h1>' +
+    '<p class="role">' + escapeHtml(d.role) + ' · <a href="' + escapeHtml(d.affiliation.instituteUrl) + '" target="_blank" rel="noopener">ISI Bangalore</a></p>' +
+    '<p class="bio">' + mathHtml(d.bioHtml) + '</p>' +
+    '<div class="hero-actions"><a class="button primary" href="' + escapeHtml(d.cvUrl) + '" target="_blank" rel="noopener">' + icon('file') + ' Curriculum vitae</a>' +
+    '<a class="button" href="' + escapeHtml(mailto(d.emails[0])) + '">' + icon('mail') + ' Email</a></div>' +
+    '<p class="meta" style="margin-top:14px" title="' + escapeHtml(d.erdosNumber.tooltip) + '">Erdős number · ' + mathHtml(d.erdosNumber.symbol) + ' (' + escapeHtml(d.erdosNumber.note) + ')</p>' +
+  '</div><figure class="portrait-figure"><div class="portrait-field">' + orbitArt() +
+    '<div class="portrait-frame"><div class="portrait-inner"><span class="monogram" aria-hidden="true">' + escapeHtml(d.initials) + '</span>' +
+    '<img id="portrait" alt="' + escapeHtml(d.name) + '"></div></div></div>' +
+    '<figcaption class="figure-caption"><span>Profile · 01</span><span>ISI Bangalore</span></figcaption></figure></div>' +
+    '<aside class="theorem"><span class="theorem-symbol" aria-hidden="true">∮</span><div><h2>' + escapeHtml(d.theorem.title) + '</h2><p>' + mathHtml(d.theorem.body) + '</p></div></aside>' +
+  '</section>' +
+  '<section class="section" id="research"><div class="wrap">' + heading('01', 'Research') +
+    '<div class="research-grid">' + d.researchInterests.map((r, i) =>
+      '<article class="card" id="research-' + i + '"><div class="card-top"><span class="card-no">R / 0' + (i+1) + '</span>' + miniArt(i % 3) +
+      '</div><h3>' + escapeHtml(r.title) + '</h3><p>' + mathHtml(r.description) + '</p></article>').join('') + '</div>' +
+    '<div class="subsection" id="coursework"><h3 class="subheading">Selected advanced coursework</h3><ul class="chips">' +
+      d.coursework.map(c => '<li>' + escapeHtml(c) + '</li>').join('') + '</ul></div>' +
+    '<div class="subsection" id="projects"><h3 class="subheading">Projects</h3>' + d.projects.map((p,i) => entry(p, 'project-' + i)).join('') + '</div>' +
+    '<div class="subsection" id="reading"><h3 class="subheading">Reading</h3>' +
+      d.readingList.map(r => '<p class="reading-line">' + escapeHtml(r.author) + ', <em>' + escapeHtml(r.title) + '</em></p>').join('') +
+      '<p class="reading-line">Outside mathematics · <a href="#personal-reading" id="readingBtn">' + escapeHtml(d.personalReading.title) + '</a></p></div>' +
+  '</div></section>' +
+  '<section class="section" id="notes"><div class="wrap">' + heading('02', 'Lecture notes') +
+    '<p class="section-intro">Typeset notes and supplementary materials.</p><div class="notes-grid">' +
+    d.lectureNotes.map((n,i) => '<article class="card note-card" id="note-' + i + '"><span class="card-no">N / 0' + (i+1) +
+      '</span><h3>' + escapeHtml(n.title) + '</h3><p>' + mathHtml(n.description) + '</p><div class="links">' + n.links.map(resource).join('') + '</div></article>').join('') +
+  '</div></div></section>' +
+  '<section class="section" id="talks"><div class="wrap">' + heading('03', 'Talks &amp; presentations') +
+    d.talks.map((t,i) => entry(t, 'talk-' + i)).join('') + '</div></section>' +
+  '<section class="section" id="education"><div class="wrap">' + heading('04', 'Education') +
+    '<div class="details-grid">' + d.education.map(e => '<article class="entry"><h3>' + escapeHtml(e.degree) + '</h3><div class="meta">' +
+      escapeHtml(e.period) + '</div><p>' + escapeHtml(e.institution) + '</p></article>').join('') + '</div></div></section>' +
+  '<section class="section" id="contact"><div class="wrap">' + heading('05', 'Contact') +
+    '<p class="reading-line"><a href="' + escapeHtml(d.affiliation.unitUrl) + '" target="_blank" rel="noopener">' + escapeHtml(d.affiliation.unitName) + '</a> · ' + escapeHtml(d.affiliation.instituteCentre) + '</p>' +
+    '<div class="contact-links">' + d.emails.map(e => '<a href="' + escapeHtml(mailto(e)) + '">' + escapeHtml(e.address) + '</a>').join('') + '</div>' +
+  '</div></section></main>' +
+  '<footer><div class="wrap footer-inner"><span>' + escapeHtml(d.name) + ' · Mathematics</span><span>Updated ' + escapeHtml(d.lastUpdated) + '</span></div></footer>' +
+  '<dialog id="searchDialog" aria-label="Search homepage"><div class="dialog-head">' + icon('search') +
+    '<input id="searchInput" type="search" placeholder="Search the homepage…" aria-label="Search the homepage" autocomplete="off">' +
+    '<button class="icon-btn" data-close="searchDialog" aria-label="Close search">' + icon('close') + '</button></div>' +
+    '<div class="dialog-body" id="searchResults" aria-live="polite"></div></dialog>' +
+  '<dialog id="readingDialog" aria-labelledby="readingTitle"><div class="dialog-head"><h2 id="readingTitle">' +
+    escapeHtml(d.personalReading.title) + '</h2><button class="icon-btn" data-close="readingDialog" aria-label="Close reading list">' + icon('close') + '</button></div>' +
+    '<div class="dialog-body"><p class="reading-line">' + escapeHtml(d.personalReading.subtitle) + '</p>' +
+    d.personalReading.sections.map((s, si) => '<h3>' + escapeHtml(s.heading) + (s.books.length ? ' (' + s.books.length + ')' : '') + '</h3>' +
+      (s.books.length ? '<ol>' + s.books.map((b, bi) => '<li id="book-' + si + '-' + bi + '"><em>' + escapeHtml(b.title) + '</em> — ' + escapeHtml(b.author) + '</li>').join('') + '</ol>' : '<p class="meta">No books listed.</p>')).join('') +
+  '</div></dialog>';
+
+const portrait = document.getElementById('portrait');
+portrait.addEventListener('load', () => portrait.classList.add('loaded'));
+portrait.addEventListener('error', () => portrait.classList.remove('loaded'));
+portrait.src = d.profilePhoto;
+const themeBtn = document.getElementById('themeBtn');
+function updateThemeButton() {
+  const dark = root.dataset.theme === 'dark';
+  themeBtn.innerHTML = icon(dark ? 'sun' : 'moon');
+  themeBtn.title = dark ? 'Use light theme' : 'Use dark theme';
+  themeBtn.setAttribute('aria-label', themeBtn.title);
+}
+updateThemeButton();
+themeBtn.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('academic-theme', root.dataset.theme); } catch (_) {}
+  updateThemeButton();
+});
+const nav = document.getElementById('nav');
+const menuBtn = document.getElementById('menuBtn');
+function closeMenu() {
+  nav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('click', e => { if (!e.target.closest('.topbar')) closeMenu(); });
+let scheduled = false;
+function updateNav() {
+  scheduled = false;
+  const sections = ['about','research','notes','talks','education','contact'];
+  let current = 'about';
+  for (const id of sections) {
+    if (document.getElementById(id).getBoundingClientRect().top <= 110) current = id;
   }
-
-  /* ---------- PERSONAL READING NEW-TAB PAGE ---------- */
-  function buildReadingPopupHtml(d) {
-    const layout = root.getAttribute("data-layout") || "simple";
-    const theme = root.getAttribute("data-theme") || "light";
-    const pr = d.personalReading;
-    const faviconUrl = new URL("assets/images/books.png", window.location.href).href;
-
-    const themeVars = {
-      light: "bg:#ffffff; text:#111111; muted:#666666; border:#dcdcdc; accent:#111111;",
-      warm: "bg:#f1e6d5; text:#2d2119; muted:#7a6756; border:#d6c5ad; accent:#9b422d;",
-      dark: "bg:#111a18; text:#edf0e8; muted:#91a096; border:#2b3b34; accent:#e28a68;",
-      scholar: "bg:#14251f; text:#f2eddf; muted:#a6b2a4; border:#334b3e; accent:#d8b46b;"
-    };
-
-    const colors = {};
-    (themeVars[theme] || themeVars.light).split(";").forEach(function (pair) {
-      const parts = pair.split(":");
-      if (parts.length === 2) colors[parts[0].trim()] = parts[1].trim();
-    });
-
-    const isSimple = layout === "simple";
-    const sectionsHtml = pr.sections.map(function (sec) {
-      const countLabel = sec.books.length ? ` <span class="count">(${sec.books.length})</span>` : "";
-      const listHtml = sec.books.length
-        ? `<ol>${sec.books.map(function (b) {
-            return `<li>${escapeHtml(b.title)} — <strong>${escapeHtml(b.author)}</strong></li>`;
-          }).join("")}</ol>`
-        : `<p class="empty">—</p>`;
-
-      return `
-        <section>
-          <h2>${escapeHtml(sec.heading)}${countLabel}</h2>
-          ${listHtml}
-        </section>
-      `;
-    }).join("");
-
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${escapeHtml(pr.title)} — ${escapeHtml(d.name)}</title>
-<link rel="icon" type="image/png" href="${faviconUrl}" />
-<style>
-  body {
-    margin: ${isSimple ? "20px 22px 48px" : "0 auto"};
-    max-width: ${isSimple ? "860px" : "780px"};
-    padding: ${isSimple ? "0" : "48px 28px 64px"};
-    background: ${isSimple ? "#ffffff" : colors.bg};
-    color: ${isSimple ? "#000000" : colors.text};
-    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Inter, Arial, sans-serif"};
-    font-size: ${isSimple ? "14.5px" : "15px"};
-    line-height: ${isSimple ? "1.5" : "1.75"};
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
+  for (const a of nav.querySelectorAll('a')) {
+    if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
   }
-  header {
-    border-bottom: 1px solid ${isSimple ? "#cccccc" : colors.border};
-    padding-bottom: 14px;
-    margin-bottom: 24px;
+}
+window.addEventListener('scroll', () => {
+  if (!scheduled) { scheduled = true; requestAnimationFrame(updateNav); }
+}, {passive: true});
+window.addEventListener('resize', updateNav);
+updateNav();
+
+const searchDialog = document.getElementById('searchDialog');
+const readingDialog = document.getElementById('readingDialog');
+const searchInput = document.getElementById('searchInput');
+const results = document.getElementById('searchResults');
+const index = [
+  ...navItems.map(([id, label]) => ({id, title: label, type: 'Section'})),
+  {id:'about', title:'About me', type:'Profile', text:d.bioHtml.replace(/<[^>]+>/g, ' ') + ' ' + d.theorem.title},
+  {id:'contact', title:'Email contact', type:'Contact', text:d.emails.map(e => e.address).join(' ')},
+  {id:'readingDialog', title:d.personalReading.title, type:'Reading', text:'books fiction non-fiction philosophy'},
+  ...d.personalReading.sections.flatMap((s, si) => s.books.map((b, bi) => ({id:'book-'+si+'-'+bi, title:b.title, type:'Personal reading', text:b.author, reading:true}))),
+  {id:'coursework', title:'Selected advanced coursework', type:'Research', text:d.coursework.join(' ')},
+  {id:'reading', title:'Reading', type:'Research', text:d.readingList.map(r => r.title + ' ' + r.author).join(' ') + ' personal reading'},
+  ...d.researchInterests.map((r,i) => ({id:'research-'+i, title:r.title, type:'Research', text:r.description})),
+  ...d.projects.map((p,i) => ({id:'project-'+i, title:p.title, type:'Project', text:p.description})),
+  ...d.lectureNotes.map((n,i) => ({id:'note-'+i, title:n.title, type:'Lecture notes', text:n.description})),
+  ...d.talks.map((t,i) => ({id:'talk-'+i, title:t.title, type:'Talk', text:t.description}))
+];
+function renderResults() {
+  const query = searchInput.value.trim().toLowerCase();
+  if (!query) { results.innerHTML = '<p class="meta">Type to find sections, research or lecture notes.</p>'; return; }
+  const hits = index.filter(x => (x.title + ' ' + x.type + ' ' + (x.text || '')).toLowerCase().includes(query));
+  results.innerHTML = hits.length ? hits.map(x => '<button class="result" data-target="' + x.id + '">' +
+    escapeHtml(x.title) + '<small>' + escapeHtml(x.type) + '</small></button>').join('') : '<p class="meta">No matches found.</p>';
+}
+function openSearch() { searchInput.value = ''; renderResults(); searchDialog.showModal(); searchInput.focus(); }
+document.getElementById('searchBtn').addEventListener('click', openSearch);
+searchInput.addEventListener('input', renderResults);
+results.addEventListener('click', e => {
+  const button = e.target.closest('[data-target]');
+  if (!button) return;
+  searchDialog.close();
+  if (button.dataset.target === 'readingDialog' || button.dataset.target.startsWith('book-')) {
+    readingDialog.showModal();
+    const book = document.getElementById(button.dataset.target);
+    if (book && book !== readingDialog) book.scrollIntoView({block:'nearest'});
+    return;
   }
-  h1 {
-    margin: 0 0 6px;
-    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Georgia, 'Times New Roman', serif"};
-    font-size: ${isSimple ? "20px" : "34px"};
-    font-weight: ${isSimple ? "bold" : "400"};
-    letter-spacing: ${isSimple ? "0" : "-0.02em"};
+  location.hash = button.dataset.target;
+});
+document.getElementById('readingBtn').addEventListener('click', e => { e.preventDefault(); readingDialog.showModal(); });
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).close()));
+for (const dialog of [searchDialog, readingDialog]) {
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMenu();
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') &&
+      !e.target.closest('input, textarea, [contenteditable="true"]')) {
+    e.preventDefault(); openSearch();
   }
-  .subtitle {
-    margin: 0;
-    color: ${isSimple ? "#444444" : colors.muted};
-    font-size: ${isSimple ? "13.5px" : "13.5px"};
-  }
-  section {
-    margin-bottom: 26px;
-  }
-  h2 {
-    margin: 0 0 10px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid ${isSimple ? "#e5e5e5" : colors.border};
-    font-family: ${isSimple ? "Arial, Helvetica, sans-serif" : "Georgia, 'Times New Roman', serif"};
-    font-size: ${isSimple ? "15.5px" : "19px"};
-    color: ${isSimple ? "#000000" : colors.accent};
-  }
-  .count {
-    font-size: 0.8em;
-    font-weight: normal;
-    color: ${isSimple ? "#555555" : colors.muted};
-  }
-  ol {
-    margin: 8px 0 0;
-    padding-left: 24px;
-  }
-  li {
-    margin-bottom: 5px;
-  }
-  .empty {
-    margin: 6px 0 0;
-    color: ${isSimple ? "#555555" : colors.muted};
-  }
-  footer {
-    margin-top: 36px;
-    padding-top: 10px;
-    border-top: 1px solid ${isSimple ? "#dddddd" : colors.border};
-    font-size: 12px;
-    color: ${isSimple ? "#555555" : colors.muted};
-  }
-</style>
-</head>
-<body>
-  <header>
-    <h1>${escapeHtml(pr.title)}</h1>
-    <p class="subtitle">${escapeHtml(pr.subtitle)}</p>
-  </header>
-  <main>
-    ${sectionsHtml}
-  </main>
-  <footer>${escapeHtml(d.name)} &bull; Last updated: ${escapeHtml(d.lastUpdated)}</footer>
-</body>
-</html>`;
-  }
+});
 
-  function openReadingPopup(e) {
-    if (e) e.preventDefault();
-    const html = buildReadingPopupHtml(SITE_DATA);
-    const tab = window.open("", "_blank");
-    if (tab) {
-      tab.document.open();
-      tab.document.write(html);
-      tab.document.close();
-    }
-  }
-
-  function bindReadingLinks() {
-    document.querySelectorAll("[data-open-reading]").forEach(function (el) {
-      el.addEventListener("click", openReadingPopup);
-    });
-  }
-
-  function styleSwitcherHtml(currentLayout) {
-    const label = currentLayout === "simple" ? "Simple" : "Modern";
-    return `
-      <div class="style-dropdown" id="styleDropdown">
-        <button
-          type="button"
-          class="style-toggle-btn"
-          id="styleToggleBtn"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="styleMenu"
-          title="Switch page style"
-        >${label}</button>
-        <div class="style-menu" id="styleMenu" role="menu" aria-label="Choose page style">
-          <button type="button" class="style-option ${currentLayout === "simple" ? "active" : ""}" role="menuitemradio" data-set-layout="simple" aria-checked="${currentLayout === "simple"}">
-            <span>Simple</span>
-            <span class="check-mark" aria-hidden="true">✓</span>
-          </button>
-          <button type="button" class="style-option ${currentLayout === "modern" ? "active" : ""}" role="menuitemradio" data-set-layout="modern" aria-checked="${currentLayout === "modern"}">
-            <span>Modern</span>
-            <span class="check-mark" aria-hidden="true">✓</span>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ---------- SIMPLE TEMPLATE ---------- */
-  function renderSimple(d) {
-    const primaryEmail = d.emails[0];
-    const allEmailsHtml = d.emails
-      .map(e => `<a href="${mailtoHref(e)}">${e.address}</a>`)
-      .join(", ");
-
-    const readingHtml = d.readingList
-      .map(r => `${r.author}, <em>${r.title}</em>`)
-      .join("; ");
-
-    return `
-      <div class="simple-topbar">
-        ${styleSwitcherHtml("simple")}
-      </div>
-
-      <div class="header-block">
-        <img class="profile-photo" src="${d.profilePhoto}" alt="${d.name}" onerror="this.style.display='none';" />
-        <div class="header-info">
-          <h1>${d.name}</h1>
-          <p>
-            ${d.role}, <a href="${d.affiliation.unitUrl}" target="_blank" rel="noopener">${d.affiliation.unitName}</a><br />
-            <a href="${d.affiliation.instituteUrl}" target="_blank" rel="noopener">${d.affiliation.instituteName}</a><br />
-            ${d.affiliation.address}.
-          </p>
-          <p>
-            email: <a href="${mailtoHref(primaryEmail)}">${primaryEmail.address}</a><br />
-            <a href="${d.cvUrl}" target="_blank" rel="noopener">CV</a> &nbsp;|&nbsp; Erdős Number: ${d.erdosNumber.symbol}
-          </p>
-          <p>
-            <strong>Research Interests:</strong> ${d.researchSummary}
-          </p>
-          <p class="inline-section">
-            <strong>Currently Reading:</strong> ${readingHtml}.
-          </p>
-        </div>
-      </div>
-
-      <p>${d.bioHtml}</p>
-
-      <p class="theorem">
-        <strong>${d.theorem.title}</strong> <em>${d.theorem.body}</em>
-      </p>
-
-      <h2 id="research">Research Interests:</h2>
-      <ul>
-        ${d.researchInterests.map(item => `
-          <li><strong>${item.title}:</strong> ${item.description}</li>
-        `).join("")}
-      </ul>
-
-      <p>
-        <strong>Selected Coursework:</strong> ${d.coursework.join(", ")}.
-      </p>
-
-      <h2>Projects:</h2>
-      <ul>
-        ${d.projects.map(p => `
-          <li>
-            <strong>${p.title}</strong> (<em>${p.venue}, ${p.period}</em>).<br />
-            ${p.description}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2 id="notes">Lecture Notes:</h2>
-      <ul>
-        ${d.lectureNotes.map(note => `
-          <li>
-            <strong>${note.title}</strong> — ${note.description}<br />
-            ${note.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.simpleLabel || l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2 id="talks">Talks &amp; Presentations:</h2>
-      <ul>
-        ${d.talks.map(t => `
-          <li>
-            <strong>${t.title}</strong> (<em>${t.venue}, ${t.period}</em>).<br />
-            ${t.description}
-            ${(t.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener">[${l.label}]</a>`).join(" ")}
-          </li>
-        `).join("")}
-      </ul>
-
-      <h2>Education:</h2>
-      <ul>
-        ${d.education.map(ed => `
-          <li><strong>${ed.degree}</strong>, ${ed.institution} (${ed.period}).</li>
-        `).join("")}
-      </ul>
-
-      <p class="inline-section">
-        <strong>${d.personalReading.title}:</strong> Outside mathematics, I maintain a list of books I read — <a href="#personal-reading" data-open-reading>reading list</a>.
-      </p>
-
-      <h2 id="contact">Contact:</h2>
-      <p>
-        <strong>Email:</strong> ${allEmailsHtml}<br />
-        <strong>Address:</strong> ${d.affiliation.unitName}, ${d.affiliation.instituteCentre}, ${d.affiliation.address}.
-      </p>
-
-      <footer>
-        &bull; Last updated: ${d.lastUpdated}
-      </footer>
-    `;
-  }
-
-  /* ---------- MODERN TEMPLATE ---------- */
-  function renderModern(d) {
-    const primaryEmail = d.emails[0];
-    const currentTheme = root.getAttribute("data-theme") || "light";
-    const themeLabels = { light: "Light", warm: "Warm", dark: "Dark", scholar: "Scholar" };
-
-    return `
-      <header class="navbar">
-        <div class="container navbar-inner">
-          <a href="#about" class="mobile-brand">${d.name}</a>
-
-          <nav aria-label="Main Navigation">
-            <ul class="nav-links" id="navLinks">
-              <li><a href="#about" class="active">Home</a></li>
-              <li><a href="#research">Research</a></li>
-              <li><a href="#notes">Notes</a></li>
-              <li><a href="#talks">Talks</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </nav>
-
-          <div class="nav-actions">
-            <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="Search site" title="Search (/)">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </button>
-
-            ${styleSwitcherHtml("modern")}
-
-            <div class="theme-dropdown" id="themeDropdown">
-              <button
-                type="button"
-                class="theme-mode-btn"
-                id="themeModeBtn"
-                aria-haspopup="true"
-                aria-expanded="false"
-                aria-controls="themeMenu"
-              >${themeLabels[currentTheme] || "Light"}</button>
-              <div class="theme-menu" id="themeMenu" role="menu" aria-label="Select Color Mode">
-                ${["light", "warm", "dark", "scholar"].map(id => `
-                  <button type="button" class="theme-option ${currentTheme === id ? "active" : ""}" role="menuitemradio" data-set-theme="${id}" aria-checked="${currentTheme === id}">
-                    <span>${themeLabels[id]}</span>
-                    <span class="check-mark" aria-hidden="true">✓</span>
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-
-            <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
-              <svg viewBox="0 0 24 24">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <section id="about" class="hero-section">
-          <div class="container">
-            <div class="hero-grid">
-              <div class="profile-card">
-                <div class="avatar-wrap" aria-label="${d.name}">
-                  <img src="${d.profilePhoto}" alt="${d.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <span class="avatar-fallback" style="display: none;">${d.initials}</span>
-                </div>
-
-                <h1 class="profile-name">${d.name}</h1>
-                <p class="profile-role">${d.role}</p>
-
-                <div class="profile-affiliations">
-                  <span><a href="${d.affiliation.unitUrl}" target="_blank" rel="noopener">${d.affiliation.unitName}</a></span>
-                  <span>${d.affiliation.instituteName}</span>
-                </div>
-
-                <div class="profile-socials" aria-label="Quick Links">
-                  <a class="social-link" href="${mailtoHref(primaryEmail)}" title="Email" aria-label="Email">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                  </a>
-                  <a class="social-link" href="${d.cvUrl}" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)" aria-label="Curriculum Vitae">
-                    <svg viewBox="0 0 28 28" aria-hidden="true">
-                      <rect x="2" y="4" width="24" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"></rect>
-                      <text x="14" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="currentColor">CV</text>
-                    </svg>
-                  </a>
-                </div>
-
-                <div class="erdos-pill" title="${d.erdosNumber.tooltip}">
-                  <span>Erdős Number:</span>
-                  <strong>${d.erdosNumber.symbol} (${d.erdosNumber.note})</strong>
-                </div>
-              </div>
-
-              <div>
-                <h2 class="about-heading">About me</h2>
-                <p class="bio-paragraph">${d.bioHtml}</p>
-
-                <div class="theorem-box">
-                  <span class="thm-title">${d.theorem.title}</span>
-                  <span class="thm-body">${d.theorem.body}</span>
-                </div>
-
-                <div class="bio-subgrid">
-                  <div>
-                    <h3 class="subgrid-title">Interests</h3>
-                    <ul class="interests-list">
-                      ${d.researchInterests.map(item => `<li>${item.shortTitle || item.title}</li>`).join("")}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 class="subgrid-title">Education</h3>
-                    <ul class="education-list">
-                      ${d.education.map(ed => `
-                        <li class="edu-entry">
-                          <svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.98 12.9 5 16.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.02-3.6L12 16.73z"/>
-                          </svg>
-                          <div>
-                            <div class="edu-degree">${ed.degree}, ${ed.period}</div>
-                            <div class="edu-inst">${ed.institution}</div>
-                          </div>
-                        </li>
-                      `).join("")}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="research" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Research Interests</h2>
-                <div class="section-subtitle">Core areas &amp; selected coursework</div>
-              </div>
-
-              <div>
-                <div class="cards-two-col" style="margin-bottom: 1.75rem;">
-                  ${d.researchInterests.map(item => `
-                    <div class="clean-card">
-                      <div>
-                        <h3 class="card-title">${item.title}</h3>
-                        <p class="card-text">${item.description}</p>
-                      </div>
-                    </div>
-                  `).join("")}
-                </div>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin-bottom: 0.8rem;">Selected Advanced Coursework</h3>
-                <ul class="course-pills">
-                  ${d.coursework.map(c => `<li>${c}</li>`).join("")}
-                </ul>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin: 2rem 0 0.8rem;">Projects</h3>
-                <div class="item-stack">
-                  ${d.projects.map(p => `
-                    <article class="item-card">
-                      <div class="item-top">
-                        <h3 class="item-title">${p.title}</h3>
-                        ${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}
-                      </div>
-                      <div class="item-meta">${p.venue} (${p.period})</div>
-                      <p class="item-desc">${p.description}</p>
-                    </article>
-                  `).join("")}
-                </div>
-
-                <h3 class="subgrid-title" style="font-size: 1rem; margin: 2rem 0 0.8rem;">Reading List</h3>
-                <ul class="reading-list">
-                  ${d.readingList.map(r => `
-                    <li><strong>${r.author}</strong>, <em>${r.title}</em>.</li>
-                  `).join("")}
-                </ul>
-                <p class="personal-reading-line">
-                  Outside mathematics: <a href="#personal-reading" data-open-reading>${d.personalReading.title}</a>
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="notes" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Lecture Notes</h2>
-                <div class="section-subtitle">Typeset notes &amp; quick-reference sheets</div>
-              </div>
-
-              <div class="cards-two-col">
-                ${d.lectureNotes.map(note => `
-                  <div class="clean-card">
-                    <div>
-                      <h3 class="card-title">${note.title}</h3>
-                      <p class="card-text">${note.description}</p>
-                    </div>
-                    <div class="btn-row" style="margin-top: 0.25rem;">
-                      ${note.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="talks" class="content-section alt-bg">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Talks &amp; Presentations</h2>
-              </div>
-
-              <div class="item-stack">
-                ${d.talks.map(t => `
-                  <article class="item-card">
-                    <div class="item-top">
-                      <h3 class="item-title">${t.title}</h3>
-                      ${t.tag ? `<span class="tag-pill">${t.tag}</span>` : ""}
-                    </div>
-                    <div class="item-meta">${t.venue} (${t.period})</div>
-                    <p class="item-desc">${t.description}</p>
-                    ${t.links && t.links.length ? `
-                      <div class="btn-row">
-                        ${t.links.map(l => `<a class="outline-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
-                      </div>
-                    ` : ""}
-                  </article>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" class="content-section">
-          <div class="container">
-            <div class="section-grid">
-              <div>
-                <h2 class="section-heading">Contact</h2>
-              </div>
-
-              <ul class="contact-list">
-                <li class="contact-row">
-                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  <div>
-                    ${d.emails.map(e => `<a href="${mailtoHref(e)}">${e.address}</a>`).join("<br />")}
-                  </div>
-                </li>
-
-                <li class="contact-row">
-                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                  <div>
-                    ${d.affiliation.unitName}<br />
-                    ${d.affiliation.instituteCentre}<br />
-                    ${d.affiliation.address}
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <div>${d.affiliation.unitName}, ${d.affiliation.instituteName}, ${d.affiliation.address}</div>
-          <div>Last updated: ${d.lastUpdated} &bull; ${d.name}</div>
-        </div>
-      </footer>
-
-      <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search homepage">
-        <div class="search-dialog">
-          <div class="search-input-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="searchInput" placeholder="Search sections, notes, projects, coursework..." autocomplete="off" />
-            <button type="button" class="icon-btn" id="searchCloseBtn" aria-label="Close search">
-              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
-          <div class="search-results" id="searchResults"></div>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ---------- BIND SHARED STYLE SWITCHER ---------- */
-  function bindStyleSwitcher() {
-    const dropdown = document.getElementById("styleDropdown");
-    const btn = document.getElementById("styleToggleBtn");
-    const menu = document.getElementById("styleMenu");
-    if (!dropdown || !btn || !menu) return;
-
-    function setOpen(isOpen) {
-      menu.classList.toggle("open", isOpen);
-      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    }
-
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setOpen(!menu.classList.contains("open"));
-    });
-
-    menu.querySelectorAll("[data-set-layout]").forEach(function (opt) {
-      opt.addEventListener("click", function () {
-        const nextLayout = opt.getAttribute("data-set-layout");
-        setOpen(false);
-        setLayout(nextLayout);
-      });
-    });
-
-    function onDocClick(e) {
-      if (!dropdown.contains(e.target)) setOpen(false);
-    }
-    function onKeyDown(e) {
-      if (e.key === "Escape" && menu.classList.contains("open")) {
-        setOpen(false);
-        btn.focus();
-      }
-    }
-
-    document.addEventListener("click", onDocClick);
-    document.addEventListener("keydown", onKeyDown);
-    cleanupFns.push(function () {
-      document.removeEventListener("click", onDocClick);
-      document.removeEventListener("keydown", onKeyDown);
-    });
-  }
-
-  /* ---------- BIND MODERN-ONLY INTERACTIONS ---------- */
-  function bindModernInteractions() {
-    // 1. 4-Mode Color Dropdown
-    const themeDropdown = document.getElementById("themeDropdown");
-    const modeBtn = document.getElementById("themeModeBtn");
-    const themeMenu = document.getElementById("themeMenu");
-    const themeOptions = document.querySelectorAll("[data-set-theme]");
-    const themeLabels = { light: "Light", warm: "Warm", dark: "Dark", scholar: "Scholar" };
-
-    function setThemeMenuOpen(isOpen) {
-      themeMenu.classList.toggle("open", isOpen);
-      modeBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    }
-
-    function applyTheme(themeId) {
-      if (!themeLabels[themeId]) themeId = "light";
-      root.setAttribute("data-theme", themeId);
-      modeBtn.textContent = themeLabels[themeId];
-      themeOptions.forEach(function (opt) {
-        const active = opt.getAttribute("data-set-theme") === themeId;
-        opt.classList.toggle("active", active);
-        opt.setAttribute("aria-checked", active ? "true" : "false");
-      });
-      try { localStorage.setItem("academic-theme", themeId); } catch (e) {}
-    }
-
-    modeBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setThemeMenuOpen(!themeMenu.classList.contains("open"));
-    });
-
-    themeOptions.forEach(function (opt) {
-      opt.addEventListener("click", function () {
-        applyTheme(opt.getAttribute("data-set-theme"));
-        setThemeMenuOpen(false);
-      });
-    });
-
-    function onDocClick(e) {
-      if (!themeDropdown.contains(e.target)) setThemeMenuOpen(false);
-    }
-    function onThemeEsc(e) {
-      if (e.key === "Escape" && themeMenu.classList.contains("open")) {
-        setThemeMenuOpen(false);
-        modeBtn.focus();
-      }
-    }
-    document.addEventListener("click", onDocClick);
-    document.addEventListener("keydown", onThemeEsc);
-
-    // 2. Mobile Navigation
-    const mobileBtn = document.getElementById("mobileMenuBtn");
-    const navLinksEl = document.getElementById("navLinks");
-    mobileBtn.addEventListener("click", function () {
-      const open = navLinksEl.classList.toggle("open");
-      mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    navLinksEl.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinksEl.classList.remove("open");
-        mobileBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // 3. Active Nav Link on Scroll
-    const sections = document.querySelectorAll("main section[id]");
-    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-    function onScroll() {
-      let current = "about";
-      const scrollPos = window.scrollY + 120;
-      sections.forEach(function (sec) {
-        if (scrollPos >= sec.offsetTop) current = sec.id;
-      });
-      navAnchors.forEach(function (link) {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
-      });
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // 4. Dynamic Search Modal (auto-built from SITE_DATA)
-    const modal = document.getElementById("searchModal");
-    const openBtn = document.getElementById("searchOpenBtn");
-    const closeBtn = document.getElementById("searchCloseBtn");
-    const input = document.getElementById("searchInput");
-    const resultsBox = document.getElementById("searchResults");
-
-    const personalBooksText = SITE_DATA.personalReading.sections
-      .map(s => s.books.map(b => b.title + " " + b.author).join(" "))
-      .join(" ");
-
-    const searchIndex = [
-      {
-        title: "About Me & Education",
-        href: "#about",
-        text: SITE_DATA.bioHtml.replace(/<[^>]+>/g, " ") + " " + SITE_DATA.education.map(e => e.degree + " " + e.institution).join(" ") + " " + SITE_DATA.theorem.title
-      },
-      {
-        title: "Research Interests & Coursework",
-        href: "#research",
-        text: SITE_DATA.researchInterests.map(r => r.title + " " + r.description).join(" ") + " " + SITE_DATA.coursework.join(" ")
-      },
-      {
-        title: "Projects & Reading List",
-        href: "#research",
-        text: SITE_DATA.projects.map(p => p.title + " " + p.venue + " " + p.description).join(" ") + " " + SITE_DATA.readingList.map(r => r.author + " " + r.title).join(" ")
-      },
-      {
-        title: "Personal Reading List (New Tab)",
-        href: "#personal-reading",
-        openReading: true,
-        text: "books fiction non-fiction reading list " + personalBooksText
-      },
-      {
-        title: "Lecture Notes",
-        href: "#notes",
-        text: SITE_DATA.lectureNotes.map(n => n.title + " " + n.description).join(" ")
-      },
-      {
-        title: "Talks & Presentations",
-        href: "#talks",
-        text: SITE_DATA.talks.map(t => t.title + " " + t.venue + " " + t.description).join(" ")
-      },
-      {
-        title: "Contact & Address",
-        href: "#contact",
-        text: SITE_DATA.emails.map(e => e.address).join(" ") + " " + SITE_DATA.affiliation.unitName + " " + SITE_DATA.affiliation.address
-      }
-    ];
-
-    function renderResults(query) {
-      const q = query.trim().toLowerCase();
-      const matches = q
-        ? searchIndex.filter(item => (item.title + " " + item.text).toLowerCase().includes(q))
-        : searchIndex;
-
-      if (!matches.length) {
-        resultsBox.innerHTML = '<div class="search-empty">No matching sections found.</div>';
-        return;
-      }
-
-      resultsBox.innerHTML = matches.map(item => `
-        <a class="search-result-item" href="${item.href}" ${item.openReading ? 'data-search-reading="1"' : ""}>
-          <div class="search-result-title">${item.title}</div>
-          <div class="search-result-snippet">${item.text.replace(/\s+/g, " ").trim().slice(0, 95)}...</div>
-        </a>
-      `).join("");
-
-      resultsBox.querySelectorAll("a").forEach(a => a.addEventListener("click", function (e) {
-        closeSearch();
-        if (a.hasAttribute("data-search-reading")) openReadingPopup(e);
-      }));
-    }
-
-    function openSearch() {
-      modal.classList.add("open");
-      input.value = "";
-      renderResults("");
-      setTimeout(() => input.focus(), 20);
-    }
-
-    function closeSearch() {
-      modal.classList.remove("open");
-    }
-
-    openBtn.addEventListener("click", openSearch);
-    closeBtn.addEventListener("click", closeSearch);
-    modal.addEventListener("click", function (e) { if (e.target === modal) closeSearch(); });
-    input.addEventListener("input", function () { renderResults(input.value); });
-
-    function onSearchKey(e) {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeSearch();
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && !modal.classList.contains("open")) {
-        e.preventDefault();
-        openSearch();
-      }
-    }
-    document.addEventListener("keydown", onSearchKey);
-
-    cleanupFns.push(function () {
-      document.removeEventListener("click", onDocClick);
-      document.removeEventListener("keydown", onThemeEsc);
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("keydown", onSearchKey);
-    });
-  }
-
-  /* ---------- MOUNT & SWITCH LAYOUT ---------- */
-  function setLayout(layout) {
-    if (layout !== "simple" && layout !== "modern") layout = "simple";
-
-    cleanupFns.forEach(fn => fn());
-    cleanupFns = [];
-
-    root.setAttribute("data-layout", layout);
-    try { localStorage.setItem("academic-layout", layout); } catch (e) {}
-
-    app.innerHTML = layout === "simple" ? renderSimple(SITE_DATA) : renderModern(SITE_DATA);
-    bindStyleSwitcher();
-    bindReadingLinks();
-    if (layout === "modern") bindModernInteractions();
-
-    window.scrollTo(0, 0);
-
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise([app]).catch(function () {});
-    }
-  }
-
-  // Initial render
-  setLayout(root.getAttribute("data-layout") || "simple");
-})();
-</script>
+  </script>
 </body>
 </html>
