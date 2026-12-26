@@ -186,11 +186,19 @@ html[data-layout="simple"] li {
 
 html[data-layout="simple"] .theorem {
   margin: 14px 0;
-  padding: 10px 14px;
+  padding: 10px 14px 8px;
   border: 1px solid #cccccc;
   border-left: 3px solid #222222;
   background-color: #f9f9f9;
   color: #111111;
+}
+
+html[data-layout="simple"] .theorem-footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
 }
 
 html[data-layout="simple"] footer {
@@ -225,7 +233,8 @@ html[data-layout="modern"][data-theme="light"] {
   --hover-wash:rgba(17,17,17,.028); --pill-hover:rgba(17,17,17,.055);
   --border-light:#e6e6e6; --border-strong:#c4c4c4;
   --nav-shadow:0 1px 0 rgba(0,0,0,.06); --card-shadow:none;
-  --math-watermark-opacity:0.055;
+  --math-watermark-color:#111111;
+  --math-watermark-opacity:0.05;
   --font-heading:Georgia,'Times New Roman',serif; --font-body:Inter,Arial,sans-serif;
   --font-mono:'JetBrains Mono',monospace; --nav-height:76px;
 }
@@ -250,7 +259,8 @@ html[data-layout="modern"][data-theme="warm"] {
   --accent:#9b422d; --accent-hover:#713020; --accent-soft:rgba(155,66,45,.12);
   --hover-wash:rgba(155,66,45,.045); --pill-hover:rgba(155,66,45,.09);
   --border-light:#d6c5ad; --border-strong:#bda88e; --nav-shadow:0 1px 0 rgba(45,33,25,.1); --card-shadow:none;
-  --math-watermark-opacity:0.065;
+  --math-watermark-color:#5a3724;
+  --math-watermark-opacity:0.068;
 }
 html[data-layout="modern"][data-theme="dark"] {
   --bg-primary:#111a18; --bg-alt:#17231f; --bg-card:#1b2924; --bg-nav:rgba(17,26,24,.95);
@@ -258,7 +268,8 @@ html[data-layout="modern"][data-theme="dark"] {
   --accent:#e28a68; --accent-hover:#f0a184; --accent-soft:rgba(226,138,104,.13);
   --hover-wash:rgba(226,138,104,.045); --pill-hover:rgba(226,138,104,.095);
   --border-light:#2b3b34; --border-strong:#40564a; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-  --math-watermark-opacity:0.07;
+  --math-watermark-color:#c8d8cc;
+  --math-watermark-opacity:0.062;
 }
 html[data-layout="modern"][data-theme="scholar"] {
   --bg-primary:#14251f; --bg-alt:#1b3028; --bg-card:#20382e; --bg-nav:rgba(20,37,31,.96);
@@ -266,7 +277,8 @@ html[data-layout="modern"][data-theme="scholar"] {
   --accent:#d8b46b; --accent-hover:#edce8d; --accent-soft:rgba(216,180,107,.13);
   --hover-wash:rgba(216,180,107,.045); --pill-hover:rgba(216,180,107,.095);
   --border-light:#334b3e; --border-strong:#526c5b; --nav-shadow:0 1px 0 rgba(0,0,0,.4); --card-shadow:none;
-  --math-watermark-opacity:0.075;
+  --math-watermark-color:#d8b46b;
+  --math-watermark-opacity:0.068;
 }
 
 html[data-layout="modern"] * { box-sizing: border-box; }
@@ -286,15 +298,15 @@ html[data-layout="modern"] .math-corner-watermark {
   position: fixed;
   right: 0;
   bottom: 0;
-  width: min(460px, 56vw);
-  height: min(460px, 56vw);
+  width: min(500px, 60vw);
+  height: min(500px, 60vw);
   pointer-events: none;
-  z-index: 5;
-  color: var(--text-primary);
+  z-index: 4;
+  color: var(--math-watermark-color);
   opacity: var(--math-watermark-opacity);
   transition: opacity .35s ease, color .25s ease;
-  -webkit-mask-image: radial-gradient(circle at 86% 86%, rgba(0,0,0,1) 14%, rgba(0,0,0,.55) 45%, rgba(0,0,0,0) 74%);
-  mask-image: radial-gradient(circle at 86% 86%, rgba(0,0,0,1) 14%, rgba(0,0,0,.55) 45%, rgba(0,0,0,0) 74%);
+  -webkit-mask-image: radial-gradient(circle at 92% 92%, rgba(0,0,0,1) 0%, rgba(0,0,0,.68) 38%, rgba(0,0,0,.18) 60%, rgba(0,0,0,0) 76%);
+  mask-image: radial-gradient(circle at 92% 92%, rgba(0,0,0,1) 0%, rgba(0,0,0,.68) 38%, rgba(0,0,0,.18) 60%, rgba(0,0,0,0) 76%);
   overflow: hidden;
   user-select: none;
 }
@@ -435,10 +447,10 @@ html[data-layout="modern"] .erdos-pill strong { font: 11px var(--font-mono); col
 html[data-layout="modern"] .about-heading { font: 400 clamp(42px, 6vw, 72px)/.98 var(--font-heading); letter-spacing: -.055em; margin: 0 0 28px; max-width: 700px; }
 html[data-layout="modern"] .bio-paragraph { font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 780px; margin: 0 0 27px; }
 
-/* Non-clickable hover on Theorem Box */
+/* Theorem Box with Bottom-Left Minigame Link & Bottom-Right Toggle */
 html[data-layout="modern"] .theorem-box {
-  margin: 30px 0 18px;
-  padding: 18px 22px;
+  margin: 30px 0 24px;
+  padding: 18px 22px 13px;
   background: var(--bg-callout);
   border: 1px solid transparent;
   border-left: 2px solid var(--accent);
@@ -455,15 +467,65 @@ html[data-layout="modern"] .theorem-box:hover {
 html[data-layout="modern"] .theorem-box .thm-title { font-style: normal; font-weight: bold; color: var(--text-primary); margin-right: 5px; }
 html[data-layout="modern"] .theorem-box .thm-body { font-style: italic; }
 
-/* Interactive Poincaré Recurrence Mini-Game */
+html[data-layout="modern"] .theorem-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-light);
+  font-style: normal;
+}
+html[data-layout="modern"] .thm-minigame-link {
+  font: 500 10.5px var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+html[data-layout="modern"] .thm-minigame-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+html[data-layout="modern"] .thm-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 10px var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+html[data-layout="modern"] .thm-toggle-btn:hover,
+html[data-layout="modern"] .thm-toggle-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Interactive Poincaré Recurrence Mini-Game (Toggled) */
 html[data-layout="modern"] .recurrence-lab {
-  margin: 0 0 36px;
+  display: none;
+  margin: -10px 0 34px;
   padding: 16px 20px 18px;
   background: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: 6px;
   cursor: default;
   transition: border-color .3s ease, background .25s ease;
+}
+html[data-layout="modern"] .recurrence-lab.open {
+  display: block;
 }
 html[data-layout="modern"] .recurrence-lab:hover {
   border-color: var(--border-strong);
@@ -659,7 +721,7 @@ html[data-layout="modern"] .section-grid { display: grid; grid-template-columns:
 html[data-layout="modern"] .section-heading { font: 400 clamp(29px, 3vw, 39px)/1.1 var(--font-heading); letter-spacing: -.035em; margin: 0; }
 html[data-layout="modern"] .section-subtitle { font: 11px var(--font-mono); color: var(--text-muted); margin-top: 12px; letter-spacing: .02em; }
 
-/* Research Interest Cards with Subject-Specific Illustrations & Non-Clickable Hover */
+/* Research Interest Cards: Name + Subject Illustration Only (no R/0n labels) */
 html[data-layout="modern"] .interest-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -687,21 +749,14 @@ html[data-layout="modern"] .interest-card-top {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 18px;
-}
-html[data-layout="modern"] .interest-index {
-  font: 500 10.5px var(--font-mono);
-  letter-spacing: .12em;
-  color: var(--accent);
-  opacity: .85;
-  padding-top: 2px;
+  margin-bottom: 12px;
 }
 html[data-layout="modern"] .interest-glyph {
-  width: 52px;
-  height: 40px;
+  width: 48px;
+  height: 36px;
   flex-shrink: 0;
   color: var(--accent);
-  opacity: .68;
+  opacity: .72;
   transition: opacity .35s ease;
 }
 html[data-layout="modern"] .interest-card:hover .interest-glyph {
@@ -709,7 +764,7 @@ html[data-layout="modern"] .interest-card:hover .interest-glyph {
 }
 html[data-layout="modern"] .interest-card .card-title {
   font: 600 16.5px/1.3 var(--font-heading);
-  margin: 0 0 9px;
+  margin: 0;
   color: var(--text-primary);
 }
 html[data-layout="modern"] .interest-card .card-text {
@@ -873,7 +928,7 @@ html[data-layout="modern"] .search-empty { padding: 24px; text-align: center; co
   html[data-layout="modern"] .about-heading { font-size: 42px; }
 }
 @media print {
-  .navbar, .search-modal, .simple-topbar, .math-corner-watermark, .recurrence-lab { display: none !important; }
+  .navbar, .search-modal, .simple-topbar, .math-corner-watermark, .recurrence-lab, .theorem-footer { display: none !important; }
   html[data-layout="modern"] body { padding-top: 0; background: #fff; color: #111; }
   html[data-layout="modern"] .content-section.alt-bg { background: #fff; }
 }
@@ -934,21 +989,18 @@ const SITE_DATA = {
 
   researchInterests: [
     {
-      code: "R / 01",
       glyph: "analytic",
       title: "Analytic & Probabilistic Number Theory",
       shortTitle: "Analytic & Probabilistic Number Theory",
       description: String.raw`Random multiplicative functions, distribution of primes, and Dirichlet $L$-functions $L(s, \chi)$.`
     },
     {
-      code: "R / 02",
       glyph: "algebraic",
       title: "Algebraic Number Theory",
       shortTitle: "Algebraic Number Theory",
       description: String.raw`Ramification theory in Dedekind domains, the inverse different $\mathfrak{D}_{B/A}^{-1}$, local fields, discriminant bounds, and class field theory.`
     },
     {
-      code: "R / 03",
       glyph: "representation",
       title: "Representation Theory",
       shortTitle: "Representation Theory & Lie Algebras",
@@ -1122,6 +1174,7 @@ const SITE_DATA = {
       tag: "Reading Project",
       venue: "Summer Reading Project, Indian Institute of Technology (IIT) Delhi",
       period: "May–July 2026",
+      supervisor: "Dr. Pinakinath Saha",
       description:
         "Studied the representation theory of finite groups, including Maschke’s theorem and character theory. " +
         "Explored the structure theory of Lie algebras through Engel’s, Lie’s, and Weyl’s theorems, Jordan decomposition, " +
@@ -1206,50 +1259,76 @@ function getInterestGlyphSvg(kind) {
 function getCornerMathWatermarkHtml() {
   return `
     <div class="math-corner-watermark" aria-hidden="true">
-      <svg viewBox="0 0 420 420" fill="none" stroke="currentColor">
+      <svg viewBox="0 0 460 460" fill="none" stroke="currentColor">
         <defs>
-          <path id="arcOuter" d="M 105,365 A 255,255 0 0,1 365,105" />
-          <path id="arcInner" d="M 160,375 A 205,205 0 0,1 375,160" />
+          <path id="wmArcOuter" d="M 96,412 A 302,302 0 0,1 412,96" />
+          <path id="wmArcMid" d="M 156,420 A 248,248 0 0,1 420,156" />
+          <path id="wmArcInner" d="M 222,424 A 188,188 0 0,1 424,222" />
         </defs>
-        <!-- Concentric Poincaré disk & geodesic arcs -->
-        <circle cx="355" cy="355" r="275" stroke-width="0.65" stroke-dasharray="3 5" />
-        <circle cx="355" cy="355" r="220" stroke-width="0.8" />
-        <circle cx="355" cy="355" r="165" stroke-width="0.6" stroke-dasharray="1.5 3.5" />
-        <circle cx="355" cy="355" r="110" stroke-width="0.75" />
-        <circle cx="355" cy="355" r="58" stroke-width="0.65" />
 
-        <!-- Hyperbolic / Apollonian orthogonal arcs -->
-        <path d="M 135,355 Q 255,260 355,135" stroke-width="0.7" />
-        <path d="M 190,355 Q 280,295 355,190" stroke-width="0.6" />
-        <path d="M 85,355 Q 225,225 355,85" stroke-width="0.55" stroke-dasharray="2 4" />
-        <path d="M 145,270 Q 260,260 270,145" stroke-width="0.6" />
-        <path d="M 215,390 Q 290,300 390,215" stroke-width="0.65" />
+        <!-- Fine concentric Poincaré disk & hyperbolic horizon rings -->
+        <circle cx="402" cy="402" r="326" stroke-width="0.55" stroke-dasharray="2.5 5.5" />
+        <circle cx="402" cy="402" r="272" stroke-width="0.7" />
+        <circle cx="402" cy="402" r="218" stroke-width="0.5" stroke-dasharray="1.5 3.5" />
+        <circle cx="402" cy="402" r="164" stroke-width="0.65" />
+        <circle cx="402" cy="402" r="110" stroke-width="0.5" stroke-dasharray="3 4" />
+        <circle cx="402" cy="402" r="60" stroke-width="0.6" />
 
-        <!-- Radial root-system & Weyl reflection axes -->
-        <g stroke-width="0.55" opacity="0.85">
-          <line x1="355" y1="355" x2="115" y2="255" />
-          <line x1="355" y1="355" x2="160" y2="160" />
-          <line x1="355" y1="355" x2="255" y2="115" />
-          <line x1="355" y1="355" x2="100" y2="318" />
-          <line x1="355" y1="355" x2="318" y2="100" />
+        <!-- Modular fundamental-domain & orthogonal geodesic arcs -->
+        <g stroke-width="0.6" opacity="0.92">
+          <path d="M 122,402 Q 262,282 402,122" />
+          <path d="M 176,402 Q 290,312 402,176" />
+          <path d="M 232,402 Q 318,338 402,232" />
+          <path d="M 90,368 Q 248,248 368,90" stroke-dasharray="2 4" />
+          <path d="M 150,312 Q 282,292 312,150" />
+          <path d="M 206,368 Q 310,320 368,206" />
+          <path d="M 255,442 Q 332,340 442,255" />
         </g>
 
-        <!-- Fine hexagonal lattice nodes -->
+        <!-- Weyl chamber / root-system reflection axes -->
+        <g stroke-width="0.48" opacity="0.82">
+          <line x1="402" y1="402" x2="112" y2="282" />
+          <line x1="402" y1="402" x2="152" y2="152" />
+          <line x1="402" y1="402" x2="282" y2="112" />
+          <line x1="402" y1="402" x2="96" y2="352" />
+          <line x1="402" y1="402" x2="352" y2="96" />
+          <line x1="402" y1="402" x2="195" y2="230" stroke-dasharray="1.5 3" />
+          <line x1="402" y1="402" x2="230" y2="195" stroke-dasharray="1.5 3" />
+        </g>
+
+        <!-- Subtle critical-strip grid & lattice ticks -->
+        <g stroke-width="0.45" opacity="0.65">
+          <line x1="252" y1="168" x2="252" y2="352" stroke-dasharray="1.5 3.5" />
+          <line x1="286" y1="148" x2="286" y2="352" />
+          <line x1="320" y1="168" x2="320" y2="352" stroke-dasharray="1.5 3.5" />
+          <line x1="281" y1="212" x2="291" y2="212" />
+          <line x1="281" y1="248" x2="291" y2="248" />
+          <line x1="281" y1="278" x2="291" y2="278" />
+          <line x1="281" y1="316" x2="291" y2="316" />
+        </g>
+
+        <!-- Fine root & zeta-zero nodes -->
         <g fill="currentColor" stroke="none">
-          <circle cx="245" cy="245" r="2" />
-          <circle cx="195" cy="295" r="1.8" />
-          <circle cx="295" cy="195" r="1.8" />
-          <circle cx="215" cy="215" r="1.5" />
-          <circle cx="275" cy="275" r="2.1" />
-          <circle cx="160" cy="160" r="1.4" />
+          <circle cx="286" cy="212" r="1.7" />
+          <circle cx="286" cy="248" r="1.7" />
+          <circle cx="286" cy="278" r="1.7" />
+          <circle cx="286" cy="316" r="1.7" />
+          <circle cx="238" cy="238" r="1.9" />
+          <circle cx="198" cy="312" r="1.6" />
+          <circle cx="312" cy="198" r="1.6" />
+          <circle cx="342" cy="342" r="1.8" />
+          <circle cx="152" cy="152" r="1.4" />
         </g>
 
-        <!-- Faint engraved mathematical formulas along curves -->
-        <text font-family="Georgia, serif" font-size="11" font-style="italic" fill="currentColor" stroke="none" letter-spacing="1.2">
-          <textPath href="#arcOuter" startOffset="12%">ζ(s) = ∏ (1 − p⁻ˢ)⁻¹ · μ(T⁻¹A) = μ(A) · L(s, χ)</textPath>
+        <!-- Faint engraved mathematical identities along curves -->
+        <text font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="currentColor" stroke="none" letter-spacing="1.2">
+          <textPath href="#wmArcOuter" startOffset="10%">ζ(s) = ∏ (1 − p⁻ˢ)⁻¹  ·  ∑ Λ(n) ~ x  ·  L(s, χ)</textPath>
         </text>
-        <text font-family="'JetBrains Mono', monospace" font-size="9.5" fill="currentColor" stroke="none" letter-spacing="1.4">
-          <textPath href="#arcInner" startOffset="14%">D⁻¹_{B/A} · χ_ρ(g) = Tr ρ(g) · Tⁿ(x) ∈ A i.o.</textPath>
+        <text font-family="'JetBrains Mono', monospace" font-size="8.8" fill="currentColor" stroke="none" letter-spacing="1.3">
+          <textPath href="#wmArcMid" startOffset="12%">g = h ⊕ ⨁ g_α  ·  μ(T⁻¹A) = μ(A)  ·  D⁻¹_{B/A}</textPath>
+        </text>
+        <text font-family="Georgia, serif" font-size="9.5" font-style="italic" fill="currentColor" stroke="none" letter-spacing="1.1">
+          <textPath href="#wmArcInner" startOffset="14%">Tⁿ(x) ∈ A i.o.  ·  χ_ρ(g) = Tr ρ(g)</textPath>
         </text>
       </svg>
     </div>
@@ -1276,27 +1355,25 @@ function getCornerMathWatermarkHtml() {
       .replace(/"/g, "&quot;");
   }
 
-  /* ---------- PERSONAL READING NEW-TAB PAGE ---------- */
-  function buildReadingPopupHtml(d) {
+  function getPopupPalette() {
     const layout = root.getAttribute("data-layout") || "simple";
     const theme = root.getAttribute("data-theme") || "light";
+    const palettes = {
+      light: { bg: "#ffffff", alt: "#f6f6f6", card: "#ffffff", text: "#111111", secondary: "#404040", muted: "#666666", border: "#dcdcdc", strong: "#b8b8b8", accent: "#111111", accentSoft: "rgba(17,17,17,.08)" },
+      warm: { bg: "#f1e6d5", alt: "#e7d9c5", card: "#f8f0e4", text: "#2d2119", secondary: "#554337", muted: "#7a6756", border: "#d6c5ad", strong: "#bda88e", accent: "#9b422d", accentSoft: "rgba(155,66,45,.13)" },
+      dark: { bg: "#111a18", alt: "#17231f", card: "#1b2924", text: "#edf0e8", secondary: "#c3ccc2", muted: "#91a096", border: "#2b3b34", strong: "#40564a", accent: "#e28a68", accentSoft: "rgba(226,138,104,.14)" },
+      scholar: { bg: "#14251f", alt: "#1b3028", card: "#20382e", text: "#f2eddf", secondary: "#d7d5c7", muted: "#a6b2a4", border: "#334b3e", strong: "#526c5b", accent: "#d8b46b", accentSoft: "rgba(216,180,107,.14)" }
+    };
+    const isSimple = layout === "simple";
+    return { isSimple: isSimple, colors: isSimple ? palettes.light : (palettes[theme] || palettes.light) };
+  }
+
+  /* ---------- PERSONAL READING NEW-TAB PAGE ---------- */
+  function buildReadingPopupHtml(d) {
+    const { isSimple, colors } = getPopupPalette();
     const pr = d.personalReading;
     const faviconUrl = new URL("assets/images/books.png", window.location.href).href;
 
-    const themeVars = {
-      light: "bg:#ffffff; text:#111111; muted:#666666; border:#dcdcdc; accent:#111111;",
-      warm: "bg:#f1e6d5; text:#2d2119; muted:#7a6756; border:#d6c5ad; accent:#9b422d;",
-      dark: "bg:#111a18; text:#edf0e8; muted:#91a096; border:#2b3b34; accent:#e28a68;",
-      scholar: "bg:#14251f; text:#f2eddf; muted:#a6b2a4; border:#334b3e; accent:#d8b46b;"
-    };
-
-    const colors = {};
-    (themeVars[theme] || themeVars.light).split(";").forEach(function (pair) {
-      const parts = pair.split(":");
-      if (parts.length === 2) colors[parts[0].trim()] = parts[1].trim();
-    });
-
-    const isSimple = layout === "simple";
     const sectionsHtml = pr.sections.map(function (sec) {
       const countLabel = sec.books.length ? ` <span class="count">(${sec.books.length})</span>` : "";
       const listHtml = sec.books.length
@@ -1348,9 +1425,7 @@ function getCornerMathWatermarkHtml() {
     color: ${isSimple ? "#444444" : colors.muted};
     font-size: 13.5px;
   }
-  section {
-    margin-bottom: 26px;
-  }
+  section { margin-bottom: 26px; }
   h2 {
     margin: 0 0 10px;
     padding-bottom: 4px;
@@ -1359,22 +1434,10 @@ function getCornerMathWatermarkHtml() {
     font-size: ${isSimple ? "15.5px" : "19px"};
     color: ${isSimple ? "#000000" : colors.accent};
   }
-  .count {
-    font-size: 0.8em;
-    font-weight: normal;
-    color: ${isSimple ? "#555555" : colors.muted};
-  }
-  ol {
-    margin: 8px 0 0;
-    padding-left: 24px;
-  }
-  li {
-    margin-bottom: 5px;
-  }
-  .empty {
-    margin: 6px 0 0;
-    color: ${isSimple ? "#555555" : colors.muted};
-  }
+  .count { font-size: 0.8em; font-weight: normal; color: ${isSimple ? "#555555" : colors.muted}; }
+  ol { margin: 8px 0 0; padding-left: 24px; }
+  li { margin-bottom: 5px; }
+  .empty { margin: 6px 0 0; color: ${isSimple ? "#555555" : colors.muted}; }
   footer {
     margin-top: 36px;
     padding-top: 10px;
@@ -1389,9 +1452,7 @@ function getCornerMathWatermarkHtml() {
     <h1>${escapeHtml(pr.title)}</h1>
     <p class="subtitle">${escapeHtml(pr.subtitle)}</p>
   </header>
-  <main>
-    ${sectionsHtml}
-  </main>
+  <main>${sectionsHtml}</main>
   <footer>${escapeHtml(d.name)} &bull; Last updated: ${escapeHtml(d.lastUpdated)}</footer>
 </body>
 </html>`;
@@ -1411,6 +1472,375 @@ function getCornerMathWatermarkHtml() {
   function bindReadingLinks() {
     document.querySelectorAll("[data-open-reading]").forEach(function (el) {
       el.addEventListener("click", openReadingPopup);
+    });
+  }
+
+  /* ---------- POINCARÉ RECURRENCE MINIGAME NEW-TAB PAGE ---------- */
+  function buildMinigamePopupHtml(d) {
+    const { colors } = getPopupPalette();
+    const faviconUrl = new URL("assets/images/RS.png", window.location.href).href;
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Poincaré Recurrence Minigame — ${escapeHtml(d.name)}</title>
+<link rel="icon" type="image/png" href="${faviconUrl}" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 820px;
+    padding: 44px 24px 56px;
+    background: ${colors.bg};
+    color: ${colors.text};
+    font-family: Inter, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  header {
+    border-bottom: 1px solid ${colors.border};
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+  .sub {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: ${colors.muted};
+  }
+  .thm {
+    margin: 0 0 24px;
+    padding: 15px 18px;
+    background: ${colors.alt};
+    border-left: 2px solid ${colors.accent};
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    color: ${colors.secondary};
+  }
+  .thm strong { font-style: normal; color: ${colors.text}; }
+  .lab {
+    background: ${colors.card};
+    border: 1px solid ${colors.border};
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .canvas-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  canvas {
+    width: 248px;
+    height: 248px;
+    display: block;
+    cursor: crosshair;
+  }
+  .hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: ${colors.muted};
+  }
+  .controls { display: flex; flex-direction: column; gap: 14px; }
+  .prompt { margin: 0; font-size: 13.5px; color: ${colors.secondary}; }
+  .presets { display: flex; flex-wrap: wrap; gap: 7px; }
+  .preset {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid ${colors.border};
+    background: transparent;
+    color: ${colors.secondary};
+    cursor: pointer;
+  }
+  .preset:hover, .preset.active {
+    border-color: ${colors.accent};
+    background: ${colors.accentSoft};
+    color: ${colors.accent};
+  }
+  .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .slider-group { display: flex; flex-direction: column; gap: 4px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: ${colors.muted};
+  }
+  .slider-head strong { color: ${colors.text}; }
+  input[type="range"] { width: 100%; accent-color: ${colors.accent}; cursor: pointer; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .guess-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: ${colors.muted};
+  }
+  .guess-input {
+    width: 58px;
+    padding: 6px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: ${colors.text};
+    background: ${colors.alt};
+    border: 1px solid ${colors.strong};
+    border-radius: 3px;
+    text-align: center;
+  }
+  .btn {
+    padding: 7px 13px;
+    border: 1px solid ${colors.strong};
+    background: transparent;
+    color: ${colors.text};
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: ${colors.accent}; background: ${colors.accentSoft}; color: ${colors.accent}; }
+  .btn.primary { background: ${colors.accent}; border-color: ${colors.accent}; color: ${colors.bg}; }
+  .status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: ${colors.accent};
+    min-height: 20px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid ${colors.border};
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: ${colors.muted};
+  }
+  .stats strong { display: block; font-size: 15px; color: ${colors.text}; margin-top: 2px; }
+  footer {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid ${colors.border};
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: ${colors.muted};
+  }
+  @media (max-width: 680px) {
+    .grid, .sliders { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Poincaré Recurrence Minigame</h1>
+    <p class="sub">Circle Rotation on S&sup1; &middot; T(x) = (x + &alpha;) mod 1</p>
+  </header>
+
+  <div class="thm">
+    <strong>Poincaré Recurrence Theorem.</strong> Let (X, &#8492;, &mu;, T) be a measure-preserving dynamical system with &mu;(X) &lt; &infin;. Then, for every measurable set A &isin; &#8492;, almost every point x &isin; A returns to A infinitely often under the iterations of T.
+  </div>
+
+  <div class="lab">
+    <div class="grid">
+      <div class="canvas-col">
+        <canvas id="c" width="248" height="248"></canvas>
+        <span class="hint">Click on the circle to move x&#8320; and arc A</span>
+      </div>
+      <div class="controls">
+        <p class="prompt">Predict the first return step <strong>n</strong> when <strong>T<sup>n</sup>(x<sub>0</sub>)</strong> lands back inside arc <strong>A</strong>, then step or run the orbit. Watch how the empirical mean return time approaches Kac&rsquo;s Lemma value <strong>1/&mu;(A)</strong>.</p>
+        <div class="presets">
+          <button type="button" class="preset active" data-alpha="0.6180339">&phi;&supmin;&sup1;</button>
+          <button type="button" class="preset" data-alpha="0.4142135">&radic;2 &minus; 1</button>
+          <button type="button" class="preset" data-alpha="0.3183099">1/&pi;</button>
+          <button type="button" class="preset" data-alpha="0.2727273">3/11</button>
+        </div>
+        <div class="sliders">
+          <label class="slider-group">
+            <span class="slider-head"><span>Rotation &alpha;</span><strong id="av">0.618</strong></span>
+            <input type="range" id="as" min="0.05" max="0.95" step="0.001" value="0.618" />
+          </label>
+          <label class="slider-group">
+            <span class="slider-head"><span>Measure &mu;(A)</span><strong id="mv">0.18</strong></span>
+            <input type="range" id="ms" min="0.08" max="0.38" step="0.01" value="0.18" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="guess-wrap"><span>Guess n:</span><input type="number" class="guess-input" id="gi" min="1" max="99" placeholder="?" /></label>
+          <button type="button" class="btn primary" id="pb">Play</button>
+          <button type="button" class="btn" id="sb">Step</button>
+          <button type="button" class="btn" id="rb">Reset</button>
+        </div>
+        <div class="status" id="st"></div>
+        <div class="stats">
+          <div>Step n<strong id="s1">0</strong></div>
+          <div>Returns<strong id="s2">0</strong></div>
+          <div>Mean / 1/&mu;(A)<strong id="s3">&mdash; / 5.6</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>${escapeHtml(d.name)} &bull; Interactive Dynamical Systems Demo</footer>
+
+  <script>
+  (function () {
+    var canvas = document.getElementById('c');
+    var ctx = canvas.getContext('2d');
+    var as = document.getElementById('as'), ms = document.getElementById('ms');
+    var av = document.getElementById('av'), mv = document.getElementById('mv');
+    var gi = document.getElementById('gi'), pb = document.getElementById('pb');
+    var sb = document.getElementById('sb'), rb = document.getElementById('rb');
+    var st = document.getElementById('st'), s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+    var presets = document.querySelectorAll('.preset');
+    var ACCENT = ${JSON.stringify(colors.accent)};
+    var STRONG = ${JSON.stringify(colors.strong)};
+    var MUTED = ${JSON.stringify(colors.muted)};
+    var CARD = ${JSON.stringify(colors.card)};
+
+    var state = { alpha: 0.6180339, arcLen: 0.18, x0: 0, x: 0, step: 0, returns: 0, firstReturn: null, lastReturn: 0, gaps: [], trail: [0], hit: false, timer: null };
+    function mod1(v) { return ((v % 1) + 1) % 1; }
+    function inArc(p) { var d = Math.abs(mod1(p) - mod1(state.x0)); return Math.min(d, 1 - d) <= state.arcLen / 2 + 1e-9; }
+    function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Play'; }
+    function stats() {
+      s1.textContent = String(state.step);
+      s2.textContent = String(state.returns);
+      var kac = (1 / state.arcLen).toFixed(1);
+      if (state.gaps.length) {
+        var avg = (state.gaps.reduce(function (a, b) { return a + b; }, 0) / state.gaps.length).toFixed(1);
+        s3.textContent = avg + ' / ' + kac;
+      } else {
+        s3.textContent = '— / ' + kac;
+      }
+    }
+    function draw() {
+      var dpr = window.devicePixelRatio || 1, sz = 248;
+      if (canvas.width !== sz * dpr) { canvas.width = sz * dpr; canvas.height = sz * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, sz, sz);
+      var cx = sz / 2, cy = sz / 2, r = 96;
+      var toRad = function (v) { return v * Math.PI * 2 - Math.PI / 2; };
+      var a1 = toRad(state.x0 - state.arcLen / 2), a2 = toRad(state.x0 + state.arcLen / 2);
+
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a1, a2); ctx.closePath();
+      ctx.fillStyle = ACCENT; ctx.globalAlpha = state.hit ? 0.22 : 0.12; ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = STRONG; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, r, a1, a2); ctx.strokeStyle = ACCENT; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
+
+      for (var i = 1; i < state.trail.length; i++) {
+        var t1 = toRad(state.trail[i - 1]), t2 = toRad(state.trail[i]);
+        ctx.beginPath(); ctx.moveTo(cx + r * Math.cos(t1), cy + r * Math.sin(t1)); ctx.lineTo(cx + r * Math.cos(t2), cy + r * Math.sin(t2));
+        ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.08 + 0.34 * (i / state.trail.length); ctx.lineWidth = 1.1; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      var a0 = toRad(state.x0);
+      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a0), cy + r * Math.sin(a0), 4, 0, Math.PI * 2);
+      ctx.fillStyle = CARD; ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.8; ctx.fill(); ctx.stroke();
+
+      var ac = toRad(state.x), px = cx + r * Math.cos(ac), py = cy + r * Math.sin(ac);
+      if (state.hit) {
+        ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.8; ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fillStyle = ACCENT; ctx.fill();
+
+      ctx.fillStyle = MUTED; ctx.font = "500 11px 'JetBrains Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('A', cx + (r + 15) * Math.cos(a0), cy + (r + 15) * Math.sin(a0));
+    }
+    function step() {
+      state.step += 1;
+      state.x = mod1(state.x + state.alpha);
+      state.trail.push(state.x);
+      if (state.trail.length > 36) state.trail.shift();
+      if (inArc(state.x)) {
+        state.hit = true; state.returns += 1;
+        state.gaps.push(state.step - state.lastReturn);
+        state.lastReturn = state.step;
+        if (state.firstReturn === null) {
+          state.firstReturn = state.step;
+          var g = parseInt(gi.value, 10);
+          if (!isNaN(g) && g > 0) {
+            st.textContent = (g === state.firstReturn)
+              ? 'Spot on! First return to A at n = ' + state.firstReturn + '.'
+              : 'First return at n = ' + state.firstReturn + ' (you guessed ' + g + ').';
+          } else {
+            st.textContent = 'Returned to A at n = ' + state.firstReturn + ' — guaranteed infinitely often!';
+          }
+        }
+      } else { state.hit = false; }
+      stats(); draw();
+    }
+    function reset(clearMsg) {
+      stop(); state.x = state.x0; state.step = 0; state.returns = 0; state.firstReturn = null; state.lastReturn = 0; state.gaps = []; state.trail = [state.x0]; state.hit = false;
+      if (clearMsg) st.textContent = '';
+      stats(); draw();
+    }
+    sb.addEventListener('click', step);
+    rb.addEventListener('click', function () { reset(true); });
+    pb.addEventListener('click', function () {
+      if (state.timer) { stop(); } else { pb.textContent = 'Pause'; step(); state.timer = setInterval(step, 260); }
+    });
+    as.addEventListener('input', function () { state.alpha = parseFloat(as.value); av.textContent = state.alpha.toFixed(3); presets.forEach(function (b) { b.classList.remove('active'); }); reset(true); });
+    ms.addEventListener('input', function () { state.arcLen = parseFloat(ms.value); mv.textContent = state.arcLen.toFixed(2); reset(true); });
+    presets.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = parseFloat(b.getAttribute('data-alpha'));
+        state.alpha = v; as.value = v.toFixed(3); av.textContent = v.toFixed(3);
+        presets.forEach(function (x) { x.classList.toggle('active', x === b); });
+        reset(true);
+      });
+    });
+    canvas.addEventListener('click', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var ang = Math.atan2(e.clientY - rect.top - rect.height / 2, e.clientX - rect.left - rect.width / 2) + Math.PI / 2;
+      state.x0 = mod1(ang / (Math.PI * 2));
+      reset(true);
+    });
+    stats(); draw();
+  })();
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function openMinigamePopup(e) {
+    if (e) e.preventDefault();
+    const html = buildMinigamePopupHtml(SITE_DATA);
+    const tab = window.open("", "_blank");
+    if (tab) {
+      tab.document.open();
+      tab.document.write(html);
+      tab.document.close();
+    }
+  }
+
+  function bindMinigameLinks() {
+    document.querySelectorAll("[data-open-minigame]").forEach(function (el) {
+      el.addEventListener("click", openMinigamePopup);
     });
   }
 
@@ -1483,9 +1913,12 @@ function getCornerMathWatermarkHtml() {
 
       <p>${d.bioHtml}</p>
 
-      <p class="theorem">
-        <strong>${d.theorem.title}</strong> <em>${d.theorem.body}</em>
-      </p>
+      <div class="theorem">
+        <div><strong>${d.theorem.title}</strong> <em>${d.theorem.body}</em></div>
+        <div class="theorem-footer">
+          <a href="#recurrence-minigame" data-open-minigame>Minigame</a>
+        </div>
+      </div>
 
       <h2 id="research">Research Interests:</h2>
       <ul>
@@ -1503,6 +1936,7 @@ function getCornerMathWatermarkHtml() {
         ${d.projects.map(p => `
           <li>
             <strong>${p.title}</strong> (<em>${p.venue}, ${p.period}</em>).<br />
+            ${p.supervisor ? `<strong>Supervisor:</strong> ${p.supervisor}<br />` : ""}
             ${p.description}
           </li>
         `).join("")}
@@ -1657,11 +2091,17 @@ function getCornerMathWatermarkHtml() {
                 <p class="bio-paragraph">${d.bioHtml}</p>
 
                 <div class="theorem-box">
-                  <span class="thm-title">${d.theorem.title}</span>
-                  <span class="thm-body">${d.theorem.body}</span>
+                  <div>
+                    <span class="thm-title">${d.theorem.title}</span>
+                    <span class="thm-body">${d.theorem.body}</span>
+                  </div>
+                  <div class="theorem-footer">
+                    <a href="#recurrence-minigame" class="thm-minigame-link" data-open-minigame>Minigame</a>
+                    <button type="button" class="thm-toggle-btn" id="recToggleBtn" aria-expanded="false" aria-controls="recurrenceLab">Interactive demo</button>
+                  </div>
                 </div>
 
-                <!-- Interactive Poincaré Recurrence Mini-Game -->
+                <!-- Interactive Poincaré Recurrence Mini-Game (Collapsible) -->
                 <div class="recurrence-lab" id="recurrenceLab" aria-label="Interactive Poincaré Recurrence mini-game">
                   <div class="rec-header">
                     <span class="rec-label">Recurrence Game &middot; Circle Rotation on S&sup1;</span>
@@ -1757,13 +2197,12 @@ function getCornerMathWatermarkHtml() {
 
               <div>
                 <div class="interest-cards-grid">
-                  ${d.researchInterests.map((item, idx) => `
+                  ${d.researchInterests.map(item => `
                     <div class="interest-card">
                       <div class="interest-card-top">
-                        <span class="interest-index">${item.code || ("R / 0" + (idx + 1))}</span>
+                        <h3 class="card-title">${item.title}</h3>
                         ${getInterestGlyphSvg(item.glyph)}
                       </div>
-                      <h3 class="card-title">${item.title}</h3>
                       <p class="card-text">${item.description}</p>
                     </div>
                   `).join("")}
@@ -1782,7 +2221,7 @@ function getCornerMathWatermarkHtml() {
                         <h3 class="item-title">${p.title}</h3>
                         ${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}
                       </div>
-                      <div class="item-meta">${p.venue} (${p.period})</div>
+                      <div class="item-meta">${p.venue} (${p.period})${p.supervisor ? ` &middot; Supervisor: ${p.supervisor}` : ""}</div>
                       <p class="item-desc">${p.description}</p>
                     </article>
                   `).join("")}
@@ -1910,8 +2349,10 @@ function getCornerMathWatermarkHtml() {
 
   /* ---------- POINCARÉ RECURRENCE MINI-GAME ENGINE ---------- */
   function bindRecurrenceGame() {
+    const lab = document.getElementById("recurrenceLab");
+    const toggleBtn = document.getElementById("recToggleBtn");
     const canvas = document.getElementById("recCanvas");
-    if (!canvas) return null;
+    if (!canvas || !lab) return null;
     const ctx = canvas.getContext("2d");
 
     const alphaSlider = document.getElementById("recAlphaSlider");
@@ -1994,7 +2435,6 @@ function getCornerMathWatermarkHtml() {
       const r = 64;
       const toRad = v => v * Math.PI * 2 - Math.PI / 2;
 
-      // Highlighted measurable set A (sector + arc)
       const startA = toRad(state.x0 - state.arcLen / 2);
       const endA = toRad(state.x0 + state.arcLen / 2);
 
@@ -2008,14 +2448,12 @@ function getCornerMathWatermarkHtml() {
       ctx.fill();
       ctx.restore();
 
-      // Base unit circle S^1
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.strokeStyle = borderStrong;
       ctx.lineWidth = 1.25;
       ctx.stroke();
 
-      // Thick arc A on boundary
       ctx.beginPath();
       ctx.arc(cx, cy, r, startA, endA);
       ctx.strokeStyle = accent;
@@ -2023,7 +2461,6 @@ function getCornerMathWatermarkHtml() {
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Orbit chords (last 28 steps)
       const pts = state.trail;
       for (let i = 1; i < pts.length; i++) {
         const a1 = toRad(pts[i - 1]);
@@ -2038,7 +2475,6 @@ function getCornerMathWatermarkHtml() {
       }
       ctx.globalAlpha = 1;
 
-      // Starting point x_0 marker
       const a0 = toRad(state.x0);
       ctx.beginPath();
       ctx.arc(cx + r * Math.cos(a0), cy + r * Math.sin(a0), 3.2, 0, Math.PI * 2);
@@ -2048,7 +2484,6 @@ function getCornerMathWatermarkHtml() {
       ctx.fill();
       ctx.stroke();
 
-      // Current point T^n(x_0)
       const ac = toRad(state.x);
       const px = cx + r * Math.cos(ac);
       const py = cy + r * Math.sin(ac);
@@ -2068,7 +2503,6 @@ function getCornerMathWatermarkHtml() {
       ctx.fillStyle = accent;
       ctx.fill();
 
-      // Label A
       const midA = toRad(state.x0);
       ctx.fillStyle = textMuted;
       ctx.font = "500 10px 'JetBrains Mono', monospace";
@@ -2124,6 +2558,19 @@ function getCornerMathWatermarkHtml() {
       if (clearMsg) statusEl.textContent = "";
       updateStats();
       draw();
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        const isOpen = lab.classList.toggle("open");
+        toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        toggleBtn.textContent = isOpen ? "Hide demo" : "Interactive demo";
+        if (isOpen) {
+          draw();
+        } else {
+          stopPlaying();
+        }
+      });
     }
 
     stepBtn.addEventListener("click", stepOnce);
@@ -2330,7 +2777,7 @@ function getCornerMathWatermarkHtml() {
       {
         title: "Projects & Reading List",
         href: "#research",
-        text: SITE_DATA.projects.map(p => p.title + " " + p.venue + " " + p.description).join(" ") + " " + SITE_DATA.readingList.map(r => r.author + " " + r.title).join(" ")
+        text: SITE_DATA.projects.map(p => p.title + " " + p.venue + " " + (p.supervisor || "") + " " + p.description).join(" ") + " " + SITE_DATA.readingList.map(r => r.author + " " + r.title).join(" ")
       },
       {
         title: "Personal Reading List (New Tab)",
@@ -2425,6 +2872,7 @@ function getCornerMathWatermarkHtml() {
     app.innerHTML = layout === "simple" ? renderSimple(SITE_DATA) : renderModern(SITE_DATA);
     bindStyleSwitcher();
     bindReadingLinks();
+    bindMinigameLinks();
     if (layout === "modern") bindModernInteractions();
 
     window.scrollTo(0, 0);
