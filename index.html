@@ -197,7 +197,7 @@ html[data-layout="simple"] .theorem-footer {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 4px;
   font-size: 12px;
 }
 
@@ -447,10 +447,10 @@ html[data-layout="modern"] .erdos-pill strong { font: 11px var(--font-mono); col
 html[data-layout="modern"] .about-heading { font: 400 clamp(42px, 6vw, 72px)/.98 var(--font-heading); letter-spacing: -.055em; margin: 0 0 28px; max-width: 700px; }
 html[data-layout="modern"] .bio-paragraph { font-size: 16px; line-height: 1.9; color: var(--text-secondary); max-width: 780px; margin: 0 0 27px; }
 
-/* Theorem Box with Bottom-Left Minigame Link & Bottom-Right Toggle */
+/* Theorem Box with Bottom-Left Minigame Link (no divider line) */
 html[data-layout="modern"] .theorem-box {
-  margin: 30px 0 24px;
-  padding: 18px 22px 13px;
+  margin: 30px 0 32px;
+  padding: 18px 22px 14px;
   background: var(--bg-callout);
   border: 1px solid transparent;
   border-left: 2px solid var(--accent);
@@ -469,12 +469,9 @@ html[data-layout="modern"] .theorem-box .thm-body { font-style: italic; }
 
 html[data-layout="modern"] .theorem-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border-light);
+  margin-top: 6px;
   font-style: normal;
 }
 html[data-layout="modern"] .thm-minigame-link {
@@ -483,225 +480,13 @@ html[data-layout="modern"] .thm-minigame-link {
   text-transform: uppercase;
   color: var(--text-muted);
   text-decoration: none;
-  padding: 2px 0;
+  padding: 1px 0;
   border-bottom: 1px solid transparent;
   transition: color .2s ease, border-color .2s ease;
 }
 html[data-layout="modern"] .thm-minigame-link:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
-}
-html[data-layout="modern"] .thm-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-secondary);
-  font: 500 10px var(--font-mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
-}
-html[data-layout="modern"] .thm-toggle-btn:hover,
-html[data-layout="modern"] .thm-toggle-btn[aria-expanded="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-/* Interactive Poincaré Recurrence Mini-Game (Toggled) */
-html[data-layout="modern"] .recurrence-lab {
-  display: none;
-  margin: -10px 0 34px;
-  padding: 16px 20px 18px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  cursor: default;
-  transition: border-color .3s ease, background .25s ease;
-}
-html[data-layout="modern"] .recurrence-lab.open {
-  display: block;
-}
-html[data-layout="modern"] .recurrence-lab:hover {
-  border-color: var(--border-strong);
-}
-html[data-layout="modern"] .rec-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-light);
-}
-html[data-layout="modern"] .rec-label {
-  font: 600 10px var(--font-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-html[data-layout="modern"] .rec-formula {
-  font: 11px var(--font-mono);
-  color: var(--text-muted);
-}
-html[data-layout="modern"] .rec-body {
-  display: grid;
-  grid-template-columns: 172px minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-}
-html[data-layout="modern"] .rec-canvas-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-html[data-layout="modern"] .rec-canvas {
-  width: 168px;
-  height: 168px;
-  display: block;
-  cursor: crosshair;
-}
-html[data-layout="modern"] .rec-hint {
-  font: 10px var(--font-mono);
-  color: var(--text-muted);
-  text-align: center;
-}
-html[data-layout="modern"] .rec-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-html[data-layout="modern"] .rec-prompt {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  margin: 0;
-}
-html[data-layout="modern"] .rec-presets {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-html[data-layout="modern"] .rec-preset-btn {
-  font: 10.5px var(--font-mono);
-  padding: 4px 9px;
-  border: 1px solid var(--border-light);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: border-color .2s, background .2s, color .2s;
-}
-html[data-layout="modern"] .rec-preset-btn:hover,
-html[data-layout="modern"] .rec-preset-btn.active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-html[data-layout="modern"] .rec-sliders {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-html[data-layout="modern"] .rec-slider-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-html[data-layout="modern"] .rec-slider-head {
-  display: flex;
-  justify-content: space-between;
-  font: 10.5px var(--font-mono);
-  color: var(--text-muted);
-}
-html[data-layout="modern"] .rec-slider-head strong {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-html[data-layout="modern"] .rec-slider-group input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
-  cursor: pointer;
-  margin: 0;
-}
-html[data-layout="modern"] .rec-game-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-html[data-layout="modern"] .rec-guess-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 10.5px var(--font-mono);
-  color: var(--text-muted);
-}
-html[data-layout="modern"] .rec-guess-input {
-  width: 54px;
-  padding: 5px 7px;
-  font: 11px var(--font-mono);
-  color: var(--text-primary);
-  background: var(--bg-alt);
-  border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  text-align: center;
-}
-html[data-layout="modern"] .rec-btn {
-  padding: 6px 11px;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text-primary);
-  font: 10px var(--font-mono);
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background .18s, border-color .18s, color .18s;
-}
-html[data-layout="modern"] .rec-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-html[data-layout="modern"] .rec-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg-primary);
-}
-html[data-layout="modern"] .rec-btn.primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--bg-primary);
-}
-html[data-layout="modern"] .rec-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-light);
-}
-html[data-layout="modern"] .rec-stat {
-  font: 10px var(--font-mono);
-  color: var(--text-muted);
-}
-html[data-layout="modern"] .rec-stat strong {
-  display: block;
-  font-size: 13px;
-  color: var(--text-primary);
-  margin-top: 1px;
-}
-html[data-layout="modern"] .rec-status {
-  font: 11px var(--font-mono);
-  color: var(--accent);
-  min-height: 17px;
 }
 
 html[data-layout="modern"] .bio-subgrid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 38px; border-top: 1px solid var(--border-light); padding-top: 25px; }
@@ -905,9 +690,7 @@ html[data-layout="modern"] .search-empty { padding: 24px; text-align: center; co
   html[data-layout="modern"] .bio-paragraph { font-size: 14px; }
   html[data-layout="modern"] .bio-subgrid,
   html[data-layout="modern"] .cards-two-col,
-  html[data-layout="modern"] .interest-cards-grid,
-  html[data-layout="modern"] .rec-body,
-  html[data-layout="modern"] .rec-sliders { grid-template-columns: 1fr; gap: 18px; }
+  html[data-layout="modern"] .interest-cards-grid { grid-template-columns: 1fr; gap: 18px; }
   html[data-layout="modern"] .content-section { padding: 48px 0; }
   html[data-layout="modern"] .section-grid { gap: 25px; }
   html[data-layout="modern"] .section-heading { font-size: 32px; }
@@ -928,7 +711,7 @@ html[data-layout="modern"] .search-empty { padding: 24px; text-align: center; co
   html[data-layout="modern"] .about-heading { font-size: 42px; }
 }
 @media print {
-  .navbar, .search-modal, .simple-topbar, .math-corner-watermark, .recurrence-lab, .theorem-footer { display: none !important; }
+  .navbar, .search-modal, .simple-topbar, .math-corner-watermark, .theorem-footer { display: none !important; }
   html[data-layout="modern"] body { padding-top: 0; background: #fff; color: #111; }
   html[data-layout="modern"] .content-section.alt-bg { background: #fff; }
 }
@@ -1475,7 +1258,7 @@ function getCornerMathWatermarkHtml() {
     });
   }
 
-  /* ---------- POINCARÉ RECURRENCE MINIGAME NEW-TAB PAGE ---------- */
+  /* ---------- MATHEMATICAL MINIGAMES NEW-TAB PAGE ---------- */
   function buildMinigamePopupHtml(d) {
     const { colors } = getPopupPalette();
     const faviconUrl = new URL("assets/images/RS.png", window.location.href).href;
@@ -1485,7 +1268,7 @@ function getCornerMathWatermarkHtml() {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Poincaré Recurrence Minigame — ${escapeHtml(d.name)}</title>
+<title>Mathematical Minigames — ${escapeHtml(d.name)}</title>
 <link rel="icon" type="image/png" href="${faviconUrl}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1494,8 +1277,8 @@ function getCornerMathWatermarkHtml() {
   * { box-sizing: border-box; }
   body {
     margin: 0 auto;
-    max-width: 820px;
-    padding: 44px 24px 56px;
+    max-width: 900px;
+    padding: 36px 24px 56px;
     background: ${colors.bg};
     color: ${colors.text};
     font-family: Inter, Arial, sans-serif;
@@ -1504,13 +1287,13 @@ function getCornerMathWatermarkHtml() {
   }
   header {
     border-bottom: 1px solid ${colors.border};
-    padding-bottom: 16px;
-    margin-bottom: 24px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
   }
   h1 {
-    margin: 0 0 6px;
+    margin: 0 0 4px;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(26px, 4vw, 34px);
+    font-size: clamp(25px, 4vw, 34px);
     font-weight: 400;
     letter-spacing: -0.025em;
   }
@@ -1520,9 +1303,38 @@ function getCornerMathWatermarkHtml() {
     font-size: 11.5px;
     color: ${colors.muted};
   }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    padding: 8px 14px;
+    border: 1px solid ${colors.border};
+    border-radius: 999px;
+    background: transparent;
+    color: ${colors.secondary};
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, color .18s;
+  }
+  .tab-btn:hover {
+    border-color: ${colors.accent};
+    color: ${colors.accent};
+  }
+  .tab-btn.active {
+    background: ${colors.accent};
+    border-color: ${colors.accent};
+    color: ${colors.bg};
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
   .thm {
-    margin: 0 0 24px;
-    padding: 15px 18px;
+    margin: 0 0 20px;
+    padding: 14px 18px;
     background: ${colors.alt};
     border-left: 2px solid ${colors.accent};
     font-family: Georgia, 'Times New Roman', serif;
@@ -1535,13 +1347,18 @@ function getCornerMathWatermarkHtml() {
     background: ${colors.card};
     border: 1px solid ${colors.border};
     border-radius: 8px;
-    padding: 24px;
+    padding: 22px;
   }
-  .grid {
+  .grid-circle {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
     gap: 28px;
     align-items: center;
+  }
+  .grid-chart {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
   .canvas-col {
     display: flex;
@@ -1549,11 +1366,19 @@ function getCornerMathWatermarkHtml() {
     align-items: center;
     gap: 8px;
   }
-  canvas {
+  canvas.circle-canvas {
     width: 248px;
     height: 248px;
     display: block;
     cursor: crosshair;
+  }
+  canvas.chart-canvas {
+    width: 100%;
+    height: 240px;
+    display: block;
+    background: ${colors.alt};
+    border: 1px solid ${colors.border};
+    border-radius: 5px;
   }
   .hint {
     font-family: 'JetBrains Mono', monospace;
@@ -1562,23 +1387,8 @@ function getCornerMathWatermarkHtml() {
   }
   .controls { display: flex; flex-direction: column; gap: 14px; }
   .prompt { margin: 0; font-size: 13.5px; color: ${colors.secondary}; }
-  .presets { display: flex; flex-wrap: wrap; gap: 7px; }
-  .preset {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid ${colors.border};
-    background: transparent;
-    color: ${colors.secondary};
-    cursor: pointer;
-  }
-  .preset:hover, .preset.active {
-    border-color: ${colors.accent};
-    background: ${colors.accentSoft};
-    color: ${colors.accent};
-  }
-  .sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sliders.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slider-group { display: flex; flex-direction: column; gap: 4px; }
   .slider-head {
     display: flex;
@@ -1599,7 +1409,7 @@ function getCornerMathWatermarkHtml() {
     color: ${colors.muted};
   }
   .guess-input {
-    width: 58px;
+    width: 72px;
     padding: 6px 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
@@ -1638,7 +1448,8 @@ function getCornerMathWatermarkHtml() {
     font-size: 10.5px;
     color: ${colors.muted};
   }
-  .stats strong { display: block; font-size: 15px; color: ${colors.text}; margin-top: 2px; }
+  .stats.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats strong { display: block; font-size: 14.5px; color: ${colors.text}; margin-top: 2px; }
   footer {
     margin-top: 28px;
     padding-top: 12px;
@@ -1647,180 +1458,756 @@ function getCornerMathWatermarkHtml() {
     font-size: 11px;
     color: ${colors.muted};
   }
-  @media (max-width: 680px) {
-    .grid, .sliders { grid-template-columns: 1fr; }
+  @media (max-width: 700px) {
+    .grid-circle, .sliders, .sliders.two, .stats.four { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
   <header>
-    <h1>Poincaré Recurrence Minigame</h1>
-    <p class="sub">Circle Rotation on S&sup1; &middot; T(x) = (x + &alpha;) mod 1</p>
+    <h1>Minigames</h1>
   </header>
 
-  <div class="thm">
-    <strong>Poincaré Recurrence Theorem.</strong> Let (X, &#8492;, &mu;, T) be a measure-preserving dynamical system with &mu;(X) &lt; &infin;. Then, for every measurable set A &isin; &#8492;, almost every point x &isin; A returns to A infinitely often under the iterations of T.
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="poincare" role="tab" aria-selected="true">Poincaré Recurrence</button>
+    <button type="button" class="tab-btn" data-tab="hardy" role="tab" aria-selected="false">Hardy–Ramanujan</button>
+    <button type="button" class="tab-btn" data-tab="erdos" role="tab" aria-selected="false">Erdős–Kac</button>
+    <button type="button" class="tab-btn" data-tab="pnt" role="tab" aria-selected="false">Prime Number Theorem</button>
   </div>
 
-  <div class="lab">
-    <div class="grid">
-      <div class="canvas-col">
-        <canvas id="c" width="248" height="248"></canvas>
-        <span class="hint">Click on the circle to move x&#8320; and arc A</span>
-      </div>
-      <div class="controls">
-        <p class="prompt">Predict the first return step <strong>n</strong> when <strong>T<sup>n</sup>(x<sub>0</sub>)</strong> lands back inside arc <strong>A</strong>, then step or run the orbit. Watch how the empirical mean return time approaches Kac&rsquo;s Lemma value <strong>1/&mu;(A)</strong>.</p>
-        <div class="presets">
-          <button type="button" class="preset active" data-alpha="0.6180339">&phi;&supmin;&sup1;</button>
-          <button type="button" class="preset" data-alpha="0.4142135">&radic;2 &minus; 1</button>
-          <button type="button" class="preset" data-alpha="0.3183099">1/&pi;</button>
-          <button type="button" class="preset" data-alpha="0.2727273">3/11</button>
+  <!-- 1. POINCARÉ RECURRENCE -->
+  <section class="panel active" id="panel-poincare">
+    <div class="thm">
+      <strong>Poincaré Recurrence Theorem.</strong> Let (X, &#8492;, &mu;, T) be a measure-preserving dynamical system with &mu;(X) &lt; &infin;. Then, for every measurable set A &isin; &#8492;, almost every point x &isin; A returns to A infinitely often under the iterations of T.
+    </div>
+    <div class="lab">
+      <div class="grid-circle">
+        <div class="canvas-col">
+          <canvas id="p-canvas" class="circle-canvas" width="248" height="248"></canvas>
+          <span class="hint">Click on the circle to move x&#8320; and arc A</span>
         </div>
-        <div class="sliders">
-          <label class="slider-group">
-            <span class="slider-head"><span>Rotation &alpha;</span><strong id="av">0.618</strong></span>
-            <input type="range" id="as" min="0.05" max="0.95" step="0.001" value="0.618" />
-          </label>
-          <label class="slider-group">
-            <span class="slider-head"><span>Measure &mu;(A)</span><strong id="mv">0.18</strong></span>
-            <input type="range" id="ms" min="0.08" max="0.38" step="0.01" value="0.18" />
-          </label>
-        </div>
-        <div class="row">
-          <label class="guess-wrap"><span>Guess n:</span><input type="number" class="guess-input" id="gi" min="1" max="99" placeholder="?" /></label>
-          <button type="button" class="btn primary" id="pb">Play</button>
-          <button type="button" class="btn" id="sb">Step</button>
-          <button type="button" class="btn" id="rb">Reset</button>
-        </div>
-        <div class="status" id="st"></div>
-        <div class="stats">
-          <div>Step n<strong id="s1">0</strong></div>
-          <div>Returns<strong id="s2">0</strong></div>
-          <div>Mean / 1/&mu;(A)<strong id="s3">&mdash; / 5.6</strong></div>
+        <div class="controls">
+          <p class="prompt">Predict the first return step <strong>n</strong> when <strong>T<sup>n</sup>(x<sub>0</sub>)</strong> lands back inside arc <strong>A</strong>, then step or run the orbit. Watch the empirical mean return time approach Kac&rsquo;s Lemma value <strong>1/&mu;(A)</strong>.</p>
+          <div class="sliders">
+            <label class="slider-group">
+              <span class="slider-head"><span>Rotation &alpha;</span><strong id="p-av">0.618</strong></span>
+              <input type="range" id="p-as" min="0.05" max="0.95" step="0.001" value="0.618" />
+            </label>
+            <label class="slider-group">
+              <span class="slider-head"><span>Measure &mu;(A)</span><strong id="p-mv">0.18</strong></span>
+              <input type="range" id="p-ms" min="0.08" max="0.38" step="0.01" value="0.18" />
+            </label>
+            <label class="slider-group">
+              <span class="slider-head"><span>Speed</span><strong id="p-sv">4x</strong></span>
+              <input type="range" id="p-ss" min="1" max="20" step="1" value="4" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="guess-wrap"><span>Guess n:</span><input type="number" class="guess-input" id="p-gi" min="1" max="999" placeholder="?" /></label>
+            <button type="button" class="btn primary" id="p-pb">Play</button>
+            <button type="button" class="btn" id="p-sb">Step</button>
+            <button type="button" class="btn" id="p-rb">Reset</button>
+          </div>
+          <div class="status" id="p-st"></div>
+          <div class="stats">
+            <div>Step n<strong id="p-s1">0</strong></div>
+            <div>Returns<strong id="p-s2">0</strong></div>
+            <div>Mean / 1/&mu;(A)<strong id="p-s3">&mdash; / 5.6</strong></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <footer>${escapeHtml(d.name)} &bull; Interactive Dynamical Systems Demo</footer>
+  <!-- 2. HARDY-RAMANUJAN THEOREM -->
+  <section class="panel" id="panel-hardy">
+    <div class="thm">
+      <strong>Hardy–Ramanujan Theorem.</strong> The normal order of &omega;(n), the number of distinct prime factors of n, is log log n: for any &varepsilon; &gt; 0, almost all integers n satisfy |&omega;(n) &minus; log log n| &lt; (log log n)<sup>1/2 + &varepsilon;</sup>.
+    </div>
+    <div class="lab">
+      <div class="grid-chart">
+        <canvas id="hr-canvas" class="chart-canvas" width="800" height="240"></canvas>
+        <div class="controls">
+          <p class="prompt">Sample random integers <strong>n &le; N</strong> and watch <strong>&omega;(n)</strong> cluster tightly around <strong>log log n</strong> (dashed line). Challenge: guess <strong>&omega;(n)</strong> for a fresh random integer, or run the sampler to see the concentration band.</p>
+          <div class="sliders two">
+            <label class="slider-group">
+              <span class="slider-head"><span>Max N (10<sup>k</sup>)</span><strong id="hr-nv">10<sup>6</sup></strong></span>
+              <input type="range" id="hr-ns" min="3" max="8" step="1" value="6" />
+            </label>
+            <label class="slider-group">
+              <span class="slider-head"><span>Speed</span><strong id="hr-sv">5x</strong></span>
+              <input type="range" id="hr-ss" min="1" max="20" step="1" value="5" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="guess-wrap"><span>Guess &omega;(n):</span><input type="number" class="guess-input" id="hr-gi" min="1" max="20" placeholder="?" /></label>
+            <button type="button" class="btn primary" id="hr-pb">Run</button>
+            <button type="button" class="btn" id="hr-sb">Sample 1</button>
+            <button type="button" class="btn" id="hr-rb">Reset</button>
+          </div>
+          <div class="status" id="hr-st"></div>
+          <div class="stats four">
+            <div>Samples<strong id="hr-s1">0</strong></div>
+            <div>Last n &amp; &omega;(n)<strong id="hr-s2">&mdash;</strong></div>
+            <div>Mean &omega;(n) / log log N<strong id="hr-s3">&mdash;</strong></div>
+            <div>Within &plusmn;&radic;(log log n)<strong id="hr-s4">&mdash;</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ERDŐS-KAC THEOREM -->
+  <section class="panel" id="panel-erdos">
+    <div class="thm">
+      <strong>Erdős–Kac Theorem.</strong> For a uniformly random integer n &isin; {1, &hellip;, N}, the normalized count of distinct prime factors Z(n) = (&omega;(n) &minus; log log n) / &radic;(log log n) converges in distribution to the standard normal law &#8469;(0, 1) as N &rarr; &infin;.
+    </div>
+    <div class="lab">
+      <div class="grid-chart">
+        <canvas id="ek-canvas" class="chart-canvas" width="800" height="240"></canvas>
+        <div class="controls">
+          <p class="prompt">Watch the empirical histogram of <strong>Z(n)</strong> converge to the standard Gaussian bell curve (solid line). Challenge: predict whether the next sampled integer lands inside <strong>[&minus;1, 1]</strong> (theoretical: 68.3%) or outside.</p>
+          <div class="sliders two">
+            <label class="slider-group">
+              <span class="slider-head"><span>Max N (10<sup>k</sup>)</span><strong id="ek-nv">10<sup>7</sup></strong></span>
+              <input type="range" id="ek-ns" min="4" max="9" step="1" value="7" />
+            </label>
+            <label class="slider-group">
+              <span class="slider-head"><span>Speed</span><strong id="ek-sv">6x</strong></span>
+              <input type="range" id="ek-ss" min="1" max="20" step="1" value="6" />
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="ek-in">Bet |Z| &le; 1</button>
+            <button type="button" class="btn" id="ek-out">Bet |Z| &gt; 1</button>
+            <button type="button" class="btn primary" id="ek-pb">Run</button>
+            <button type="button" class="btn" id="ek-rb">Reset</button>
+          </div>
+          <div class="status" id="ek-st"></div>
+          <div class="stats four">
+            <div>Samples<strong id="ek-s1">0</strong></div>
+            <div>Empirical Mean<strong id="ek-s2">&mdash;</strong></div>
+            <div>Empirical Std Dev<strong id="ek-s3">&mdash;</strong></div>
+            <div>Inside [&minus;1, 1]<strong id="ek-s4">&mdash;</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRIME NUMBER THEOREM -->
+  <section class="panel" id="panel-pnt">
+    <div class="thm">
+      <strong>Prime Number Theorem.</strong> Let &pi;(x) denote the number of primes less than or equal to x. Then &pi;(x) ~ x / ln x as x &rarr; &infin;, with an even closer approximation given by the logarithmic integral li(x) = &int;<sub>2</sub><sup>x</sup> dt / ln t.
+    </div>
+    <div class="lab">
+      <div class="grid-chart">
+        <canvas id="pnt-canvas" class="chart-canvas" width="800" height="240"></canvas>
+        <div class="controls">
+          <p class="prompt">Sweep <strong>x</strong> upward to watch <strong>&pi;(x)</strong> (solid) race against <strong>x / ln x</strong> (dashed) and <strong>li(x)</strong> (dotted). Challenge: enter a guess for <strong>&pi;(X<sub>max</sub>)</strong> before running to test your intuition.</p>
+          <div class="sliders two">
+            <label class="slider-group">
+              <span class="slider-head"><span>Target X<sub>max</sub></span><strong id="pnt-xv">5000</strong></span>
+              <input type="range" id="pnt-xs" min="500" max="25000" step="500" value="5000" />
+            </label>
+            <label class="slider-group">
+              <span class="slider-head"><span>Speed</span><strong id="pnt-sv">6x</strong></span>
+              <input type="range" id="pnt-ss" min="1" max="20" step="1" value="6" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="guess-wrap"><span>Guess &pi;(X<sub>max</sub>):</span><input type="number" class="guess-input" id="pnt-gi" min="1" max="10000" placeholder="?" /></label>
+            <button type="button" class="btn primary" id="pnt-pb">Run</button>
+            <button type="button" class="btn" id="pnt-rb">Reset</button>
+          </div>
+          <div class="status" id="pnt-st"></div>
+          <div class="stats four">
+            <div>Current x<strong id="pnt-s1">2</strong></div>
+            <div>&pi;(x)<strong id="pnt-s2">1</strong></div>
+            <div>x / ln x<strong id="pnt-s3">2.9</strong></div>
+            <div>Ratio &pi;(x) / (x/ln x)<strong id="pnt-s4">&mdash;</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
   (function () {
-    var canvas = document.getElementById('c');
-    var ctx = canvas.getContext('2d');
-    var as = document.getElementById('as'), ms = document.getElementById('ms');
-    var av = document.getElementById('av'), mv = document.getElementById('mv');
-    var gi = document.getElementById('gi'), pb = document.getElementById('pb');
-    var sb = document.getElementById('sb'), rb = document.getElementById('rb');
-    var st = document.getElementById('st'), s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
-    var presets = document.querySelectorAll('.preset');
     var ACCENT = ${JSON.stringify(colors.accent)};
     var STRONG = ${JSON.stringify(colors.strong)};
     var MUTED = ${JSON.stringify(colors.muted)};
     var CARD = ${JSON.stringify(colors.card)};
+    var BORDER = ${JSON.stringify(colors.border)};
+    var TEXT = ${JSON.stringify(colors.text)};
 
-    var state = { alpha: 0.6180339, arcLen: 0.18, x0: 0, x: 0, step: 0, returns: 0, firstReturn: null, lastReturn: 0, gaps: [], trail: [0], hit: false, timer: null };
-    function mod1(v) { return ((v % 1) + 1) % 1; }
-    function inArc(p) { var d = Math.abs(mod1(p) - mod1(state.x0)); return Math.min(d, 1 - d) <= state.arcLen / 2 + 1e-9; }
-    function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Play'; }
-    function stats() {
-      s1.textContent = String(state.step);
-      s2.textContent = String(state.returns);
-      var kac = (1 / state.arcLen).toFixed(1);
-      if (state.gaps.length) {
-        var avg = (state.gaps.reduce(function (a, b) { return a + b; }, 0) / state.gaps.length).toFixed(1);
-        s3.textContent = avg + ' / ' + kac;
-      } else {
-        s3.textContent = '— / ' + kac;
-      }
-    }
-    function draw() {
-      var dpr = window.devicePixelRatio || 1, sz = 248;
-      if (canvas.width !== sz * dpr) { canvas.width = sz * dpr; canvas.height = sz * dpr; }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, sz, sz);
-      var cx = sz / 2, cy = sz / 2, r = 96;
-      var toRad = function (v) { return v * Math.PI * 2 - Math.PI / 2; };
-      var a1 = toRad(state.x0 - state.arcLen / 2), a2 = toRad(state.x0 + state.arcLen / 2);
-
-      ctx.save();
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a1, a2); ctx.closePath();
-      ctx.fillStyle = ACCENT; ctx.globalAlpha = state.hit ? 0.22 : 0.12; ctx.fill();
-      ctx.restore();
-
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = STRONG; ctx.lineWidth = 1.4; ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, r, a1, a2); ctx.strokeStyle = ACCENT; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
-
-      for (var i = 1; i < state.trail.length; i++) {
-        var t1 = toRad(state.trail[i - 1]), t2 = toRad(state.trail[i]);
-        ctx.beginPath(); ctx.moveTo(cx + r * Math.cos(t1), cy + r * Math.sin(t1)); ctx.lineTo(cx + r * Math.cos(t2), cy + r * Math.sin(t2));
-        ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.08 + 0.34 * (i / state.trail.length); ctx.lineWidth = 1.1; ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      var a0 = toRad(state.x0);
-      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a0), cy + r * Math.sin(a0), 4, 0, Math.PI * 2);
-      ctx.fillStyle = CARD; ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.8; ctx.fill(); ctx.stroke();
-
-      var ac = toRad(state.x), px = cx + r * Math.cos(ac), py = cy + r * Math.sin(ac);
-      if (state.hit) {
-        ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.8; ctx.stroke(); ctx.globalAlpha = 1;
-      }
-      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fillStyle = ACCENT; ctx.fill();
-
-      ctx.fillStyle = MUTED; ctx.font = "500 11px 'JetBrains Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('A', cx + (r + 15) * Math.cos(a0), cy + (r + 15) * Math.sin(a0));
-    }
-    function step() {
-      state.step += 1;
-      state.x = mod1(state.x + state.alpha);
-      state.trail.push(state.x);
-      if (state.trail.length > 36) state.trail.shift();
-      if (inArc(state.x)) {
-        state.hit = true; state.returns += 1;
-        state.gaps.push(state.step - state.lastReturn);
-        state.lastReturn = state.step;
-        if (state.firstReturn === null) {
-          state.firstReturn = state.step;
-          var g = parseInt(gi.value, 10);
-          if (!isNaN(g) && g > 0) {
-            st.textContent = (g === state.firstReturn)
-              ? 'Spot on! First return to A at n = ' + state.firstReturn + '.'
-              : 'First return at n = ' + state.firstReturn + ' (you guessed ' + g + ').';
-          } else {
-            st.textContent = 'Returned to A at n = ' + state.firstReturn + ' — guaranteed infinitely often!';
-          }
+    function countOmega(n) {
+      var c = 0, x = n;
+      if (x % 2 === 0) { c++; while (x % 2 === 0) x = Math.floor(x / 2); }
+      for (var d = 3; d * d <= x; d += 2) {
+        if (x % d === 0) {
+          c++;
+          while (x % d === 0) x = Math.floor(x / d);
         }
-      } else { state.hit = false; }
-      stats(); draw();
+      }
+      if (x > 1) c++;
+      return c;
     }
-    function reset(clearMsg) {
-      stop(); state.x = state.x0; state.step = 0; state.returns = 0; state.firstReturn = null; state.lastReturn = 0; state.gaps = []; state.trail = [state.x0]; state.hit = false;
-      if (clearMsg) st.textContent = '';
-      stats(); draw();
+
+    function speedToMs(v) {
+      return Math.max(18, Math.round(520 / v));
     }
-    sb.addEventListener('click', step);
-    rb.addEventListener('click', function () { reset(true); });
-    pb.addEventListener('click', function () {
-      if (state.timer) { stop(); } else { pb.textContent = 'Pause'; step(); state.timer = setInterval(step, 260); }
-    });
-    as.addEventListener('input', function () { state.alpha = parseFloat(as.value); av.textContent = state.alpha.toFixed(3); presets.forEach(function (b) { b.classList.remove('active'); }); reset(true); });
-    ms.addEventListener('input', function () { state.arcLen = parseFloat(ms.value); mv.textContent = state.arcLen.toFixed(2); reset(true); });
-    presets.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = parseFloat(b.getAttribute('data-alpha'));
-        state.alpha = v; as.value = v.toFixed(3); av.textContent = v.toFixed(3);
-        presets.forEach(function (x) { x.classList.toggle('active', x === b); });
-        reset(true);
+
+    var stoppers = [];
+
+    /* --- TAB SWITCHER --- */
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stoppers.forEach(function (fn) { fn(); });
+        var target = btn.getAttribute('data-tab');
+        tabBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('active', p.id === 'panel-' + target);
+        });
+        window.dispatchEvent(new Event('resize'));
       });
     });
-    canvas.addEventListener('click', function (e) {
-      var rect = canvas.getBoundingClientRect();
-      var ang = Math.atan2(e.clientY - rect.top - rect.height / 2, e.clientX - rect.left - rect.width / 2) + Math.PI / 2;
-      state.x0 = mod1(ang / (Math.PI * 2));
-      reset(true);
-    });
-    stats(); draw();
+
+    /* =====================================================================
+       1. POINCARÉ RECURRENCE
+       ===================================================================== */
+    (function () {
+      var canvas = document.getElementById('p-canvas'), ctx = canvas.getContext('2d');
+      var as = document.getElementById('p-as'), ms = document.getElementById('p-ms'), ss = document.getElementById('p-ss');
+      var av = document.getElementById('p-av'), mv = document.getElementById('p-mv'), sv = document.getElementById('p-sv');
+      var gi = document.getElementById('p-gi'), pb = document.getElementById('p-pb'), sb = document.getElementById('p-sb'), rb = document.getElementById('p-rb');
+      var st = document.getElementById('p-st'), s1 = document.getElementById('p-s1'), s2 = document.getElementById('p-s2'), s3 = document.getElementById('p-s3');
+
+      var state = { alpha: 0.618, arcLen: 0.18, speed: 4, x0: 0, x: 0, step: 0, returns: 0, firstReturn: null, lastReturn: 0, gaps: [], trail: [0], hit: false, timer: null };
+      function mod1(v) { return ((v % 1) + 1) % 1; }
+      function inArc(p) { var d = Math.abs(mod1(p) - mod1(state.x0)); return Math.min(d, 1 - d) <= state.arcLen / 2 + 1e-9; }
+      function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Play'; }
+      stoppers.push(stop);
+
+      function stats() {
+        s1.textContent = String(state.step);
+        s2.textContent = String(state.returns);
+        var kac = (1 / state.arcLen).toFixed(1);
+        s3.textContent = state.gaps.length
+          ? (state.gaps.reduce(function (a, b) { return a + b; }, 0) / state.gaps.length).toFixed(1) + ' / ' + kac
+          : '— / ' + kac;
+      }
+      function draw() {
+        var dpr = window.devicePixelRatio || 1, sz = 248;
+        if (canvas.width !== sz * dpr) { canvas.width = sz * dpr; canvas.height = sz * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, sz, sz);
+        var cx = sz / 2, cy = sz / 2, r = 96;
+        var toRad = function (v) { return v * Math.PI * 2 - Math.PI / 2; };
+        var a1 = toRad(state.x0 - state.arcLen / 2), a2 = toRad(state.x0 + state.arcLen / 2);
+
+        ctx.save();
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a1, a2); ctx.closePath();
+        ctx.fillStyle = ACCENT; ctx.globalAlpha = state.hit ? 0.22 : 0.12; ctx.fill();
+        ctx.restore();
+
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = STRONG; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r, a1, a2); ctx.strokeStyle = ACCENT; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
+
+        for (var i = 1; i < state.trail.length; i++) {
+          var t1 = toRad(state.trail[i - 1]), t2 = toRad(state.trail[i]);
+          ctx.beginPath(); ctx.moveTo(cx + r * Math.cos(t1), cy + r * Math.sin(t1)); ctx.lineTo(cx + r * Math.cos(t2), cy + r * Math.sin(t2));
+          ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.08 + 0.34 * (i / state.trail.length); ctx.lineWidth = 1.1; ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        var a0 = toRad(state.x0);
+        ctx.beginPath(); ctx.arc(cx + r * Math.cos(a0), cy + r * Math.sin(a0), 4, 0, Math.PI * 2);
+        ctx.fillStyle = CARD; ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.8; ctx.fill(); ctx.stroke();
+
+        var ac = toRad(state.x), px = cx + r * Math.cos(ac), py = cy + r * Math.sin(ac);
+        if (state.hit) {
+          ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.strokeStyle = ACCENT; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.8; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fillStyle = ACCENT; ctx.fill();
+
+        ctx.fillStyle = MUTED; ctx.font = "500 11px 'JetBrains Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('A', cx + (r + 15) * Math.cos(a0), cy + (r + 15) * Math.sin(a0));
+      }
+      function step() {
+        state.step += 1;
+        state.x = mod1(state.x + state.alpha);
+        state.trail.push(state.x);
+        if (state.trail.length > 36) state.trail.shift();
+        if (inArc(state.x)) {
+          state.hit = true; state.returns += 1;
+          state.gaps.push(state.step - state.lastReturn);
+          state.lastReturn = state.step;
+          if (state.firstReturn === null) {
+            state.firstReturn = state.step;
+            var g = parseInt(gi.value, 10);
+            if (!isNaN(g) && g > 0) {
+              st.textContent = (g === state.firstReturn)
+                ? 'Spot on! First return to A at n = ' + state.firstReturn + '.'
+                : 'First return at n = ' + state.firstReturn + ' (you guessed ' + g + ').';
+            } else {
+              st.textContent = 'Returned to A at n = ' + state.firstReturn + ' — guaranteed infinitely often!';
+            }
+          }
+        } else { state.hit = false; }
+        stats(); draw();
+      }
+      function reset(clearMsg) {
+        stop(); state.x = state.x0; state.step = 0; state.returns = 0; state.firstReturn = null; state.lastReturn = 0; state.gaps = []; state.trail = [state.x0]; state.hit = false;
+        if (clearMsg) st.textContent = '';
+        stats(); draw();
+      }
+      sb.addEventListener('click', step);
+      rb.addEventListener('click', function () { reset(true); });
+      pb.addEventListener('click', function () {
+        if (state.timer) { stop(); }
+        else { pb.textContent = 'Pause'; step(); state.timer = setInterval(step, speedToMs(state.speed)); }
+      });
+      as.addEventListener('input', function () { state.alpha = parseFloat(as.value); av.textContent = state.alpha.toFixed(3); reset(true); });
+      ms.addEventListener('input', function () { state.arcLen = parseFloat(ms.value); mv.textContent = state.arcLen.toFixed(2); reset(true); });
+      ss.addEventListener('input', function () {
+        state.speed = parseInt(ss.value, 10);
+        sv.textContent = state.speed + 'x';
+        if (state.timer) { clearInterval(state.timer); state.timer = setInterval(step, speedToMs(state.speed)); }
+      });
+      canvas.addEventListener('click', function (e) {
+        var rect = canvas.getBoundingClientRect();
+        var ang = Math.atan2(e.clientY - rect.top - rect.height / 2, e.clientX - rect.left - rect.width / 2) + Math.PI / 2;
+        state.x0 = mod1(ang / (Math.PI * 2));
+        reset(true);
+      });
+      stats(); draw();
+    })();
+
+    /* =====================================================================
+       2. HARDY–RAMANUJAN THEOREM
+       ===================================================================== */
+    (function () {
+      var canvas = document.getElementById('hr-canvas'), ctx = canvas.getContext('2d');
+      var ns = document.getElementById('hr-ns'), ss = document.getElementById('hr-ss');
+      var nv = document.getElementById('hr-nv'), sv = document.getElementById('hr-sv');
+      var gi = document.getElementById('hr-gi'), pb = document.getElementById('hr-pb'), sb = document.getElementById('hr-sb'), rb = document.getElementById('hr-rb');
+      var st = document.getElementById('hr-st'), s1 = document.getElementById('hr-s1'), s2 = document.getElementById('hr-s2'), s3 = document.getElementById('hr-s3'), s4 = document.getElementById('hr-s4');
+
+      var state = { exp: 6, speed: 5, points: [], sumOmega: 0, inBand: 0, timer: null };
+      function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Run'; }
+      stoppers.push(stop);
+
+      function draw() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = canvas.clientWidth || 760, h = 240;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        var padL = 42, padR = 16, padT = 18, padB = 28;
+        var pw = w - padL - padR, ph = h - padT - padB;
+        var maxY = 10;
+        var maxN = Math.pow(10, state.exp);
+        var llN = Math.log(Math.log(maxN));
+        var sd = Math.sqrt(llN);
+
+        function yOf(v) { return padT + ph * (1 - Math.min(maxY, Math.max(0, v)) / maxY); }
+
+        // Concentration band [log log N - sqrt, + sqrt]
+        ctx.fillStyle = ACCENT;
+        ctx.globalAlpha = 0.09;
+        var yTop = yOf(llN + sd), yBot = yOf(llN - sd);
+        ctx.fillRect(padL, yTop, pw, yBot - yTop);
+        ctx.globalAlpha = 1;
+
+        // Grid & axes
+        ctx.strokeStyle = BORDER; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        ctx.fillStyle = MUTED; ctx.font = "10px 'JetBrains Mono', monospace"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        for (var y = 0; y <= maxY; y += 2) {
+          ctx.fillText(String(y), padL - 7, yOf(y));
+        }
+
+        // Dashed line at log log N
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, yOf(llN)); ctx.lineTo(padL + pw, yOf(llN)); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = ACCENT; ctx.textAlign = 'left';
+        ctx.fillText('log log N = ' + llN.toFixed(2), padL + 8, Math.max(padT + 10, yOf(llN) - 10));
+
+        // Plot recent sampled points
+        var pts = state.points;
+        var nPts = pts.length;
+        for (var i = 0; i < nPts; i++) {
+          var x = padL + (nPts === 1 ? pw * 0.5 : (i / Math.max(1, nPts - 1)) * pw);
+          var py = yOf(pts[i].w);
+          ctx.beginPath();
+          ctx.arc(x, py, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = pts[i].ok ? ACCENT : MUTED;
+          ctx.globalAlpha = pts[i].ok ? 0.85 : 0.45;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function sampleOne(checkGuess) {
+        var maxN = Math.pow(10, state.exp);
+        var n = Math.floor(Math.random() * (maxN - 20)) + 20;
+        var w = countOmega(n);
+        var ll = Math.log(Math.log(n));
+        var ok = Math.abs(w - ll) <= Math.sqrt(ll);
+        state.sumOmega += w;
+        if (ok) state.inBand += 1;
+        state.points.push({ n: n, w: w, ok: ok });
+        if (state.points.length > 220) state.points.shift();
+
+        var total = parseInt(s1.textContent, 10) + 1;
+        s1.textContent = String(total);
+        s2.textContent = n.toLocaleString() + ' → ' + w;
+        s3.textContent = (state.sumOmega / total).toFixed(2) + ' / ' + Math.log(Math.log(maxN)).toFixed(2);
+        s4.textContent = ((state.inBand / total) * 100).toFixed(1) + '%';
+
+        if (checkGuess) {
+          var g = parseInt(gi.value, 10);
+          if (!isNaN(g) && g > 0) {
+            st.textContent = (g === w)
+              ? 'Exact! n = ' + n.toLocaleString() + ' has ω(n) = ' + w + ' (log log n ≈ ' + ll.toFixed(2) + ').'
+              : 'n = ' + n.toLocaleString() + ' has ω(n) = ' + w + ' (you guessed ' + g + ', log log n ≈ ' + ll.toFixed(2) + ').';
+          } else {
+            st.textContent = 'Sampled n = ' + n.toLocaleString() + ' with ω(n) = ' + w + ' (log log n ≈ ' + ll.toFixed(2) + ').';
+          }
+        }
+        draw();
+      }
+
+      function reset() {
+        stop();
+        state.points = []; state.sumOmega = 0; state.inBand = 0;
+        s1.textContent = '0'; s2.textContent = '—'; s3.textContent = '—'; s4.textContent = '—';
+        st.textContent = '';
+        draw();
+      }
+
+      sb.addEventListener('click', function () { sampleOne(true); });
+      rb.addEventListener('click', reset);
+      pb.addEventListener('click', function () {
+        if (state.timer) { stop(); }
+        else {
+          pb.textContent = 'Pause';
+          sampleOne(false);
+          state.timer = setInterval(function () { sampleOne(false); }, speedToMs(state.speed));
+        }
+      });
+      ns.addEventListener('input', function () {
+        state.exp = parseInt(ns.value, 10);
+        nv.innerHTML = '10<sup>' + state.exp + '</sup>';
+        reset();
+      });
+      ss.addEventListener('input', function () {
+        state.speed = parseInt(ss.value, 10);
+        sv.textContent = state.speed + 'x';
+        if (state.timer) { clearInterval(state.timer); state.timer = setInterval(function () { sampleOne(false); }, speedToMs(state.speed)); }
+      });
+      window.addEventListener('resize', draw);
+      draw();
+    })();
+
+    /* =====================================================================
+       3. ERDŐS–KAC THEOREM
+       ===================================================================== */
+    (function () {
+      var canvas = document.getElementById('ek-canvas'), ctx = canvas.getContext('2d');
+      var ns = document.getElementById('ek-ns'), ss = document.getElementById('ek-ss');
+      var nv = document.getElementById('ek-nv'), sv = document.getElementById('ek-sv');
+      var btnIn = document.getElementById('ek-in'), btnOut = document.getElementById('ek-out');
+      var pb = document.getElementById('ek-pb'), rb = document.getElementById('ek-rb');
+      var st = document.getElementById('ek-st'), s1 = document.getElementById('ek-s1'), s2 = document.getElementById('ek-s2'), s3 = document.getElementById('ek-s3'), s4 = document.getElementById('ek-s4');
+
+      var BINS = 24, ZMIN = -3.5, ZMAX = 3.5;
+      var state = { exp: 7, speed: 6, count: 0, sumZ: 0, sumZ2: 0, inside1: 0, bins: new Array(BINS).fill(0), timer: null };
+      function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Run'; }
+      stoppers.push(stop);
+
+      function draw() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = canvas.clientWidth || 760, h = 240;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        var padL = 36, padR = 16, padT = 18, padB = 28;
+        var pw = w - padL - padR, ph = h - padT - padB;
+        var binW = (ZMAX - ZMIN) / BINS;
+        var maxDensity = 0.52;
+
+        // Axes
+        ctx.strokeStyle = BORDER; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Histogram bars
+        if (state.count > 0) {
+          for (var i = 0; i < BINS; i++) {
+            var dens = state.bins[i] / (state.count * binW);
+            var barH = Math.min(ph, (dens / maxDensity) * ph);
+            var bx = padL + (i / BINS) * pw;
+            var bw = (pw / BINS) - 1.5;
+            ctx.fillStyle = ACCENT;
+            ctx.globalAlpha = 0.28;
+            ctx.fillRect(bx, padT + ph - barH, bw, barH);
+            ctx.globalAlpha = 0.85;
+            ctx.strokeStyle = ACCENT;
+            ctx.strokeRect(bx, padT + ph - barH, bw, barH);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Standard normal curve
+        ctx.beginPath();
+        for (var px = 0; px <= pw; px += 3) {
+          var z = ZMIN + (px / pw) * (ZMAX - ZMIN);
+          var pdf = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+          var py = padT + ph - (pdf / maxDensity) * ph;
+          if (px === 0) ctx.moveTo(padL + px, py); else ctx.lineTo(padL + px, py);
+        }
+        ctx.strokeStyle = TEXT; ctx.lineWidth = 2; ctx.stroke();
+
+        // X-axis labels
+        ctx.fillStyle = MUTED; ctx.font = "10px 'JetBrains Mono', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        [-3, -2, -1, 0, 1, 2, 3].forEach(function (z) {
+          var x = padL + ((z - ZMIN) / (ZMAX - ZMIN)) * pw;
+          ctx.fillText(String(z), x, padT + ph + 7);
+        });
+      }
+
+      function addSample(betType) {
+        var maxN = Math.pow(10, state.exp);
+        var batch = betType ? 1 : Math.min(25, state.speed * 2);
+        var lastN = 0, lastZ = 0;
+        for (var k = 0; k < batch; k++) {
+          var n = Math.floor(Math.random() * (maxN - 100)) + 100;
+          var w = countOmega(n);
+          var ll = Math.log(Math.log(n));
+          var z = (w - ll) / Math.sqrt(ll);
+          state.count += 1;
+          state.sumZ += z;
+          state.sumZ2 += z * z;
+          if (Math.abs(z) <= 1) state.inside1 += 1;
+          var bi = Math.floor((z - ZMIN) / ((ZMAX - ZMIN) / BINS));
+          if (bi >= 0 && bi < BINS) state.bins[bi] += 1;
+          lastN = n; lastZ = z;
+        }
+        var mean = state.sumZ / state.count;
+        var variance = Math.max(0, state.sumZ2 / state.count - mean * mean);
+        s1.textContent = state.count.toLocaleString();
+        s2.textContent = mean.toFixed(3);
+        s3.textContent = Math.sqrt(variance).toFixed(3);
+        s4.textContent = ((state.inside1 / state.count) * 100).toFixed(1) + '%';
+
+        if (betType) {
+          var isIn = Math.abs(lastZ) <= 1;
+          var won = (betType === 'in' && isIn) || (betType === 'out' && !isIn);
+          st.textContent = (won ? 'Correct! ' : 'Missed! ') + 'n = ' + lastN.toLocaleString() + ' gave Z(n) = ' + lastZ.toFixed(2) + '.';
+        }
+        draw();
+      }
+
+      function reset() {
+        stop();
+        state.count = 0; state.sumZ = 0; state.sumZ2 = 0; state.inside1 = 0;
+        state.bins = new Array(BINS).fill(0);
+        s1.textContent = '0'; s2.textContent = '—'; s3.textContent = '—'; s4.textContent = '—';
+        st.textContent = '';
+        draw();
+      }
+
+      btnIn.addEventListener('click', function () { addSample('in'); });
+      btnOut.addEventListener('click', function () { addSample('out'); });
+      rb.addEventListener('click', reset);
+      pb.addEventListener('click', function () {
+        if (state.timer) { stop(); }
+        else {
+          pb.textContent = 'Pause';
+          addSample(null);
+          state.timer = setInterval(function () { addSample(null); }, speedToMs(state.speed));
+        }
+      });
+      ns.addEventListener('input', function () {
+        state.exp = parseInt(ns.value, 10);
+        nv.innerHTML = '10<sup>' + state.exp + '</sup>';
+        reset();
+      });
+      ss.addEventListener('input', function () {
+        state.speed = parseInt(ss.value, 10);
+        sv.textContent = state.speed + 'x';
+        if (state.timer) { clearInterval(state.timer); state.timer = setInterval(function () { addSample(null); }, speedToMs(state.speed)); }
+      });
+      window.addEventListener('resize', draw);
+      draw();
+    })();
+
+    /* =====================================================================
+       4. PRIME NUMBER THEOREM
+       ===================================================================== */
+    (function () {
+      var canvas = document.getElementById('pnt-canvas'), ctx = canvas.getContext('2d');
+      var xs = document.getElementById('pnt-xs'), ss = document.getElementById('pnt-ss');
+      var xv = document.getElementById('pnt-xv'), sv = document.getElementById('pnt-sv');
+      var gi = document.getElementById('pnt-gi'), pb = document.getElementById('pnt-pb'), rb = document.getElementById('pnt-rb');
+      var st = document.getElementById('pnt-st'), s1 = document.getElementById('pnt-s1'), s2 = document.getElementById('pnt-s2'), s3 = document.getElementById('pnt-s3'), s4 = document.getElementById('pnt-s4');
+
+      // Precompute sieve up to 25000
+      var LIMIT = 25000;
+      var isPrime = new Uint8Array(LIMIT + 1);
+      isPrime.fill(1); isPrime[0] = 0; isPrime[1] = 0;
+      for (var p = 2; p * p <= LIMIT; p++) {
+        if (isPrime[p]) { for (var m = p * p; m <= LIMIT; m += p) isPrime[m] = 0; }
+      }
+      var piArr = new Int32Array(LIMIT + 1);
+      var liArr = new Float64Array(LIMIT + 1);
+      var runPi = 0, runLi = 0;
+      for (var n = 2; n <= LIMIT; n++) {
+        if (isPrime[n]) runPi++;
+        piArr[n] = runPi;
+        if (n >= 3) runLi += 1 / Math.log(n - 0.5);
+        liArr[n] = runLi;
+      }
+
+      var state = { maxX: 5000, speed: 6, curX: 2, timer: null };
+      function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } pb.textContent = 'Run'; }
+      stoppers.push(stop);
+
+      function draw() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = canvas.clientWidth || 760, h = 240;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        var padL = 48, padR = 16, padT = 18, padB = 28;
+        var pw = w - padL - padR, ph = h - padT - padB;
+        var maxY = Math.max(10, liArr[state.maxX] * 1.08);
+
+        function xOf(v) { return padL + ((v - 2) / Math.max(1, state.maxX - 2)) * pw; }
+        function yOf(v) { return padT + ph * (1 - v / maxY); }
+
+        ctx.strokeStyle = BORDER; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Legend
+        ctx.font = "10px 'JetBrains Mono', monospace"; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillStyle = ACCENT; ctx.fillText('— π(x)', padL + 10, padT + 4);
+        ctx.fillStyle = MUTED; ctx.fillText('-- x/ln x', padL + 74, padT + 4);
+        ctx.fillStyle = TEXT; ctx.fillText('·· li(x)', padL + 150, padT + 4);
+
+        var steps = 160;
+        var endX = state.curX;
+
+        // li(x) dotted
+        ctx.save();
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = TEXT; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (var i = 0; i <= steps; i++) {
+          var xvVal = Math.max(2, Math.round(2 + (endX - 2) * (i / steps)));
+          if (i === 0) ctx.moveTo(xOf(xvVal), yOf(liArr[xvVal])); else ctx.lineTo(xOf(xvVal), yOf(liArr[xvVal]));
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // x / ln x dashed
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = MUTED; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (var j = 0; j <= steps; j++) {
+          var xj = Math.max(3, Math.round(2 + (endX - 2) * (j / steps)));
+          var yj = xj / Math.log(xj);
+          if (j === 0) ctx.moveTo(xOf(xj), yOf(yj)); else ctx.lineTo(xOf(xj), yOf(yj));
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // pi(x) solid
+        ctx.strokeStyle = ACCENT; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (var k = 0; k <= steps; k++) {
+          var xk = Math.max(2, Math.round(2 + (endX - 2) * (k / steps)));
+          if (k === 0) ctx.moveTo(xOf(xk), yOf(piArr[xk])); else ctx.lineTo(xOf(xk), yOf(piArr[xk]));
+        }
+        ctx.stroke();
+      }
+
+      function updateStats() {
+        var x = state.curX;
+        var pi = piArr[x];
+        var approx = x > 2 ? x / Math.log(x) : 2.9;
+        s1.textContent = x.toLocaleString();
+        s2.textContent = pi.toLocaleString();
+        s3.textContent = approx.toFixed(1);
+        s4.textContent = x > 10 ? (pi / approx).toFixed(4) : '—';
+      }
+
+      function tick() {
+        var inc = Math.max(12, Math.round((state.maxX / 140) * (state.speed / 4)));
+        state.curX = Math.min(state.maxX, state.curX + inc);
+        updateStats();
+        draw();
+        if (state.curX >= state.maxX) {
+          stop();
+          var truePi = piArr[state.maxX];
+          var g = parseInt(gi.value, 10);
+          if (!isNaN(g) && g > 0) {
+            var err = Math.abs(g - truePi);
+            st.textContent = 'Finished! π(' + state.maxX.toLocaleString() + ') = ' + truePi.toLocaleString() + ' (your guess was off by ' + err.toLocaleString() + ').';
+          } else {
+            st.textContent = 'Reached X = ' + state.maxX.toLocaleString() + ': π(X) = ' + truePi.toLocaleString() + ', li(X) ≈ ' + liArr[state.maxX].toFixed(1) + '.';
+          }
+        }
+      }
+
+      function reset() {
+        stop();
+        state.curX = 2;
+        st.textContent = '';
+        updateStats();
+        draw();
+      }
+
+      rb.addEventListener('click', reset);
+      pb.addEventListener('click', function () {
+        if (state.timer) { stop(); }
+        else {
+          if (state.curX >= state.maxX) state.curX = 2;
+          pb.textContent = 'Pause';
+          tick();
+          state.timer = setInterval(tick, speedToMs(state.speed));
+        }
+      });
+      xs.addEventListener('input', function () {
+        state.maxX = parseInt(xs.value, 10);
+        xv.textContent = state.maxX.toLocaleString();
+        reset();
+      });
+      ss.addEventListener('input', function () {
+        state.speed = parseInt(ss.value, 10);
+        sv.textContent = state.speed + 'x';
+        if (state.timer) { clearInterval(state.timer); state.timer = setInterval(tick, speedToMs(state.speed)); }
+      });
+      window.addEventListener('resize', draw);
+      updateStats();
+      draw();
+    })();
   })();
   <\/script>
 </body>
@@ -1916,7 +2303,7 @@ function getCornerMathWatermarkHtml() {
       <div class="theorem">
         <div><strong>${d.theorem.title}</strong> <em>${d.theorem.body}</em></div>
         <div class="theorem-footer">
-          <a href="#recurrence-minigame" data-open-minigame>Minigame</a>
+          <a href="#minigames" data-open-minigame>Minigame</a>
         </div>
       </div>
 
@@ -2096,64 +2483,7 @@ function getCornerMathWatermarkHtml() {
                     <span class="thm-body">${d.theorem.body}</span>
                   </div>
                   <div class="theorem-footer">
-                    <a href="#recurrence-minigame" class="thm-minigame-link" data-open-minigame>Minigame</a>
-                    <button type="button" class="thm-toggle-btn" id="recToggleBtn" aria-expanded="false" aria-controls="recurrenceLab">Interactive demo</button>
-                  </div>
-                </div>
-
-                <!-- Interactive Poincaré Recurrence Mini-Game (Collapsible) -->
-                <div class="recurrence-lab" id="recurrenceLab" aria-label="Interactive Poincaré Recurrence mini-game">
-                  <div class="rec-header">
-                    <span class="rec-label">Recurrence Game &middot; Circle Rotation on S&sup1;</span>
-                    <span class="rec-formula">T(x) = (x + &alpha;) mod 1</span>
-                  </div>
-                  <div class="rec-body">
-                    <div class="rec-canvas-wrap">
-                      <canvas class="rec-canvas" id="recCanvas" width="168" height="168" title="Click on the circle to move x₀ and arc A"></canvas>
-                      <span class="rec-hint">Click circle to move A</span>
-                    </div>
-
-                    <div class="rec-controls">
-                      <p class="rec-prompt">
-                        Predict the first return step <strong>n</strong> when <strong>T<sup>n</sup>(x<sub>0</sub>)</strong> lands back inside arc <strong>A</strong>, then step or run the orbit.
-                      </p>
-
-                      <div class="rec-presets" role="group" aria-label="Rotation angle presets">
-                        <button type="button" class="rec-preset-btn active" data-alpha="0.6180339">&phi;&supmin;&sup1;</button>
-                        <button type="button" class="rec-preset-btn" data-alpha="0.4142135">&radic;2 &minus; 1</button>
-                        <button type="button" class="rec-preset-btn" data-alpha="0.3183099">1/&pi;</button>
-                        <button type="button" class="rec-preset-btn" data-alpha="0.2727273">3/11</button>
-                      </div>
-
-                      <div class="rec-sliders">
-                        <label class="rec-slider-group">
-                          <span class="rec-slider-head"><span>Rotation &alpha;</span><strong id="recAlphaVal">0.618</strong></span>
-                          <input type="range" id="recAlphaSlider" min="0.05" max="0.95" step="0.001" value="0.618" />
-                        </label>
-                        <label class="rec-slider-group">
-                          <span class="rec-slider-head"><span>Measure &mu;(A)</span><strong id="recArcVal">0.18</strong></span>
-                          <input type="range" id="recArcSlider" min="0.08" max="0.38" step="0.01" value="0.18" />
-                        </label>
-                      </div>
-
-                      <div class="rec-game-row">
-                        <label class="rec-guess-wrap">
-                          <span>Guess n:</span>
-                          <input type="number" class="rec-guess-input" id="recGuessInput" min="1" max="99" placeholder="?" />
-                        </label>
-                        <button type="button" class="rec-btn primary" id="recPlayBtn">Play</button>
-                        <button type="button" class="rec-btn" id="recStepBtn">Step</button>
-                        <button type="button" class="rec-btn" id="recResetBtn">Reset</button>
-                      </div>
-
-                      <div class="rec-status" id="recStatus"></div>
-
-                      <div class="rec-stats">
-                        <div class="rec-stat">Step n<strong id="recStepStat">0</strong></div>
-                        <div class="rec-stat">Returns<strong id="recReturnStat">0</strong></div>
-                        <div class="rec-stat">Mean / 1/&mu;(A)<strong id="recMeanStat">&mdash; / 5.6</strong></div>
-                      </div>
-                    </div>
+                    <a href="#minigames" class="thm-minigame-link" data-open-minigame>Minigame</a>
                   </div>
                 </div>
 
@@ -2201,7 +2531,6 @@ function getCornerMathWatermarkHtml() {
                     <div class="interest-card">
                       <div class="interest-card-top">
                         <h3 class="card-title">${item.title}</h3>
-                        ${getInterestGlyphSvg(item.glyph)}
                       </div>
                       <p class="card-text">${item.description}</p>
                     </div>
@@ -2347,285 +2676,6 @@ function getCornerMathWatermarkHtml() {
     `;
   }
 
-  /* ---------- POINCARÉ RECURRENCE MINI-GAME ENGINE ---------- */
-  function bindRecurrenceGame() {
-    const lab = document.getElementById("recurrenceLab");
-    const toggleBtn = document.getElementById("recToggleBtn");
-    const canvas = document.getElementById("recCanvas");
-    if (!canvas || !lab) return null;
-    const ctx = canvas.getContext("2d");
-
-    const alphaSlider = document.getElementById("recAlphaSlider");
-    const arcSlider = document.getElementById("recArcSlider");
-    const alphaValEl = document.getElementById("recAlphaVal");
-    const arcValEl = document.getElementById("recArcVal");
-    const guessInput = document.getElementById("recGuessInput");
-    const playBtn = document.getElementById("recPlayBtn");
-    const stepBtn = document.getElementById("recStepBtn");
-    const resetBtn = document.getElementById("recResetBtn");
-    const statusEl = document.getElementById("recStatus");
-    const stepStat = document.getElementById("recStepStat");
-    const returnStat = document.getElementById("recReturnStat");
-    const meanStat = document.getElementById("recMeanStat");
-    const presetBtns = document.querySelectorAll(".rec-preset-btn");
-
-    const state = {
-      alpha: 0.6180339,
-      arcLen: 0.18,
-      x0: 0.0,
-      x: 0.0,
-      step: 0,
-      returns: 0,
-      firstReturn: null,
-      lastReturnStep: 0,
-      returnGaps: [],
-      trail: [0.0],
-      justHit: false,
-      timer: null
-    };
-
-    function mod1(v) {
-      return ((v % 1) + 1) % 1;
-    }
-
-    function inArc(pos) {
-      let diff = Math.abs(mod1(pos) - mod1(state.x0));
-      diff = Math.min(diff, 1 - diff);
-      return diff <= state.arcLen / 2 + 1e-9;
-    }
-
-    function stopPlaying() {
-      if (state.timer) {
-        clearInterval(state.timer);
-        state.timer = null;
-      }
-      playBtn.textContent = "Play";
-    }
-
-    function updateStats() {
-      stepStat.textContent = String(state.step);
-      returnStat.textContent = String(state.returns);
-      const kac = (1 / state.arcLen).toFixed(1);
-      if (state.returnGaps.length) {
-        const avg = (state.returnGaps.reduce((a, b) => a + b, 0) / state.returnGaps.length).toFixed(1);
-        meanStat.textContent = avg + " / " + kac;
-      } else {
-        meanStat.textContent = "— / " + kac;
-      }
-    }
-
-    function draw() {
-      const dpr = window.devicePixelRatio || 1;
-      const cssSize = 168;
-      if (canvas.width !== cssSize * dpr || canvas.height !== cssSize * dpr) {
-        canvas.width = cssSize * dpr;
-        canvas.height = cssSize * dpr;
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, cssSize, cssSize);
-
-      const cs = getComputedStyle(root);
-      const accent = cs.getPropertyValue("--accent").trim() || "#111111";
-      const borderStrong = cs.getPropertyValue("--border-strong").trim() || "#c4c4c4";
-      const textMuted = cs.getPropertyValue("--text-muted").trim() || "#737373";
-      const bgCard = cs.getPropertyValue("--bg-card").trim() || "#ffffff";
-
-      const cx = cssSize / 2;
-      const cy = cssSize / 2;
-      const r = 64;
-      const toRad = v => v * Math.PI * 2 - Math.PI / 2;
-
-      const startA = toRad(state.x0 - state.arcLen / 2);
-      const endA = toRad(state.x0 + state.arcLen / 2);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, r, startA, endA);
-      ctx.closePath();
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = state.justHit ? 0.22 : 0.12;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = borderStrong;
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, startA, endA);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 3.5;
-      ctx.lineCap = "round";
-      ctx.stroke();
-
-      const pts = state.trail;
-      for (let i = 1; i < pts.length; i++) {
-        const a1 = toRad(pts[i - 1]);
-        const a2 = toRad(pts[i]);
-        ctx.beginPath();
-        ctx.moveTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
-        ctx.lineTo(cx + r * Math.cos(a2), cy + r * Math.sin(a2));
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.08 + 0.34 * (i / pts.length);
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      const a0 = toRad(state.x0);
-      ctx.beginPath();
-      ctx.arc(cx + r * Math.cos(a0), cy + r * Math.sin(a0), 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = bgCard;
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.6;
-      ctx.fill();
-      ctx.stroke();
-
-      const ac = toRad(state.x);
-      const px = cx + r * Math.cos(ac);
-      const py = cy + r * Math.sin(ac);
-
-      if (state.justHit) {
-        ctx.beginPath();
-        ctx.arc(px, py, 9.5, 0, Math.PI * 2);
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.45;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-
-      ctx.beginPath();
-      ctx.arc(px, py, 4.6, 0, Math.PI * 2);
-      ctx.fillStyle = accent;
-      ctx.fill();
-
-      const midA = toRad(state.x0);
-      ctx.fillStyle = textMuted;
-      ctx.font = "500 10px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("A", cx + (r + 12) * Math.cos(midA), cy + (r + 12) * Math.sin(midA));
-    }
-
-    function stepOnce() {
-      state.step += 1;
-      state.x = mod1(state.x + state.alpha);
-      state.trail.push(state.x);
-      if (state.trail.length > 30) state.trail.shift();
-
-      if (inArc(state.x)) {
-        state.justHit = true;
-        state.returns += 1;
-        const gap = state.step - state.lastReturnStep;
-        state.returnGaps.push(gap);
-        state.lastReturnStep = state.step;
-
-        if (state.firstReturn === null) {
-          state.firstReturn = state.step;
-          const guess = parseInt(guessInput.value, 10);
-          if (!isNaN(guess) && guess > 0) {
-            if (guess === state.firstReturn) {
-              statusEl.textContent = `Spot on! First return to A at n = ${state.firstReturn}.`;
-            } else {
-              statusEl.textContent = `First return at n = ${state.firstReturn} (you guessed ${guess}).`;
-            }
-          } else {
-            statusEl.textContent = `Returned to A at n = ${state.firstReturn} — guaranteed infinitely often!`;
-          }
-        }
-      } else {
-        state.justHit = false;
-      }
-
-      updateStats();
-      draw();
-    }
-
-    function resetOrbit(clearMsg) {
-      stopPlaying();
-      state.x = state.x0;
-      state.step = 0;
-      state.returns = 0;
-      state.firstReturn = null;
-      state.lastReturnStep = 0;
-      state.returnGaps = [];
-      state.trail = [state.x0];
-      state.justHit = false;
-      if (clearMsg) statusEl.textContent = "";
-      updateStats();
-      draw();
-    }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
-        const isOpen = lab.classList.toggle("open");
-        toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        toggleBtn.textContent = isOpen ? "Hide demo" : "Interactive demo";
-        if (isOpen) {
-          draw();
-        } else {
-          stopPlaying();
-        }
-      });
-    }
-
-    stepBtn.addEventListener("click", stepOnce);
-    resetBtn.addEventListener("click", function () { resetOrbit(true); });
-
-    playBtn.addEventListener("click", function () {
-      if (state.timer) {
-        stopPlaying();
-      } else {
-        playBtn.textContent = "Pause";
-        stepOnce();
-        state.timer = setInterval(stepOnce, 290);
-      }
-    });
-
-    alphaSlider.addEventListener("input", function () {
-      state.alpha = parseFloat(alphaSlider.value);
-      alphaValEl.textContent = state.alpha.toFixed(3);
-      presetBtns.forEach(b => b.classList.remove("active"));
-      resetOrbit(true);
-    });
-
-    arcSlider.addEventListener("input", function () {
-      state.arcLen = parseFloat(arcSlider.value);
-      arcValEl.textContent = state.arcLen.toFixed(2);
-      resetOrbit(true);
-    });
-
-    presetBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const val = parseFloat(btn.getAttribute("data-alpha"));
-        state.alpha = val;
-        alphaSlider.value = val.toFixed(3);
-        alphaValEl.textContent = val.toFixed(3);
-        presetBtns.forEach(b => b.classList.toggle("active", b === btn));
-        resetOrbit(true);
-      });
-    });
-
-    canvas.addEventListener("click", function (e) {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      let angle = Math.atan2(y, x) + Math.PI / 2;
-      state.x0 = mod1(angle / (Math.PI * 2));
-      resetOrbit(true);
-    });
-
-    updateStats();
-    draw();
-
-    cleanupFns.push(stopPlaying);
-    return { redraw: draw };
-  }
-
   /* ---------- BIND SHARED STYLE SWITCHER ---------- */
   function bindStyleSwitcher() {
     const dropdown = document.getElementById("styleDropdown");
@@ -2671,8 +2721,6 @@ function getCornerMathWatermarkHtml() {
 
   /* ---------- BIND MODERN-ONLY INTERACTIONS ---------- */
   function bindModernInteractions() {
-    const recurrenceApi = bindRecurrenceGame();
-
     // 1. 4-Mode Color Dropdown
     const themeDropdown = document.getElementById("themeDropdown");
     const modeBtn = document.getElementById("themeModeBtn");
@@ -2695,7 +2743,6 @@ function getCornerMathWatermarkHtml() {
         opt.setAttribute("aria-checked", active ? "true" : "false");
       });
       try { localStorage.setItem("academic-theme", themeId); } catch (e) {}
-      if (recurrenceApi) recurrenceApi.redraw();
     }
 
     modeBtn.addEventListener("click", function (e) {
